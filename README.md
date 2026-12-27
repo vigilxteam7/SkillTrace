@@ -2,28 +2,53 @@
 
 **Discover. Develop. Connect.**
 
-A working prototype for **Problem Statement 9 — "The Skill Nobody Sees: Discovering Hidden Student
-Potential"** (KG HackForge).
+SkillTrace is a student skill-discovery and development platform built for **KG HackForge – Problem Statement 9: The Skill Nobody Sees**.
 
-> Many students possess practical skills through personal projects, competitions, self-learning and
-> problem-solving activities, but these abilities are not always reflected in their academic marks or
-> resumes.
+Students develop abilities through hobbies, personal projects, competitions, self-learning and practical experience. These abilities are not always reflected in academic marks or traditional resumes.
 
-SkillTrace turns that work into a single, evidence-backed, student-owned skill profile — and then
-uses the profile to point the student at the next action, a mentor, and an opportunity. It is a
-Flask + SQLite application, not a mockup: every screen described here exists, runs and is covered by
-tests.
+SkillTrace helps students identify their skills, build an evidence-backed profile, explore practical challenges, track their growth and discover relevant mentors and opportunities.
 
-**Hackathon submission links — fill these in before submitting**
+Project Links
 
-| Item | Value |
+| Item | Link |
 |---|---|
-| Team name | `[TEAM NAME — fill in]` |
-| Problem statement | Problem Statement 9 — The Skill Nobody Sees |
-| GitHub repository | `[https://github.com/<your-username>/skilltrace — fill in after publishing the repo]` |
-| Live deployment | `[https://<your-app>.onrender.com — fill in after deploying]` |
-| Presentation PDF | `presentation/SkillTrace-Pitch.pdf` (editable source: `presentation/SkillTrace-Pitch.pptx`) |
-| Demo video | `[link — fill in if recorded]` |
+| **Live Demo** | https://skilltrace-aecq.onrender.com |
+| **GitHub Repository** | https://github.com/vigilxteam7/SkillTrace |
+| Team | VigilX |
+| Problem Statement | PS 9 – The Skill Nobody Sees |
+| Presentation | `presentation/SkillTrace-Pitch.pdf` |
+| Editable Presentation | `presentation/SkillTrace-Pitch.pptx` |
+
+## Key Features
+
+- **Multiple starting paths:** Explore interests, take assessments, submit existing work or follow a guided journey.
+- **Skill profile:** View progress across six skill dimensions.
+- **Adaptive assessment:** Answer questions selected using rule-based difficulty adjustment.
+- **Practical challenges:** Complete tasks with visible evaluation criteria.
+- **Evidence submission:** Add projects and work samples to support your profile.
+- **Growth roadmap:** Get suggested next steps based on your profile.
+- **Mentor matching:** Explore mentors based on areas where guidance may help.
+- **Opportunity discovery:** View demonstration opportunities and identify skill gaps.
+- **Collaborator matching:** Find complementary skills through mutual matching.
+
+## Technology Stack
+
+- **Backend:** Python, Flask
+- **Database:** SQLite, with PostgreSQL support
+- **Frontend:** HTML, CSS, JavaScript, Jinja2
+- **Authentication:** Flask-Login
+- **Testing:** pytest
+- **Deployment:** Render
+
+## Important Note
+
+SkillTrace is a working prototype. Its assessment and challenge evaluation use rule-based logic, not AI-powered evaluation or a statistically validated assessment model. Mentor and opportunity listings are demonstration data.
+
+For setup instructions, architecture, testing details, screenshots and limitations, see the sections below.
+
+---
+
+
 
 ---
 
