@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 780" width="1180" height="780" role="img" aria-label="SkillTrace system architecture">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#46586F"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#12B489"/>
+    </marker>
+    <style>
+      .t { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; fill: #0E1A2A; }
+      .h { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-weight: 700; fill: #0E1A2A; }
+      .m { font-family: 'SFMono-Regular', Consolas, monospace; fill: #46586F; font-size: 12px; }
+      .s { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; fill: #46586F; font-size: 12px; }
+      .lbl { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; fill: #46586F; font-size: 11px; font-weight: 600; }
+    </style>
+  </defs>
+  <rect width="1180" height="780" fill="#F7F4EC"/>
+  <text class="h" x="32" y="42" font-size="21">SkillTrace system architecture</text>
+  <text class="s" x="32" y="64" font-size="13">Flask application factory · server-rendered Jinja templates · SQLAlchemy ORM · SQLite (PostgreSQL in production)</text>
+  <rect x="24" y="88" width="1132" height="120" rx="12" fill="#EFF3F7" stroke="#C9D2DC"/>
+  <text class="lbl" x="40" y="110">PRESENTATION LAYER · frontend/src (Jinja templates) + frontend/public (CSS, JS, SVG)</text>
+  <rect x="44" y="124" width="258" height="68" rx="10" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.2"/>
+  <rect x="44" y="124" width="4" height="68" rx="2" fill="#12B489"/>
+  <text class="h" x="58" y="146" font-size="13">Browser · student</text>
+  <text class="s" x="58" y="164">Radar profile, assessment UI,</text>
+  <text class="s" x="58" y="179">challenge + evidence forms</text>
+  <rect x="318" y="124" width="258" height="68" rx="10" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.2"/>
+  <rect x="318" y="124" width="4" height="68" rx="2" fill="#7D6BD6"/>
+  <text class="h" x="332" y="146" font-size="13">Browser · mentor</text>
+  <text class="s" x="332" y="164">Request queue, mentee evidence</text>
+  <text class="s" x="332" y="179">profile (read-only)</text>
+  <rect x="592" y="124" width="258" height="68" rx="10" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.2"/>
+  <rect x="592" y="124" width="4" height="68" rx="2" fill="#38C3D4"/>
+  <text class="h" x="606" y="146" font-size="13">Public pages</text>
+  <text class="s" x="606" y="164">Landing, register, login,</text>
+  <text class="s" x="606" y="179">error pages</text>
+  <rect x="866" y="124" width="268" height="68" rx="10" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.2"/>
+  <rect x="866" y="124" width="4" height="68" rx="2" fill="#D99023"/>
+  <text class="h" x="880" y="146" font-size="13">Assets served by Flask</text>
+  <text class="s" x="880" y="164">main.css, app.js, icon sprite,</text>
+  <text class="s" x="880" y="179">no CDN or external fonts</text>
+  <path d="M590 208 L590 224" fill="none" stroke="#12B489" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  <path d="M590 422 L590 436" fill="none" stroke="#46586F" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="24" y="226" width="1132" height="196" rx="12" fill="#FFFFFF" stroke="#C9D2DC"/>
+  <text class="lbl" x="40" y="248">APPLICATION LAYER · backend/ (Flask + blueprint per feature)</text>
+  <rect x="44" y="262" width="250" height="142" rx="10" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.2"/>
+  <rect x="44" y="262" width="4" height="142" rx="2" fill="#38C3D4"/>
+  <text class="h" x="58" y="284" font-size="13">routes/</text>
+  <text class="s" x="58" y="302">Thin view functions:</text>
+  <text class="s" x="58" y="317">auth, dashboard, discover,</text>
+  <text class="s" x="58" y="332">assess, challenges, evidence,</text>
+  <text class="s" x="58" y="347">profile, roadmap, mentors,</text>
+  <text class="s" x="58" y="362">mentor_portal, opportunities,</text>
+  <text class="s" x="58" y="377">collaborators, settings</text>
+  <rect x="310" y="262" width="250" height="142" rx="10" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.2"/>
+  <rect x="310" y="262" width="4" height="142" rx="2" fill="#12B489"/>
+  <text class="h" x="324" y="284" font-size="13">controllers/</text>
+  <text class="s" x="324" y="302">Request validation and</text>
+  <text class="s" x="324" y="317">orchestration for each domain;</text>
+  <text class="s" x="324" y="332">returns template context</text>
+  <text class="s" x="324" y="347">or (ok, message) tuples</text>
+  <rect x="576" y="262" width="250" height="142" rx="10" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.2"/>
+  <rect x="576" y="262" width="4" height="142" rx="2" fill="#D99023"/>
+  <text class="h" x="590" y="284" font-size="13">services/</text>
+  <text class="s" x="590" y="302">assessment_engine</text>
+  <text class="s" x="590" y="317">evaluation_service</text>
+  <text class="s" x="590" y="332">profile_service</text>
+  <text class="s" x="590" y="347">matching_service</text>
+  <text class="s" x="590" y="362">roadmap_service · discovery</text>
+  <rect x="842" y="262" width="292" height="142" rx="10" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.2"/>
+  <rect x="842" y="262" width="4" height="142" rx="2" fill="#7D6BD6"/>
+  <text class="h" x="856" y="284" font-size="13">security.py · navigation.py</text>
+  <text class="s" x="856" y="302">CSRF tokens, role guards,</text>
+  <text class="s" x="856" y="317">login throttling, security</text>
+  <text class="s" x="856" y="332">headers, nav definitions</text>
+  <text class="s" x="856" y="347">and pending-count badges</text>
+  <rect x="44" y="440" width="250" height="96" rx="10" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.2"/>
+  <rect x="44" y="440" width="4" height="96" rx="2" fill="#7D6BD6"/>
+  <text class="h" x="58" y="462" font-size="13">models/</text>
+  <text class="s" x="58" y="480">SQLAlchemy models:</text>
+  <text class="s" x="58" y="495">User, StudentProfile, MentorProfile,</text>
+  <text class="s" x="58" y="510">Question, AssessmentSession, …</text>
+  <rect x="310" y="440" width="250" height="96" rx="10" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.2"/>
+  <rect x="310" y="440" width="4" height="96" rx="2" fill="#12B489"/>
+  <text class="h" x="324" y="462" font-size="13">database/sample-data</text>
+  <text class="s" x="324" y="480">questions.json (59)</text>
+  <text class="s" x="324" y="495">challenges.json (16)</text>
+  <text class="s" x="324" y="510">opportunities.json (12)</text>
+  <text class="s" x="324" y="525">demo-users.json</text>
+  <rect x="576" y="440" width="250" height="96" rx="10" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.2"/>
+  <rect x="576" y="440" width="4" height="96" rx="2" fill="#D99023"/>
+  <text class="h" x="590" y="462" font-size="13">instance/</text>
+  <text class="s" x="590" y="480">skilltrace.db (SQLite)</text>
+  <text class="s" x="590" y="495">uploads/ (private evidence files)</text>
+  <text class="s" x="590" y="510">git-ignored</text>
+  <rect x="842" y="440" width="292" height="96" rx="10" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.2"/>
+  <rect x="842" y="440" width="4" height="96" rx="2" fill="#38C3D4"/>
+  <text class="h" x="856" y="462" font-size="13">Production option</text>
+  <text class="s" x="856" y="480">PostgreSQL via DATABASE_URL;</text>
+  <text class="s" x="856" y="495">UPLOAD_FOLDER on a persistent disk;</text>
+  <text class="s" x="856" y="510">gunicorn "backend:create_app()"</text>
+  <!-- arrow 1 -->
+  <rect x="24" y="556" width="556" height="96" rx="12" fill="#FBF3E4" stroke="#E9C892"/>
+  <text class="h" x="44" y="582" font-size="13">Rule-based, not machine learning</text>
+  <text class="s" x="44" y="602">Adaptive difficulty rules R1–R7 · keyword rubric scoring for written answers</text>
+  <text class="s" x="44" y="620">Every result screen lists the competencies tested and the limits of the method</text>
+  <text class="s" x="44" y="638">No external AI API key exists anywhere in the codebase</text>
+  <rect x="600" y="556" width="556" height="96" rx="12" fill="#E9F7F1" stroke="#A9DCC8"/>
+  <text class="h" x="620" y="582" font-size="13">Consent and privacy by design</text>
+  <text class="s" x="620" y="602">PBKDF2 password hashing · CSRF on every POST · role-based access control</text>
+  <text class="s" x="620" y="620">Evidence files stored outside /static and served only to their owner</text>
+  <text class="s" x="620" y="638">Mentorship and collaboration require explicit acceptance</text>
+  <text class="s" x="32" y="700">Data flow: request → route → controller → service → model → JSON/SQLite, then rendered back through a Jinja template.</text>
+  <text class="s" x="32" y="722">Tests: tests/ holds 39 pytest cases covering auth, the adaptive engine, rubrics, verification, matching, route and upload security.</text>
+  <text class="s" x="32" y="744">Deployment: GitHub → Render/Railway (gunicorn) with SECRET_KEY, DATABASE_URL and UPLOAD_FOLDER as environment variables.</text>
+</svg>

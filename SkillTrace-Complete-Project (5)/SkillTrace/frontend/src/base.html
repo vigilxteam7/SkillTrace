@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ app_name }}{% endblock %} · {{ app_name }}</title>
+  <meta name="description" content="{% block description %}SkillTrace records what a student can actually do: adaptive assessments, verified evidence and a skill profile that mentors and opportunities can trust.{% endblock %}">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#122838">
+  <meta property="og:site_name" content="{{ app_name }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{% block og_title %}SkillTrace · Discover. Develop. Connect.{% endblock %}">
+  <meta property="og:description" content="Evidence-based skill profiles for students: adaptive assessment, verified uploads, a reasoned roadmap, and mentor or opportunity matches.">
+  {% if not current_user.is_authenticated %}
+    <link rel="canonical" href="{{ request.url_root.rstrip('/') }}{{ request.path }}">
+  {% endif %}
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/favicon.svg') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body class="{% block body_class %}{% if current_user.is_authenticated %}app-body{% else %}public-body{% endif %}{% endblock %}">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+{% include "components/icons.html" %}
+{% include "components/flash.html" %}
+
+{% if current_user.is_authenticated %}
+<div class="shell">
+  {% include "components/sidebar.html" %}
+  <main class="main" id="main-content">
+    <header class="topbar">
+      <button class="menu-toggle" data-nav-toggle aria-expanded="false" aria-controls="sidebar" aria-label="Open navigation">
+        <svg aria-hidden="true"><use href="#i-menu"></use></svg>
+      </button>
+      <div>
+        <div class="topbar-title">{% block page_title %}Overview{% endblock %}</div>
+        <div class="topbar-context">{% block page_context %}SkillTrace{% endblock %}</div>
+      </div>
+      <div class="topbar-actions">
+        {% if current_user.is_demo %}
+          <span class="badge badge-muted" title="This is a demonstration account created by the project team">Demo account</span>
+        {% endif %}
+        {% if current_user.role == 'student' %}
+          <a class="btn btn-ghost btn-sm" href="{{ url_for('profile.index') }}">My profile</a>
+        {% else %}
+          <a class="btn btn-ghost btn-sm" href="{{ url_for('mentor_portal.requests_view') }}">Requests{% if pending_count %} ({{ pending_count }}){% endif %}</a>
+        {% endif %}
+      </div>
+    </header>
+    <div class="page">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+</div>
+<div class="nav-scrim" data-nav-scrim aria-hidden="true"></div>
+{% else %}
+  {% include "components/public-nav.html" %}
+  <main id="main-content">
+    {% block public %}{% endblock %}
+  </main>
+  {% include "components/public-footer.html" %}
+{% endif %}
+
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>

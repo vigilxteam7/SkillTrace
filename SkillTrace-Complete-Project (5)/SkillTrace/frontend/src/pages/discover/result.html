@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import icon, meter %}
+{% block title %}Suggested directions{% endblock %}
+{% block page_title %}Suggested directions{% endblock %}
+{% block page_context %}Exploration result · suggestions, not conclusions{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="h1">Three directions worth testing</h1>
+    <p class="lede">{{ result.note }}</p>
+  </div>
+  <div class="page-head-actions">
+    <a class="btn btn-ghost" href="{{ url_for('discover.index') }}">Try different interests</a>
+    <a class="btn" href="{{ url_for('assess.index') }}">Take an assessment instead</a>
+  </div>
+</div>
+
+{% if result.suggestions %}
+<div class="grid grid-3">
+  {% for suggestion in result.suggestions %}
+    <article class="card">
+      <div class="row-between">
+        <span class="badge badge-info">Suggestion {{ loop.index }}</span>
+        <span class="tiny muted">{{ suggestion.dimension|replace('_',' ') }}</span>
+      </div>
+      <h2 class="h3" style="margin-top:10px">{{ suggestion.category_label }}</h2>
+      <p class="small soft" style="margin-top:6px">{{ suggestion.blurb }}</p>
+      <p class="small" style="margin-top:10px;color:var(--teal-deep)">{{ suggestion.reason }}</p>
+      <p class="tiny muted" style="margin-top:12px">
+        Based on stated interest only — no evidence yet, so this cannot appear in your profile as a strength.
+      </p>
+    </article>
+  {% endfor %}
+</div>
+
+<section class="card" style="margin-top:18px">
+  <div class="card-head">
+    <h2>Your starter mini-challenges</h2>
+    <span class="badge badge-teal">Turn interest into evidence</span>
+  </div>
+  {% if starters %}
+    <div class="grid grid-2">
+      {% for challenge in starters %}
+        <div class="list-row" style="padding:12px 0">
+          <div class="list-body">
+            <div class="list-title">{{ challenge.title }}</div>
+            <div class="list-meta">{{ challenge.summary }}</div>
+            <div class="row" style="margin-top:6px;gap:6px">
+              <span class="tag">{{ challenge.estimated_minutes }} min</span>
+              <span class="tag">{{ ['Foundation','Intermediate','Advanced'][challenge.difficulty-1] }}</span>
+            </div>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="{{ url_for('challenges.detail', slug=challenge.slug) }}">Start</a>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="small muted">No starter challenge exists for these categories yet. Try an assessment instead.</p>
+  {% endif %}
+</section>
+{% else %}
+<div class="card">
+  <p class="small muted">Nothing matched. Try adding two or three more interests, or describe your
+    activities in a little more detail.</p>
+</div>
+{% endif %}
+{% endblock %}

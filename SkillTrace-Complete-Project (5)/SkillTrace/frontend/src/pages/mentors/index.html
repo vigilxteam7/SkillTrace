@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import icon, avatar, empty_state %}
+{% block title %}Find mentors{% endblock %}
+{% block page_title %}Find mentors{% endblock %}
+{% block page_context %}{{ recommended|length }} matched to your profile{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="h1">Mentors matched to what you are building</h1>
+    <p class="lede">Matches compare your development areas with each mentor’s declared expertise, and
+      every card says why it appeared. Mentorship starts only after the mentor accepts.</p>
+  </div>
+</div>
+
+{% if requests %}
+<section class="card" style="margin-bottom:18px">
+  <div class="card-head">
+    <h2>Your mentorship requests</h2>
+    <span class="badge badge-muted">{{ requests|length }} total</span>
+  </div>
+  <div class="stack-sm">
+    {% for request in requests %}
+      <div class="list-row" style="padding:10px 0">
+        {{ avatar(request.mentor, "sm") }}
+        <div class="list-body">
+          <div class="list-title">{{ request.mentor.name }} · {{ request.status_label }}</div>
+          <div class="list-meta">
+            {{ request.focus_area or 'General guidance' }} · sent {{ request.created_at|ago }}
+            {% if request.mentor_note %}· “{{ request.mentor_note }}”{% endif %}
+          </div>
+        </div>
+        {% if request.status == 'pending' %}
+          <form method="post" action="{{ url_for('mentors.withdraw', request_id=request.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn-quiet" type="submit">Withdraw</button>
+          </form>
+        {% else %}
+          <span class="badge badge-{{ 'teal' if request.status == 'accepted' else 'muted' }}">
+            {{ request.status }}
+          </span>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if recommended %}
+  <div class="grid grid-2">
+    {% for row in recommended %}
+      <article class="mentor-card">
+        <div class="mentor-top">
+          {{ avatar(row.mentor, "lg") }}
+          <div style="min-width:0">
+            <h2 class="h3">{{ row.mentor.name }}</h2>
+            <div class="small soft">{{ row.profile.professional_role }}</div>
+            <div class="tiny muted">{{ row.profile.organisation }} ·
+              {{ row.profile.years_experience }} yrs experience</div>
+          </div>
+          <div class="match-score">{{ row.score }}%<small>match</small></div>
+        </div>
+
+        <div class="row" style="gap:6px">
+          {% for area in row.focus_areas[:3] %}<span class="tag">{{ area }}</span>{% endfor %}
+        </div>
+
+        <ul class="reason-list">
+          {% for reason in row.reasons %}<li>{{ reason }}</li>{% endfor %}
+        </ul>
+        {% if row.total_gaps %}
+          <div class="tiny muted">Covers {{ row.covered_gaps }} of your {{ row.total_gaps }} current growth areas.</div>
+        {% endif %}
+
+        <div class="row" style="margin-top:auto;gap:8px">
+          <a class="btn btn-ghost btn-sm" href="{{ url_for('mentors.detail', mentor_id=row.mentor.id) }}">
+            View profile
+          </a>
+          <span class="tiny muted push">{{ row.profile.availability }}</span>
+        </div>
+        {% if row.mentor.is_demo %}
+          <span class="badge badge-muted" style="align-self:flex-start">Demonstration mentor</span>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  {{ empty_state("No mentors matched yet",
+                 "Complete an assessment or a challenge so there is something to match against.",
+                 "users", url_for('assess.index'), "Take an assessment") }}
+{% endif %}
+
+{% if others %}
+<section class="card" style="margin-top:18px">
+  <div class="card-head">
+    <h2>Also available</h2>
+    <span class="tiny muted">Below the match threshold for your current profile</span>
+  </div>
+  <div class="grid grid-2">
+    {% for mentor in others %}
+      <div class="list-row" style="padding:10px 0">
+        {{ avatar(mentor, "sm") }}
+        <div class="list-body">
+          <div class="list-title">{{ mentor.name }}</div>
+          <div class="list-meta">{{ mentor.mentor_profile.professional_role }}</div>
+        </div>
+        <a class="btn-quiet" href="{{ url_for('mentors.detail', mentor_id=mentor.id) }}">View</a>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<div class="callout callout-quiet" style="margin-top:18px">
+  <div><strong>Consent by default.</strong> Sending a request never grants access to your profile. The
+    mentor must accept, and you can withdraw a pending request at any time. Mentors in this build are
+    sample accounts created by the project team.</div>
+</div>
+{% endblock %}

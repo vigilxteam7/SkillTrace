@@ -1,0 +1,16 @@
+# ---------------------------------------------------------------------------
+# SkillTrace - Python runtime dependencies
+#   Install with:  pip install -r requirements.txt
+# ---------------------------------------------------------------------------
+Flask>=3.0,<4.0
+Flask-SQLAlchemy>=3.1,<4.0
+Flask-Login>=0.6.3,<0.7
+Werkzeug>=3.0,<4.0
+python-dotenv>=1.0,<2.0
+
+# PostgreSQL driver (used when DATABASE_URL is set to a postgresql:// URL).
+# SQLAlchemy imports it automatically; SQLite deployments simply never use it.
+psycopg2-binary>=2.9,<3.0
+
+# Production web server (Render / Railway / any WSGI host).
+gunicorn>=21.2,<24.0

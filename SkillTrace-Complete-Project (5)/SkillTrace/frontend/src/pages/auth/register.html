@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import icon %}
+{% block title %}Create your account{% endblock %}
+
+{% block public %}
+<div class="auth-wrap">
+  <aside class="auth-aside">
+    <div class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18c2.4-.8 2.8-5.6 5.2-7.2s4 2.4 5.6.8S16.6 7.6 18.2 6.8" fill="none" stroke="#04231b" stroke-width="2.2" stroke-linecap="round"/><circle cx="4" cy="18" r="1.9" fill="#04231b"/><circle cx="19" cy="6.5" r="1.5" fill="#04231b"/></svg>
+      </span>
+      <span>
+        <span class="brand-name">SkillTrace</span>
+        <span class="brand-tag">Discover · Develop · Connect</span>
+      </span>
+    </div>
+    <h2>Create an account</h2>
+    <p class="lede">Start from interests, an adaptive assessment, or work you already have — any order,
+      one profile.</p>
+    <ul class="auth-points">
+      <li>Interests shape suggestions; they never count as skill</li>
+      <li>Challenges are scored against a published rubric</li>
+      <li>Verified evidence means a mentor has checked it</li>
+    </ul>
+  </aside>
+
+  <div class="auth-main">
+    <div class="auth-card" style="max-width:560px">
+      <h1>Create your account</h1>
+      <p class="lede">Choose your role — it decides what you see after signing in.</p>
+
+      <form method="post" action="{{ url_for('auth.register') }}" style="margin-top:22px" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="radio-cards" data-choice-group style="margin-bottom:18px">
+          <label class="radio-card">
+            <input type="radio" name="role" value="student" data-role-radio
+                   {{ 'checked' if (values.get('role', ['student'])[0]) == 'student' }}>
+            <span class="radio-card-body">
+              <span class="rc-title"> Student / individual</span>
+              <span class="rc-desc">Build a profile, take assessments, find mentors.</span>
+            </span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="role" value="mentor" data-role-radio
+                   {{ 'checked' if (values.get('role', ['student'])[0]) == 'mentor' }}>
+            <span class="radio-card-body">
+              <span class="rc-title"> Faculty / mentor</span>
+              <span class="rc-desc">Guide students who request your help.</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input class="input {{ 'has-error' if errors.get('name') }}" id="name" name="name"
+                   value="{{ values.get('name', [''])[0] }}" required>
+            {% if errors.get('name') %}<span class="error-text">{{ errors['name'] }}</span>{% endif %}
+          </div>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input class="input {{ 'has-error' if errors.get('email') }}" id="email" name="email"
+                   type="email" value="{{ values.get('email', [''])[0] }}" required>
+            {% if errors.get('email') %}<span class="error-text">{{ errors['email'] }}</span>{% endif %}
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="password">Password</label>
+            <input class="input {{ 'has-error' if errors.get('password') }}" id="password"
+                   name="password" type="password" autocomplete="new-password" required>
+            <span class="hint">At least 8 characters.</span>
+            {% if errors.get('password') %}<span class="error-text">{{ errors['password'] }}</span>{% endif %}
+          </div>
+          <div class="field">
+            <label for="confirm_password">Confirm password</label>
+            <input class="input {{ 'has-error' if errors.get('confirm_password') }}"
+                   id="confirm_password" name="confirm_password" type="password"
+                   autocomplete="new-password" required>
+            {% if errors.get('confirm_password') %}<span class="error-text">{{ errors['confirm_password'] }}</span>{% endif %}
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="headline">One-line headline (optional)</label>
+          <input class="input" id="headline" name="headline"
+                 placeholder="Third-year ECE student · builds small robots"
+                 value="{{ values.get('headline', [''])[0] }}">
+        </div>
+
+        <!-- ---------------- Student fields ---------------- -->
+        <div data-role-panel="student">
+          <div class="field-row">
+            <div class="field">
+              <label for="education_stage">Where are you right now?</label>
+              <select class="select" id="education_stage" name="education_stage">
+                {% for stage in ["School (class 9-12)", "Undergraduate, year 1", "Undergraduate, year 2",
+                                 "Undergraduate, year 3", "Undergraduate, year 4", "Postgraduate",
+                                 "Self-taught / not in formal study"] %}
+                  <option value="{{ stage }}">{{ stage }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="field">
+              <label for="institution">Institution (optional)</label>
+              <input class="input" id="institution" name="institution" placeholder="Your college or school">
+            </div>
+          </div>
+          <div class="field">
+            <span class="label">What are you drawn to? (pick any)</span>
+            <div class="chip-grid">
+              {% for interest in interest_options %}
+                <label class="chip">
+                  <input type="checkbox" name="interests" value="{{ interest }}">
+                  <span>{{ interest }}</span>
+                </label>
+              {% endfor %}
+            </div>
+            <span class="hint">Picking interests only shapes your suggestions — it is never counted as proof of a skill.</span>
+          </div>
+        </div>
+
+        <!-- ---------------- Mentor fields ---------------- -->
+        <div data-role-panel="mentor" hidden>
+          <div class="field-row">
+            <div class="field">
+              <label for="professional_role">Professional role</label>
+              <input class="input {{ 'has-error' if errors.get('professional_role') }}"
+                     id="professional_role" name="professional_role"
+                     placeholder="Associate Professor, Electronics">
+              {% if errors.get('professional_role') %}<span class="error-text">{{ errors['professional_role'] }}</span>{% endif %}
+            </div>
+            <div class="field">
+              <label for="organisation">Organisation</label>
+              <input class="input" id="organisation" name="organisation" placeholder="College / company">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="years_experience">Years of experience</label>
+              <input class="input" id="years_experience" name="years_experience" type="number" min="0" max="60" value="0">
+            </div>
+            <div class="field">
+              <label for="availability">Availability</label>
+              <input class="input" id="availability" name="availability" placeholder="Tue &amp; Thu, 4-6 PM">
+            </div>
+          </div>
+          <div class="field">
+            <span class="label">Which dimensions can you guide? (select at least one)</span>
+            <div class="chip-grid">
+              {% for dimension in dimensions %}
+                <label class="chip">
+                  <input type="checkbox" name="expertise" value="{{ dimension.code }}">
+                  <span>{{ dimension.label }}</span>
+                </label>
+              {% endfor %}
+            </div>
+            {% if errors.get('expertise') %}<span class="error-text">{{ errors['expertise'] }}</span>{% endif %}
+          </div>
+          <div class="field">
+            <label for="can_guide">Specific competencies you can coach</label>
+            <input class="input" id="can_guide" name="can_guide"
+                   placeholder="Debugging, Circuit debugging, Structuring a presentation">
+            <span class="hint">Comma separated. These labels are what the matching engine looks for.</span>
+          </div>
+          <div class="field">
+            <label for="bio">Short biography</label>
+            <textarea class="textarea" id="bio" name="bio" style="min-height:90px"
+                      placeholder="What do you work on, and how do you like to help students?"></textarea>
+          </div>
+        </div>
+
+        <button class="btn btn-full" type="submit"> Create account</button>
+      </form>
+
+      <p class="auth-switch">Already have an account? <a href="{{ url_for('auth.login') }}">Sign in</a></p>
+      <p class="tiny muted" style="margin-top:14px">
+        By creating an account you agree that your assessment results and evidence are stored in this
+        application’s database. This is a hackathon prototype — do not upload confidential material.
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

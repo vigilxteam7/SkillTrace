@@ -1,0 +1,56 @@
+# ---------------------------------------------------------------------------
+# SkillTrace - files that must NOT be uploaded to GitHub
+# ---------------------------------------------------------------------------
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Secrets and local configuration  <-- IMPORTANT
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local database files
+instance/*.db
+instance/*.sqlite
+instance/*.sqlite3
+*.db-journal
+
+# User uploads (private evidence files must never be published)
+uploads/
+uploads-dev/
+instance/uploads/
+
+# Flask / OS noise
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+node_modules/
+
+# Build output
+dist/
+build/
+*.egg-info/
+
+# Presentation build artifacts (keep the PPTX and PDF, not the intermediates)
+presentation/_preview/
+presentation/_slides.html

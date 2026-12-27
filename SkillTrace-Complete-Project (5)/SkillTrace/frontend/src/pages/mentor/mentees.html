@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import icon, avatar %}
+{% block title %}My mentees{% endblock %}
+{% block page_title %}My mentees{% endblock %}
+{% block page_context %}{{ accepted|length }} active{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="h1">Students you are guiding</h1>
+    <p class="lede">Each card shows what their evidence currently supports, so you can target the first
+      conversation instead of starting from zero.</p>
+  </div>
+</div>
+
+{% if accepted %}
+<div class="grid grid-2">
+  {% for row in accepted %}
+    <article class="card">
+      <div class="row" style="gap:12px;align-items:flex-start">
+        {{ avatar(row.student, "lg") }}
+        <div style="min-width:0">
+          <h2 class="h3">{{ row.student.name }}</h2>
+          <div class="small soft">{{ row.student.headline or 'Student' }}</div>
+          <div class="tiny muted">Accepted {{ row.request.responded_at|datefmt if row.request.responded_at else '—' }}</div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px;gap:6px">
+        {% for strength in row.strengths %}<span class="badge badge-teal">{{ strength }}</span>{% endfor %}
+        {% for growing in row.growing %}<span class="badge badge-amber">{{ growing }} developing</span>{% endfor %}
+      </div>
+      <div class="row-between small" style="margin-top:12px">
+        <span class="muted">{{ row.assessed }}/6 dimensions with evidence · {{ row.evidence_count }} evidence items</span>
+      </div>
+      <a class="btn btn-ghost btn-sm btn-full" style="margin-top:12px"
+         href="{{ url_for('mentor_portal.mentee_detail', student_id=row.student.id) }}">
+        Open evidence profile
+      </a>
+    </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card"><p class="small muted">No mentees yet. Accept a request to start.</p></div>
+{% endif %}
+{% endblock %}

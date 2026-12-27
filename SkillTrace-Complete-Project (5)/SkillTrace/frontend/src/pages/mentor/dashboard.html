@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import icon, avatar, level_badge %}
+{% block title %}Mentor dashboard{% endblock %}
+{% block page_title %}Mentor dashboard{% endblock %}
+{% block page_context %}{{ pending|length }} pending · {{ slots_left }} slot(s) free{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="h1">Welcome, {{ current_user.first_name }}</h1>
+    <p class="lede">Students request mentorship based on their evidence. You decide who to take on — every
+      request needs your explicit acceptance.</p>
+  </div>
+  <div class="page-head-actions">
+    <a class="btn btn-ghost" href="{{ url_for('settings.index') }}">Edit mentor profile</a>
+    <a class="btn" href="{{ url_for('mentor_portal.requests_view') }}"> Requests{% if pending %} ({{ pending|length }}){% endif %}
+    </a>
+  </div>
+</div>
+
+<div class="grid grid-4" style="margin-bottom:18px">
+  <div class="card tight"><div class="stat"><span class="stat-value">{{ pending|length }}</span><span class="stat-label">Pending requests</span></div></div>
+  <div class="card tight"><div class="stat"><span class="stat-value">{{ accepted|length }}</span><span class="stat-label">Active mentees</span></div></div>
+  <div class="card tight"><div class="stat"><span class="stat-value">{{ capacity }}</span><span class="stat-label">Stated capacity</span></div></div>
+  <div class="card tight"><div class="stat"><span class="stat-value">{{ slots_left }}</span><span class="stat-label">Slots free</span></div></div>
+</div>
+
+<div class="grid grid-side">
+  <section class="card">
+    <div class="card-head">
+      <h2>Requests waiting for you</h2>
+      <span class="badge badge-amber">{{ pending|length }} pending</span>
+    </div>
+    {% if pending %}
+      <div class="stack">
+        {% for row in pending %}
+          <div style="border:1px solid var(--line);border-radius:12px;padding:14px">
+            <div class="row" style="gap:12px;align-items:flex-start">
+              {{ avatar(row.student, "sm") }}
+              <div style="flex:1;min-width:0">
+                <div class="list-title">{{ row.student.name }}</div>
+                <div class="list-meta">{{ row.student.headline or 'Student' }} · sent {{ row.request.created_at|ago }}</div>
+              </div>
+              <span class="badge badge-muted">{{ row.request.match_score }}% match</span>
+            </div>
+            <p class="small soft" style="margin-top:10px">“{{ row.request.message }}”</p>
+            <div class="row" style="margin-top:10px;gap:6px">
+              {% if row.request.focus_area %}<span class="tag">Focus: {{ row.request.focus_area }}</span>{% endif %}
+              <span class="tag">{{ row.assessed }}/6 dimensions with evidence</span>
+              <span class="tag">{{ row.evidence_count }} evidence items</span>
+            </div>
+            <div class="row" style="margin-top:10px;gap:6px">
+              {% for strength in row.strengths %}<span class="badge badge-teal">{{ strength }}</span>{% endfor %}
+              {% for growing in row.growing %}<span class="badge badge-amber">{{ growing }} developing</span>{% endfor %}
+            </div>
+            <form method="post" action="{{ url_for('mentor_portal.respond', request_id=row.request.id) }}"
+                  style="margin-top:12px">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <div class="field" style="margin-bottom:10px">
+                <label class="tiny" for="note-{{ row.request.id }}">Optional note to the student</label>
+                <input class="input" id="note-{{ row.request.id }}" name="note"
+                       placeholder="Happy to help — bring your project notes.">
+              </div>
+              <div class="row" style="gap:8px">
+                <button class="btn btn-sm" type="submit" name="decision" value="accepted">Accept</button>
+                <button class="btn btn-ghost btn-sm" type="submit" name="decision" value="declined">Decline</button>
+              </div>
+            </form>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="small muted">No pending requests. When a student's evidence suggests you are a good fit,
+        their request will appear here.</p>
+    {% endif %}
+  </section>
+
+  <div class="stack">
+    <section class="card">
+      <div class="card-head"><h2>Active mentees</h2>
+        <a class="btn-quiet" href="{{ url_for('mentor_portal.mentees') }}">All →</a>
+      </div>
+      {% if accepted %}
+        <div class="stack-sm">
+          {% for row in accepted %}
+            <div class="list-row" style="padding:9px 0">
+              {{ avatar(row.student, "sm") }}
+              <div class="list-body">
+                <div class="list-title">{{ row.student.name }}</div>
+                <div class="list-meta">{{ row.request.focus_area or 'General guidance' }}</div>
+              </div>
+              <a class="btn-quiet" href="{{ url_for('mentor_portal.mentee_detail', student_id=row.student.id) }}">View</a>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="small muted">No active mentees yet.</p>
+      {% endif %}
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Your guidance areas</h2></div>
+      <div class="row" style="gap:6px">
+        {% for area in current_user.mentor_profile.can_guide_list %}
+          <span class="tag">{{ area }}</span>
+        {% endfor %}
+      </div>
+      <p class="tiny muted" style="margin-top:10px">
+        These labels are what the matching engine compares against students' development areas.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Recent activity</h2></div>
+      {% if activity %}
+        <div class="timeline">
+          {% for item in activity %}
+            <div class="timeline-item">
+              <div class="timeline-title">{{ item.summary }}</div>
+              <div class="timeline-meta">{{ item.created_at|ago }}</div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="small muted">Nothing yet.</p>
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

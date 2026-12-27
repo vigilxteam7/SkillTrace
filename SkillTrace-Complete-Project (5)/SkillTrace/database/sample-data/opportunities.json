@@ -1,0 +1,259 @@
+{
+  "_comment": "DEMONSTRATION DATA. These are illustrative records written by the project team to show the matching engine. They are NOT live vacancies, programmes or certifications, and no provider relationship is implied. The app labels them as sample records.",
+  "opportunities": [
+    {
+      "title": "Junior backend developer internship (sample listing)",
+      "provider": "Demonstration catalogue — regional software studio",
+      "opp_type": "internship",
+      "description": "A 6-week internship working on internal APIs with a small team. Sample record used to demonstrate matching, not a live vacancy.",
+      "skills": [
+        "technical",
+        "problem_solving"
+      ],
+      "competency_tags": [
+        "Debugging",
+        "Data structures"
+      ],
+      "eligibility": "Open to students in years 2-4 who can commit 15 hours a week.",
+      "requirements": "One working project you can explain; comfort with any one programming language.",
+      "location_mode": "Hybrid",
+      "deadline_text": "Rolling applications (check the provider's own page)",
+      "link": "",
+      "link_label": "Official link to be added by the provider",
+      "is_demonstration": true
+    },
+    {
+      "title": "Open-source documentation contributor (sample listing)",
+      "provider": "Demonstration catalogue — community OSS collective",
+      "opp_type": "project",
+      "description": "Write and improve documentation for a small open-source tool. Good entry point if your technical evidence is thin but your writing is strong.",
+      "skills": [
+        "communication",
+        "technical"
+      ],
+      "competency_tags": [
+        "Concision",
+        "Plain-language explanation"
+      ],
+      "eligibility": "Anyone; no formal experience required.",
+      "requirements": "Ability to read code at a basic level and write clear English.",
+      "location_mode": "Remote",
+      "deadline_text": "Continuous intake",
+      "link": "",
+      "link_label": "Official link to be added by the provider",
+      "is_demonstration": true
+    },
+    {
+      "title": "Campus sustainability innovation challenge (sample listing)",
+      "provider": "Demonstration catalogue — inter-college innovation cell",
+      "opp_type": "competition",
+      "description": "Team competition to propose and prototype a campus sustainability intervention within four weeks.",
+      "skills": [
+        "creative",
+        "problem_solving",
+        "execution"
+      ],
+      "competency_tags": [
+        "Ideation",
+        "Constraint analysis"
+      ],
+      "eligibility": "Teams of 2-4 students from any department.",
+      "requirements": "A one-page problem statement and a prototype plan.",
+      "location_mode": "On campus",
+      "deadline_text": "Announced each semester",
+      "link": "",
+      "link_label": "Official link to be added by the provider",
+      "is_demonstration": true
+    },
+    {
+      "title": "Introduction to data analysis workshop (sample listing)",
+      "provider": "Demonstration catalogue — student data club",
+      "opp_type": "workshop",
+      "description": "Two-day hands-on workshop covering spreadsheets, basic statistics and chart literacy.",
+      "skills": [
+        "research",
+        "technical"
+      ],
+      "competency_tags": [
+        "Descriptive statistics",
+        "Interpreting data"
+      ],
+      "eligibility": "Open to all students.",
+      "requirements": "Laptop and spreadsheet software.",
+      "location_mode": "On campus",
+      "deadline_text": "Seats released before each session",
+      "link": "",
+      "link_label": "Official link to be added by the provider",
+      "is_demonstration": true
+    },
+    {
+      "title": "Cloud fundamentals certification track (sample listing)",
+      "provider": "Demonstration catalogue — certification study group",
+      "opp_type": "certification",
+      "description": "A self-paced study circle working towards an entry-level cloud certification. The team does not deliver or endorse any specific vendor exam.",
+      "skills": [
+        "technical",
+        "execution"
+      ],
+      "competency_tags": [
+        "Performance reasoning"
+      ],
+      "eligibility": "Anyone with basic programming familiarity.",
+      "requirements": "4-6 hours a week for eight weeks.",
+      "location_mode": "Remote",
+      "deadline_text": "Group starts each month",
+      "link": "",
+      "link_label": "Official link to be added by the provider",
+      "is_demonstration": true
+    },
+    {
+      "title": "Peer tutoring programme in mathematics (sample listing)",
+      "provider": "Demonstration catalogue — learning support centre",
+      "opp_type": "industry",
+      "description": "Paid peer-tutoring slots for students who can explain clearly and hold a schedule.",
+      "skills": [
+        "communication",
+        "problem_solving"
+      ],
+      "competency_tags": [
+        "Plain-language explanation",
+        "Structuring a presentation"
+      ],
+      "eligibility": "Second year and above with a B or higher in the subject.",
+      "requirements": "A short teaching demo.",
+      "location_mode": "On campus",
+      "deadline_text": "Recruitment each semester",
+      "link": "",
+      "link_label": "Official link to be added by the provider",
+      "is_demonstration": true
+    },
+    {
+      "title": "UI/UX design sprint for a campus app (sample listing)",
+      "provider": "Demonstration catalogue — student product team",
+      "opp_type": "project",
+      "description": "Two-week design sprint producing screens and a usability test report for a campus utility app.",
+      "skills": [
+        "creative",
+        "communication",
+        "research"
+      ],
+      "competency_tags": [
+        "Design justification",
+        "Ideation"
+      ],
+      "eligibility": "Designers and non-designers welcome.",
+      "requirements": "Portfolio of one design decision write-up or a sketch.",
+      "location_mode": "Hybrid",
+      "deadline_text": "Rolling applications",
+      "link": "",
+      "link_label": "Official link to be added by the provider",
+      "is_demonstration": true
+    },
+    {
+      "title": "Embedded systems summer school (sample listing)",
+      "provider": "Demonstration catalogue — electronics department outreach",
+      "opp_type": "learning",
+      "description": "Four-week summer programme on microcontrollers, sensors and low-power design.",
+      "skills": [
+        "technical",
+        "execution"
+      ],
+      "competency_tags": [
+        "Circuit debugging",
+        "Design reasoning"
+      ],
+      "eligibility": "Students who have completed one electronics course or an equivalent self-project.",
+      "requirements": "A short statement about a circuit you have built.",
+      "location_mode": "On campus",
+      "deadline_text": "Applications open in spring",
+      "link": "",
+      "link_label": "Official link to be added by the provider",
+      "is_demonstration": true
+    },
+    {
+      "title": "Technical writing freelance pool (sample listing)",
+      "provider": "Demonstration catalogue — documentation collective",
+      "opp_type": "industry",
+      "description": "Paid, small writing assignments for students who can turn notes into clear documentation.",
+      "skills": [
+        "communication",
+        "research"
+      ],
+      "competency_tags": [
+        "Concision",
+        "Source evaluation"
+      ],
+      "eligibility": "Any student with two writing samples.",
+      "requirements": "Two writing samples of 300+ words.",
+      "location_mode": "Remote",
+      "deadline_text": "Rolling applications",
+      "link": "",
+      "link_label": "Official link to be added by the provider",
+      "is_demonstration": true
+    },
+    {
+      "title": "Accessibility audit volunteer project (sample listing)",
+      "provider": "Demonstration catalogue — inclusive design group",
+      "opp_type": "project",
+      "description": "Audit two campus websites for accessibility issues and propose fixes.",
+      "skills": [
+        "research",
+        "creative",
+        "communication"
+      ],
+      "competency_tags": [
+        "Accessibility",
+        "Source evaluation"
+      ],
+      "eligibility": "Open to all students.",
+      "requirements": "A short note on why accessibility matters to you.",
+      "location_mode": "Remote",
+      "deadline_text": "Continuous intake",
+      "link": "",
+      "link_label": "Official link to be added by the provider",
+      "is_demonstration": true
+    },
+    {
+      "title": "Robotics club build team (sample listing)",
+      "provider": "Demonstration catalogue — campus robotics club",
+      "opp_type": "project",
+      "description": "Semester-long build team working on a line-following robot for an inter-college event.",
+      "skills": [
+        "technical",
+        "execution",
+        "problem_solving"
+      ],
+      "competency_tags": [
+        "Circuit debugging",
+        "Practical execution"
+      ],
+      "eligibility": "All years; beginners supported by senior members.",
+      "requirements": "Two hours a week of build time.",
+      "location_mode": "On campus",
+      "deadline_text": "Team formation at the start of each semester",
+      "link": "",
+      "link_label": "Official link to be added by the provider",
+      "is_demonstration": true
+    },
+    {
+      "title": "Language and presentation coaching (sample listing)",
+      "provider": "Demonstration catalogue — communication lab",
+      "opp_type": "learning",
+      "description": "Six sessions on structuring talks and answering questions under pressure.",
+      "skills": [
+        "communication"
+      ],
+      "competency_tags": [
+        "Handling pushback",
+        "Structuring a presentation"
+      ],
+      "eligibility": "All students.",
+      "requirements": "One short recorded introduction.",
+      "location_mode": "Online",
+      "deadline_text": "Cohorts each month",
+      "link": "",
+      "link_label": "Official link to be added by the provider",
+      "is_demonstration": true
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import icon, avatar, level_badge, empty_state %}
+{% block title %}Collaborators{% endblock %}
+{% block page_title %}Collaborators{% endblock %}
+{% block page_context %}{{ suggestions|length }} complementary profiles{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="h1">People whose strengths meet your gaps</h1>
+    <p class="lede">Peers who have demonstrated what you are still building, and whose gaps you cover.
+      Requests need acceptance from both sides.</p>
+  </div>
+</div>
+
+{% if incoming or outgoing %}
+<section class="card" style="margin-bottom:18px">
+  <div class="card-head"><h2>Collaboration requests</h2></div>
+  <div class="stack-sm">
+    {% for request in incoming %}
+      <div class="list-row" style="padding:10px 0">
+        {{ avatar(request.requester, "sm") }}
+        <div class="list-body">
+          <div class="list-title">{{ request.requester.name }} → you</div>
+          <div class="list-meta">{{ request.project_idea or 'Shared project' }} · {{ request.status_label }}</div>
+          <p class="small soft" style="margin-top:5px">“{{ request.message }}”</p>
+          {% if request.complement_note %}
+            <p class="tiny muted" style="margin-top:4px">Why we matched you: {{ request.complement_note }}</p>
+          {% endif %}
+        </div>
+        {% if request.status == 'pending' %}
+          <div class="row" style="gap:6px">
+            <form method="post" action="{{ url_for('collaborators.respond', request_id=request.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <input type="hidden" name="decision" value="accepted">
+              <button class="btn btn-sm" type="submit">Accept</button>
+            </form>
+            <form method="post" action="{{ url_for('collaborators.respond', request_id=request.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <input type="hidden" name="decision" value="declined">
+              <button class="btn btn-ghost btn-sm" type="submit">Decline</button>
+            </form>
+          </div>
+        {% else %}
+          <span class="badge badge-{{ 'teal' if request.status == 'accepted' else 'muted' }}">{{ request.status }}</span>
+        {% endif %}
+      </div>
+    {% endfor %}
+
+    {% for request in outgoing %}
+      <div class="list-row" style="padding:10px 0">
+        {{ avatar(request.recipient, "sm") }}
+        <div class="list-body">
+          <div class="list-title">You → {{ request.recipient.name }}</div>
+          <div class="list-meta">{{ request.project_idea or 'Shared project' }} · {{ request.status_label }}</div>
+        </div>
+        <span class="badge badge-{{ 'teal' if request.status == 'accepted' else ('amber' if request.status == 'pending' else 'muted') }}">
+          {{ request.status }}
+        </span>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if suggestions %}
+<div class="grid grid-2">
+  {% for row in suggestions %}
+    <article class="mentor-card">
+      <div class="mentor-top">
+        {{ avatar(row.student, "lg") }}
+        <div style="min-width:0">
+          <h2 class="h3">{{ row.student.name }}</h2>
+          <div class="small soft">{{ row.student.headline or 'Student' }}</div>
+        </div>
+        <div class="match-score">{{ row.score }}%<small>complement</small></div>
+      </div>
+      <ul class="reason-list">
+        {% for reason in row.reasons %}<li>{{ reason }}</li>{% endfor %}
+      </ul>
+      <div class="callout callout-teal" style="padding:9px 12px"><div class="small"><strong>Idea:</strong> {{ row.project_idea }}</div>
+      </div>
+      <form method="post" action="{{ url_for('collaborators.send_request', student_id=row.student.id) }}"
+            style="margin-top:4px">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="field" style="margin-bottom:10px">
+          <label for="idea-{{ row.student.id }}">Project idea (optional)</label>
+          <input class="input" id="idea-{{ row.student.id }}" name="project_idea"
+                 value="{{ row.project_idea }}">
+        </div>
+        <div class="field" style="margin-bottom:10px">
+          <label for="msg-{{ row.student.id }}">Message</label>
+          <textarea class="textarea" id="msg-{{ row.student.id }}" name="message" style="min-height:70px"
+                    placeholder="Say what you would like to build together and what you would bring."></textarea>
+        </div>
+        <button class="btn btn-sm" type="submit"> Send collaboration request</button>
+      </form>
+      {% if row.student.is_demo %}
+        <span class="badge badge-muted" style="align-self:flex-start">Demonstration profile</span>
+      {% endif %}
+    </article>
+  {% endfor %}
+</div>
+{% else %}
+  {{ empty_state("No suggestions yet",
+                 "Complementary matching needs evidence on your profile and on someone else's. Take an assessment or submit a challenge to appear in others' suggestions.",
+                 "users", url_for('challenges.index'), "Complete a challenge") }}
+{% endif %}
+
+<div class="callout callout-quiet" style="margin-top:18px">
+  <div><strong>No automatic teams.</strong> Suggestions never assign roles, and collaboration starts only
+    when both people agree. Declining is a normal outcome, not a failure.</div>
+</div>
+{% endblock %}

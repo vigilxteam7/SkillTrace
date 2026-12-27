@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import icon %}
+{% block title %}Settings{% endblock %}
+{% block page_title %}Settings{% endblock %}
+{% block page_context %}Signed in as {{ current_user.email }}{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="h1">Settings</h1>
+    <p class="lede">Keep your details and interests current — they feed the matching engines. Nothing you
+      change here rewrites your evidence history.</p>
+  </div>
+</div>
+
+<div class="grid grid-side">
+  <div class="stack">
+    <form method="post" action="{{ url_for('settings.update') }}" class="card">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="card-head"><h2>Profile</h2>
+        <span class="badge badge-{{ 'info' if current_user.role == 'student' else 'violet' }}">
+          {{ current_user.role }}
+        </span>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="name">Full name</label>
+          <input class="input" id="name" name="name" value="{{ current_user.name }}" required>
+        </div>
+        <div class="field">
+          <label for="location">Location (optional)</label>
+          <input class="input" id="location" name="location" value="{{ current_user.location or '' }}">
+        </div>
+      </div>
+      <div class="field">
+        <label for="headline">Headline</label>
+        <input class="input" id="headline" name="headline" value="{{ current_user.headline or '' }}"
+               placeholder="Third-year ECE student · builds small robots">
+      </div>
+
+      {% if current_user.role == 'student' %}
+        {% set student = current_user.student_profile %}
+        <div class="field-row">
+          <div class="field">
+            <label for="education_stage">Education stage</label>
+            <input class="input" id="education_stage" name="education_stage"
+                   value="{{ student.education_stage or '' if student else '' }}">
+          </div>
+          <div class="field">
+            <label for="institution">Institution</label>
+            <input class="input" id="institution" name="institution"
+                   value="{{ student.institution or '' if student else '' }}">
+          </div>
+        </div>
+        <div class="field">
+          <label for="goal_summary">What are you working towards?</label>
+          <textarea class="textarea" id="goal_summary" name="goal_summary" style="min-height:80px">{{ student.goal_summary or '' if student else '' }}</textarea>
+        </div>
+        <div class="field">
+          <span class="label">Interests</span>
+          <div class="chip-grid">
+            {% for interest in interest_options %}
+              <label class="chip">
+                <input type="checkbox" name="interests" value="{{ interest }}"
+                       {{ 'checked' if student and interest in student.interest_list }}>
+                <span>{{ interest }}</span>
+              </label>
+            {% endfor %}
+          </div>
+        </div>
+      {% else %}
+        {% set profile = current_user.mentor_profile %}
+        <div class="field-row">
+          <div class="field">
+            <label for="professional_role">Professional role</label>
+            <input class="input" id="professional_role" name="professional_role"
+                   value="{{ profile.professional_role if profile else '' }}">
+          </div>
+          <div class="field">
+            <label for="organisation">Organisation</label>
+            <input class="input" id="organisation" name="organisation"
+                   value="{{ profile.organisation or '' if profile else '' }}">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="availability">Availability</label>
+            <input class="input" id="availability" name="availability"
+                   value="{{ profile.availability or '' if profile else '' }}">
+          </div>
+          <div class="field">
+            <label for="max_mentees">Mentee capacity</label>
+            <input class="input" id="max_mentees" name="max_mentees" type="number" min="1" max="20"
+                   value="{{ profile.max_mentees if profile else 4 }}">
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">Dimensions you can guide</span>
+          <div class="chip-grid">
+            {% for dimension in dimensions %}
+              <label class="chip">
+                <input type="checkbox" name="expertise" value="{{ dimension.code }}"
+                       {{ 'checked' if profile and dimension.code in profile.expertise_list }}>
+                <span>{{ dimension.label }}</span>
+              </label>
+            {% endfor %}
+          </div>
+        </div>
+        <div class="field">
+          <label for="can_guide">Competencies you can coach (comma separated)</label>
+          <input class="input" id="can_guide" name="can_guide"
+                 value="{{ profile.can_guide_list|join(', ') if profile else '' }}">
+          <span class="hint">These exact labels are what the mentor-matching engine looks for.</span>
+        </div>
+        <div class="field">
+          <label for="bio">Biography</label>
+          <textarea class="textarea" id="bio" name="bio" style="min-height:90px">{{ profile.bio or '' if profile else '' }}</textarea>
+        </div>
+      {% endif %}
+
+      <button class="btn" type="submit"> Save changes</button>
+    </form>
+
+    <form method="post" action="{{ url_for('settings.password') }}" class="card">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="card-head"><h2>Change password</h2></div>
+      <div class="field-row">
+        <div class="field">
+          <label for="current_password">Current password</label>
+          <input class="input" id="current_password" name="current_password" type="password"
+                 autocomplete="current-password" required>
+        </div>
+        <div class="field">
+          <label for="new_password">New password</label>
+          <input class="input" id="new_password" name="new_password" type="password"
+                 autocomplete="new-password" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="confirm_password">Confirm new password</label>
+        <input class="input" id="confirm_password" name="confirm_password" type="password"
+               autocomplete="new-password" required>
+      </div>
+      <button class="btn btn-ghost" type="submit"> Update password</button>
+    </form>
+  </div>
+
+  <div class="stack">
+    <section class="card">
+      <div class="card-head"><h2>Account</h2></div>
+      <dl class="def-list">
+        <dt>Email</dt><dd>{{ current_user.email }}</dd>
+        <dt>Role</dt><dd>{{ current_user.role }}</dd>
+        <dt>Joined</dt><dd>{{ current_user.created_at|datefmt }}</dd>
+        <dt>Last sign-in</dt><dd>{{ current_user.last_login_at|timefmt if current_user.last_login_at else '—' }}</dd>
+        <dt>Data type</dt><dd>{{ 'Demonstration account' if current_user.is_demo else 'Your own account' }}</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>How your data is used</h2></div>
+      <ul class="small soft" style="padding-left:18px;display:flex;flex-direction:column;gap:7px">
+        <li>Assessment answers, challenge submissions and evidence are stored in this app's database.</li>
+        <li>Uploaded files are private: only your account can download them.</li>
+        <li>Mentors see a summary only if you send a request and they accept.</li>
+        <li>Deleting your account is not automated in this prototype — a real deployment must add it.</li>
+      </ul>
+    </section>
+
+    <section class="card card-dark">
+      <div class="card-head"><h2>Session</h2></div>
+      <p class="small" style="color:#a9bdd2">Signed in on this device. Passwords are stored as salted
+        PBKDF2 hashes — never in plain text.</p>
+      <form method="post" action="{{ url_for('auth.logout') }}" style="margin-top:12px">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-ghost btn-sm" type="submit" style="color:#dbe6f3;border-color:rgba(255,255,255,.25)"> Sign out
+        </button>
+      </form>
+    </section>
+  </div>
+</div>
+{% endblock %}

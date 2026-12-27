@@ -1,0 +1,74 @@
+{# Reusable presentation macros. Import with:
+   {% from "components/ui.html" import level_badge, meter, radar_chart %} #}
+
+{% macro icon(name, cls="") -%}
+<svg class="ico {{ cls }}" aria-hidden="true" focusable="false"><use href="#i-{{ name }}"></use></svg>
+{%- endmacro %}
+
+{% macro avatar(user, size="") -%}
+<span class="avatar {{ size }}">{{ user.initials }}</span>
+{%- endmacro %}
+
+{% macro level_badge(level, label=None) -%}
+{%- set tones = {"not_assessed": "muted", "insufficient": "info", "developing": "amber", "demonstrated": "teal"} -%}
+<span class="badge badge-{{ tones.get(level, 'muted') }}">{{ label or LEVELS[level].label }}</span>
+{%- endmacro %}
+
+{% macro meter(value, colour=None, height=None, extra="") -%}
+<div class="meter {{ extra }}" style="{% if height %}--h:{{ height }}px;{% endif %}">
+  <span style="width: {{ [value|float, 100]|min }}%;{% if colour %}background:{{ colour }};{% endif %}"></span>
+</div>
+{%- endmacro %}
+
+{% macro ring(percent, size=104, stroke=9, label=None) -%}
+{%- set r = (size - stroke) / 2 -%}
+{%- set c = 2 * 3.14159 * r -%}
+<svg class="ring" width="{{ size }}" height="{{ size }}" viewBox="0 0 {{ size }} {{ size }}" role="img" aria-label="{{ percent }} percent">
+  <circle class="ring-track" cx="{{ size/2 }}" cy="{{ size/2 }}" r="{{ r }}" fill="none" stroke-width="{{ stroke }}"/>
+  <circle class="ring-fill" cx="{{ size/2 }}" cy="{{ size/2 }}" r="{{ r }}" fill="none" stroke-width="{{ stroke }}"
+          stroke-dasharray="{{ c }}" stroke-dashoffset="{{ c - (c * percent / 100) }}"
+          transform="rotate(-90 {{ size/2 }} {{ size/2 }})"/>
+  <text x="50%" y="50%" text-anchor="middle" dominant-baseline="central"
+        style="font-family:var(--font-display);font-size:{{ size*0.26 }}px;font-weight:600;fill:currentColor">{{ percent }}%</text>
+</svg>
+{%- endmacro %}
+
+{% macro radar_chart(profile, dark=False) -%}
+<svg class="radar" viewBox="0 0 240 216" role="img"
+     aria-label="Radar chart of six skill dimensions">
+  {% for ring_points in profile.radar_rings %}
+    <polygon class="radar-ring" points="{{ ring_points }}"/>
+  {% endfor %}
+  {% for axis in profile.radar_axes %}
+    <line class="radar-axis" x1="120" y1="110" x2="{{ axis.x }}" y2="{{ axis.y }}"/>
+  {% endfor %}
+  <polygon class="radar-shape"
+           points="{% for point in profile.radar %}{{ point[0] }},{{ point[1] }} {% endfor %}"/>
+  {% for point in profile.radar %}
+    <circle class="radar-dot" cx="{{ point[0] }}" cy="{{ point[1] }}" r="3.4"/>
+  {% endfor %}
+  {% for axis in profile.radar_axes %}
+    <text class="radar-label" x="{{ axis.label_x }}" y="{{ axis.label_y }}"
+          text-anchor="{{ axis.anchor }}">{{ axis.short }}</text>
+  {% endfor %}
+</svg>
+{%- endmacro %}
+
+{% macro dim_swatch(colour) -%}
+<span class="dim-swatch" style="background: {{ colour }}"></span>
+{%- endmacro %}
+
+{% macro empty_state(title, text, icon_name="compass", action_url=None, action_label=None) -%}
+<div class="empty">
+  <h3>{{ title }}</h3>
+  <p>{{ text }}</p>
+  {% if action_url %}<a class="btn btn-sm" href="{{ action_url }}">{{ action_label or "Continue" }}</a>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro evidence_badge(evidence) -%}
+{%- set tones = {"verified": "teal", "partial": "amber", "pending": "muted"} -%}
+<span class="badge badge-{{ tones.get(evidence.verification_status, 'muted') }}">
+  {% if evidence.verification_status == "verified" %}Verified{% elif evidence.verification_status == "partial" %}Partial{% else %}Awaiting verification{% endif %}
+</span>
+{%- endmacro %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import icon, evidence_badge, empty_state %}
+{% block title %}Evidence{% endblock %}
+{% block page_title %}Submit evidence{% endblock %}
+{% block page_context %}{{ items|length }} items · {{ verified|length }} verified{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="h1">Your work, verified</h1>
+    <p class="lede">Projects, documents, photos and links are welcome. An upload on its own is never
+      treated as proof — you explain your own contribution, answer three follow-up questions, and only
+      then does the evidence count towards a dimension.</p>
+  </div>
+  <div class="page-head-actions">
+    <a class="btn" href="{{ url_for('evidence.new') }}"> Add evidence</a>
+  </div>
+</div>
+
+{% if not items %}
+  {{ empty_state("No evidence submitted yet",
+                 "Upload a project file, a report you wrote, photos of something you built, or a link to a hosted project. Then explain what you personally did.",
+                 "upload", url_for('evidence.new'), "Submit your first item") }}
+{% else %}
+  <div class="grid grid-2">
+    {% for item in items %}
+      <article class="evidence-card">
+        <div class="row-between">
+          <span class="badge badge-muted">{{ item.item_type }}</span>
+          {{ evidence_badge(item) }}
+        </div>
+        <h2 class="h3" style="margin-top:10px">{{ item.title }}</h2>
+        <p class="small soft" style="margin-top:5px">{{ item.description|truncate(140) }}</p>
+        <div class="row" style="margin-top:10px;gap:6px">
+          <span class="tag">{{ item.dimension|replace('_',' ') }}</span>
+          {% if item.competency %}<span class="tag">{{ item.competency }}</span>{% endif %}
+          <span class="tag">{{ item.created_at|datefmt }}</span>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <a class="btn btn-ghost btn-sm" href="{{ url_for('evidence.detail', evidence_id=item.id) }}">
+            {{ 'View verification' if item.verification_status != 'verified' else 'Details' }}
+          </a>
+          {% if item.file_name %}
+            <a class="btn-quiet" href="{{ url_for('evidence.download', evidence_id=item.id) }}">Download file</a>
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% endif %}
+{% endblock %}

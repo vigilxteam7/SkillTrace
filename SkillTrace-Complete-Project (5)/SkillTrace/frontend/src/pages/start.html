@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import icon %}
+{% block title %}How do you want to begin?{% endblock %}
+{% block page_title %}Choose your entry point{% endblock %}
+{% block page_context %}You can switch at any time — everything lands in the same profile{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="h1">How do you want to begin, {{ current_user.first_name }}?</h1>
+    <p class="lede">Four ways in, one profile. Move between them whenever you like.</p>
+  </div>
+</div>
+
+<div class="grid grid-2">
+  <article class="card">
+    <div class="row-between">
+      <span class="badge badge-info">A · Exploration-first</span>
+      <span class="tiny muted">5 minutes</span>
+    </div>
+    <h2 class="h3" style="margin-top:12px">I don’t know what I’m good at yet</h2>
+    <p class="small soft" style="margin-top:6px">
+      Tell us what you enjoy and what you have done for fun. You get suggested directions and a
+      starter mini-challenge. Interest is a starting point, never proof of skill.
+    </p>
+    <a class="btn btn-ghost btn-sm" style="margin-top:14px" href="{{ url_for('discover.index') }}">
+      Explore interests
+    </a>
+  </article>
+
+  <article class="card">
+    <div class="row-between">
+      <span class="badge badge-violet">B · Assessment-first</span>
+      <span class="tiny muted">8-12 minutes</span>
+    </div>
+    <h2 class="h3" style="margin-top:12px">I want to test what I already know</h2>
+    <p class="small soft" style="margin-top:6px">
+      Choose a skill category and answer 5–9 adaptive questions. Difficulty rises after two correct
+      answers and eases when you struggle. You get a competency breakdown and its limits.
+    </p>
+    <a class="btn btn-ghost btn-sm" style="margin-top:14px" href="{{ url_for('assess.index') }}">
+      Take an assessment
+    </a>
+  </article>
+
+  <article class="card">
+    <div class="row-between">
+      <span class="badge badge-amber">C · Evidence-first</span>
+      <span class="tiny muted">10 minutes</span>
+    </div>
+    <h2 class="h3" style="margin-top:12px">I already have work to show</h2>
+    <p class="small soft" style="margin-top:6px">
+      Upload a project, document or link, explain exactly what you did, and answer three follow-up
+      questions. Only verified evidence lifts a dimension.
+    </p>
+    <a class="btn btn-ghost btn-sm" style="margin-top:14px" href="{{ url_for('evidence.new') }}">
+      Submit evidence
+    </a>
+  </article>
+
+  <article class="card card-dark">
+    <div class="row-between">
+      <span class="badge badge-dark">D · Combined journey</span>
+      <span class="badge badge-teal">Recommended</span>
+    </div>
+    <h2 class="h3" style="margin-top:12px">Give me the full picture</h2>
+    <p class="small" style="color:#a9bdd2;margin-top:6px">
+      Start from your dashboard: explore a little, take one short assessment, complete one practical
+      challenge, then let the roadmap decide what is missing. This is how the sample profiles were built.
+    </p>
+    <a class="btn btn-sm" style="margin-top:14px" href="{{ url_for('dashboard.home') }}">
+      Open my dashboard
+    </a>
+  </article>
+</div>
+
+<div class="callout callout-quiet" style="margin-top:22px">
+  <div>
+    <strong>Nothing here is permanent.</strong> A dimension you have not touched shows “Not yet assessed”,
+    not a failure. Any new challenge, assessment or verified upload updates the same profile immediately.
+  </div>
+</div>
+{% endblock %}

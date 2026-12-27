@@ -1,0 +1,63 @@
+# ---------------------------------------------------------------------------
+# Render blueprint — verified against Render's FREE plan limits.
+#
+# Free web services on Render:
+#   * have an EPHEMERAL filesystem (no persistent disk can be attached)
+#   * have NO shell / SSH access
+#   * spin down after 15 minutes without traffic
+#   * are limited to one instance, 512 MB RAM, 750 instance-hours per month
+#
+# Therefore this blueprint deliberately contains NO `disk:` block and NO
+# `databases:` block — both of those require a paid plan (or expire after 30
+# days). Data written to the container is lost on every deploy, restart and
+# spin-down. Read docs/deployment-guide.md before choosing a plan.
+#
+# Deploy:  Render Dashboard -> New -> Blueprint -> pick this repository.
+# ---------------------------------------------------------------------------
+services:
+  - type: web
+    name: skilltrace
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn "backend:create_app()" --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 60
+    healthCheckPath: /healthz
+    envVars:
+      # Render generates this once and keeps it stable across deploys.
+      - key: SECRET_KEY
+        generateValue: true
+      - key: FLASK_ENV
+        value: production
+      - key: SESSION_COOKIE_SECURE
+        value: "1"
+      # "1" seeds the demo students/mentors on the first boot so judges can log
+      # in. Set to "0" for a real deployment, then delete the demo accounts.
+      - key: SEED_DEMO_DATA
+        value: "1"
+      - key: PYTHON_VERSION
+        value: 3.12.6
+      # Optional external PostgreSQL (Neon, Supabase, Railway, or a paid Render
+      # database). Leave UNSET to use SQLite inside the ephemeral container —
+      # convenient for a demo, but the data resets on every deploy/restart.
+      # - key: DATABASE_URL
+      #   sync: false
+      # When DATABASE_URL is set, also uncomment the upload folder:
+      # - key: UPLOAD_FOLDER
+      #   value: /var/data/uploads
+
+# ---------------------------------------------------------------------------
+# PAID PLAN ONLY (uncomment if you upgrade this service to a paid instance).
+# A disk gives uploads + SQLite somewhere permanent to live; a Render Postgres
+# database removes the 30-day expiry of free databases. A disk pins the service
+# to a single instance and disables zero-downtime deploys.
+# ---------------------------------------------------------------------------
+#    disk:
+#      name: skilltrace-data
+#      mountPath: /var/data
+#      sizeGB: 1
+#
+#databases:
+#  - name: skilltrace-db
+#    plan: basic-256mb
+#    databaseName: skilltrace
+#    user: skilltrace

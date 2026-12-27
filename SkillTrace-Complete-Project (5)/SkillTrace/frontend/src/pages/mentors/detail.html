@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import icon, avatar, level_badge %}
+{% block title %}{{ mentor.name }}{% endblock %}
+{% block page_title %}Mentor profile{% endblock %}
+{% block page_context %}{{ profile.professional_role }}{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div class="row" style="gap:16px;align-items:flex-start">
+    {{ avatar(mentor, "lg") }}
+    <div>
+      <h1 class="h1" style="margin-top:8px">{{ mentor.name }}</h1>
+      <p class="lede">{{ profile.professional_role }}{% if profile.organisation %} · {{ profile.organisation }}{% endif %}</p>
+      <div class="row" style="margin-top:8px;gap:8px">
+        {% if mentor.is_demo %}<span class="badge badge-muted">Demonstration mentor</span>{% endif %}
+        <span class="badge badge-info">{{ profile.years_experience }} years experience</span>
+        <span class="badge badge-muted">{{ profile.meeting_mode }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="page-head-actions">
+    <a class="btn btn-ghost" href="{{ url_for('mentors.index') }}">All mentors</a>
+  </div>
+</div>
+
+<div class="grid grid-side">
+  <div class="stack">
+    <section class="card">
+      <div class="card-head"><h2>About</h2></div>
+      <p class="small soft">{{ profile.bio or 'No biography provided.' }}</p>
+      <dl class="def-list" style="margin-top:16px">
+        <dt>Availability</dt><dd>{{ profile.availability or 'Not stated' }}</dd>
+        <dt>Mentors in</dt><dd>{{ profile.expertise_list|map('replace','_',' ')|join(', ') or '—' }}</dd>
+        <dt>Can guide</dt><dd>{{ profile.can_guide_list|join(', ') or '—' }}</dd>
+        <dt>Focus areas</dt><dd>{{ profile.mentorship_areas|join(', ') or '—' }}</dd>
+        <dt>Capacity</dt><dd>{{ profile.max_mentees }} mentees</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Request mentorship</h2>
+        {% if existing_request %}
+          <span class="badge badge-{{ 'teal' if existing_request.status == 'accepted' else ('amber' if existing_request.status == 'pending' else 'muted') }}">
+            {{ existing_request.status_label }}
+          </span>
+        {% endif %}
+      </div>
+
+      {% if existing_request %}
+        <p class="small soft">
+          You already contacted {{ mentor.first_name }} on {{ existing_request.created_at|datefmt }}.
+          {% if existing_request.status == 'pending' %}They have not responded yet — you can withdraw it
+          from the mentor list.{% elif existing_request.status == 'accepted' %}Mentorship is active; use
+          the contact route you agreed on.{% else %}{{ existing_request.mentor_note or 'They could not take this on right now.' }}{% endif %}
+        </p>
+      {% else %}
+        <form method="post" action="{{ url_for('mentors.send_request', mentor_id=mentor.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <div class="field">
+            <label for="focus_area">What do you want help with?</label>
+            <input class="input" id="focus_area" name="focus_area"
+                   placeholder="Hardware debugging, presentation practice…"
+                   value="{{ match.focus_areas[0] if match and match.focus_areas else '' }}">
+          </div>
+          <div class="field">
+            <label for="message">Your message</label>
+            <textarea class="textarea" id="message" name="message" data-counter="msg-count"
+              placeholder="Introduce yourself, mention what you have built or assessed, and say what you need."></textarea>
+            <span class="hint"><span id="msg-count">0 words</span> · at least 15 words · your profile summary is not shared automatically</span>
+          </div>
+          <button class="btn" type="submit"> Send request</button>
+        </form>
+      {% endif %}
+    </section>
+  </div>
+
+  <div class="stack">
+    {% if match %}
+    <section class="card">
+      <div class="card-head">
+        <h2>Why this match</h2>
+        <span class="badge badge-teal">{{ match.score }}%</span>
+      </div>
+      <ul class="reason-list">
+        {% for reason in match.reasons %}<li>{{ reason }}</li>{% endfor %}
+      </ul>
+      {% if match.basis == 'interests' %}
+        <div class="callout callout-amber" style="margin-top:12px">
+          <div>Your profile has limited evidence, so this suggestion is based on stated interests rather
+            than demonstrated skills.</div>
+        </div>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    <section class="card">
+      <div class="card-head"><h2>Your current signal</h2></div>
+      <p class="tiny muted" style="margin-bottom:10px">What a mentor would see if you asked them to review your profile.</p>
+      <div class="stack-sm">
+        {% for code, summary in student_summary.items() %}
+          <div class="row-between small">
+            <span>{{ summary.label }}</span>
+            {{ level_badge(summary.level) }}
+          </div>
+        {% endfor %}
+      </div>
+      <p class="tiny muted" style="margin-top:12px">
+        Sharing is manual: nothing is sent until you choose to show it.
+      </p>
+    </section>
+  </div>
+</div>
+{% endblock %}

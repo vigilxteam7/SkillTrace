@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import icon %}
+{% block title %}Discover skills{% endblock %}
+{% block page_title %}Discover skills{% endblock %}
+{% block page_context %}Exploration-first · interests suggest, they never prove{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="h1">Start with what you enjoy</h1>
+    <p class="lede">Pick what you are drawn to and describe how you spend your time. You get suggested
+      directions and a starter challenge; interest alone never becomes evidence.</p>
+  </div>
+</div>
+
+<div class="grid grid-side">
+  <form method="post" action="{{ url_for('discover.suggest') }}" class="card">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="field">
+      <span class="label">1. Pick your interests</span>
+      <div class="chip-grid">
+        {% for interest in interest_options %}
+          <label class="chip">
+            <input type="checkbox" name="interests" value="{{ interest }}"
+                   {{ 'checked' if interest in selected }}>
+            <span>{{ interest }}</span>
+          </label>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="activities">2. What do you actually spend time on?</label>
+      <textarea class="textarea" id="activities" name="activities" data-counter="activities-count"
+        placeholder="For example: I fixed the family Wi-Fi router, I edit my cousin's wedding videos, I run a small Instagram page about local birds, I help my brother with maths homework."></textarea>
+      <span class="hint"><span id="activities-count">0 words</span> · free text, no wrong answers</span>
+    </div>
+
+    <div class="field">
+      <label for="energising">3. Describe a moment you enjoyed solving something (optional)</label>
+      <textarea class="textarea" id="energising" name="energising" style="min-height:92px"
+        placeholder="What was the problem, what did you try, and how did it feel when it worked?"></textarea>
+    </div>
+
+    <button class="btn" type="submit"> Suggest directions for me</button>
+  </form>
+
+  <div class="stack">
+    <section class="card">
+      <div class="card-head"><h2>How this works</h2></div>
+      <ol class="small soft" style="padding-left:18px;display:flex;flex-direction:column;gap:9px">
+        <li>Your interests are matched against skill categories with a simple keyword rule set.</li>
+        <li>You get up to three suggested directions, each with the reason it appeared.</li>
+        <li>Each direction opens a starter mini-challenge at foundation difficulty.</li>
+        <li>Only completing that challenge creates real evidence — interests are stored as
+            <strong>non-evidence signals</strong> with very low confidence.</li>
+      </ol>
+    </section>
+    <div class="callout callout-amber">
+      <div><strong>An interest is not a skill.</strong> Liking music does not mean you can compose.
+        SkillTrace treats interests as a compass, and evidence as the map.</div>
+    </div>
+    {% if last %}
+    <section class="card">
+      <div class="card-head"><h2>Recently</h2></div>
+      <div class="timeline">
+        {% for activity in last %}
+          <div class="timeline-item">
+            <div class="timeline-title">{{ activity.summary }}</div>
+            <div class="timeline-meta">{{ activity.created_at|ago }}</div>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

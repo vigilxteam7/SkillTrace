@@ -1,0 +1,19 @@
+<header class="public-nav" data-public-nav>
+  <a class="brand" href="{{ url_for('dashboard.landing') }}">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M4 18c2.4-.8 2.8-5.6 5.2-7.2s4 2.4 5.6.8S16.6 7.6 18.2 6.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="4" cy="18" r="1.9" fill="#fff"/><circle cx="19" cy="6.5" r="1.5" fill="#fff"/></svg>
+    </span>
+    <span>
+      <span class="brand-name">SkillTrace</span>
+      <span class="brand-tag">Discover · Develop · Connect</span>
+    </span>
+  </a>
+  <button class="public-nav-toggle" data-public-nav-toggle aria-expanded="false" aria-controls="public-menu" aria-label="Open menu">
+    <svg aria-hidden="true"><use href="#i-menu"></use></svg>
+  </button>
+  <nav class="public-nav-links" id="public-menu" aria-label="Site">
+    <a href="{{ url_for('dashboard.landing') }}#how-it-works">How it works</a>
+    <a href="{{ url_for('auth.login') }}">Sign in</a>
+    <a class="btn btn-sm" href="{{ url_for('auth.register') }}">Create account</a>
+  </nav>
+</header>

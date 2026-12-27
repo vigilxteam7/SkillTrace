@@ -1,0 +1,1057 @@
+{
+  "_comment": "Practical challenges with published rubrics. Scores are produced by deterministic keyword/structure checks (backend/services/evaluation_service.py).",
+  "challenges": [
+    {
+      "slug": "explain-a-concept-simply",
+      "title": "Explain a concept in plain language",
+      "category": "communication",
+      "dimension": "communication",
+      "difficulty": 2,
+      "competency": "Plain-language explanation",
+      "estimated_minutes": 20,
+      "submission_type": "text",
+      "summary": "Pick something you genuinely understand and make it land for a 12-year-old.",
+      "instructions": "1. Choose one concept you already know (for example recursion, a database, voltage, or a gradient).\n2. In 80-120 words, explain it to a smart 12-year-old using everyday language and one concrete comparison. No jargon unless you define it.\n3. Finish with one sentence: 'I would know they understood if ...' describing how you would check.",
+      "rubric": [
+        {
+          "criterion": "Everyday comparison used",
+          "weight": 30,
+          "min_words": 60,
+          "hint": "Add a comparison with something familiar, using words like 'think of it like'.",
+          "keywords": [
+            "like",
+            "imagine",
+            "think of",
+            "for example"
+          ]
+        },
+        {
+          "criterion": "Concept explained without unexplained jargon",
+          "weight": 30,
+          "min_words": 60,
+          "hint": "Link the idea to a consequence: '... which means ...'.",
+          "keywords": [
+            "because",
+            "so",
+            "which means"
+          ]
+        },
+        {
+          "criterion": "Clear length and structure (80-120 words)",
+          "weight": 15,
+          "min_words": 80,
+          "hint": "Keep it tight: 80-120 words."
+        },
+        {
+          "criterion": "States how understanding would be checked",
+          "weight": 25,
+          "min_words": 10,
+          "hint": "Add the sentence 'I would know they understood if ...'.",
+          "keywords": [
+            "know",
+            "understand",
+            "would",
+            "test",
+            "explain back"
+          ]
+        }
+      ],
+      "next_activity": "Move on to 'Structure a five-minute talk' to practise explaining to a larger audience."
+    },
+    {
+      "slug": "fix-the-off-by-one-bug",
+      "title": "Find and fix an off-by-one bug",
+      "category": "programming",
+      "dimension": "technical",
+      "difficulty": 1,
+      "competency": "Debugging",
+      "estimated_minutes": 15,
+      "submission_type": "text",
+      "summary": "A loop prints one extra line. Fix it and explain the cause in your own words.",
+      "instructions": "The loop below should print 1, 2, 3, 4 but prints 1, 2, 3, 4, 5.\n\nfor i in range(1, 6):\n    print(i)\n\n1. Paste your corrected version.\n2. Explain in 3-4 sentences why the original printed an extra number, and name the general class of bug it belongs to.\n3. Add one other example where this class of bug could appear.",
+      "rubric": [
+        {
+          "criterion": "Corrected code pasted",
+          "weight": 30,
+          "min_words": 10,
+          "hint": "Paste the corrected loop, not just a description.",
+          "keywords": [
+            "range",
+            "print"
+          ]
+        },
+        {
+          "criterion": "Cause explained",
+          "weight": 40,
+          "min_words": 30,
+          "hint": "Explain that range() excludes the stop value - that is the essence.",
+          "keywords": [
+            "stop",
+            "exclusive",
+            "off-by-one",
+            "range",
+            "includes"
+          ]
+        },
+        {
+          "criterion": "Second example of the same bug class given",
+          "weight": 30,
+          "min_words": 15,
+          "hint": "Give a concrete second example, e.g. list indexing or slicing.",
+          "keywords": [
+            "array",
+            "index",
+            "list",
+            "length",
+            "last",
+            "boundary"
+          ]
+        }
+      ],
+      "next_activity": "Try the Intermediate challenge 'Explain an algorithm you rely on'."
+    },
+    {
+      "slug": "explain-an-algorithm",
+      "title": "Explain an algorithm you rely on",
+      "category": "programming",
+      "dimension": "technical",
+      "difficulty": 2,
+      "competency": "Explaining an algorithm",
+      "estimated_minutes": 25,
+      "submission_type": "text",
+      "summary": "Describe an algorithm step by step, its cost, and when it is the wrong tool.",
+      "instructions": "Choose one algorithm you have used (binary search, bubble sort, breadth-first search, a hash lookup).\n1. Write the steps a computer follows, in order and numbered.\n2. Say roughly how the cost grows with input size.\n3. Describe one situation where choosing it would be a mistake, and what you would choose instead.",
+      "rubric": [
+        {
+          "criterion": "Numbered step-by-step description",
+          "weight": 35,
+          "min_words": 50,
+          "hint": "Use numbered steps so a reader could follow them.",
+          "keywords": [
+            "step",
+            "compare",
+            "repeat",
+            "until",
+            "next"
+          ]
+        },
+        {
+          "criterion": "Cost described in plain words",
+          "weight": 25,
+          "min_words": 20,
+          "hint": "Describe how the cost grows, not just the name of the complexity.",
+          "keywords": [
+            "grow",
+            "slow",
+            "fast",
+            "double",
+            "log",
+            "o("
+          ]
+        },
+        {
+          "criterion": "A case where it is a bad choice",
+          "weight": 25,
+          "min_words": 20,
+          "hint": "Name the situation and the alternative.",
+          "keywords": [
+            "instead",
+            "not",
+            "would",
+            "sort",
+            "unsorted",
+            "memory"
+          ]
+        },
+        {
+          "criterion": "Explanation is readable (100+ words)",
+          "weight": 15,
+          "min_words": 100,
+          "hint": "Aim for 100+ words."
+        }
+      ],
+      "next_activity": "Ask a mentor to review your explanation in a 20-minute session."
+    },
+    {
+      "slug": "rewrite-a-slow-script",
+      "title": "Rewrite a slow script",
+      "category": "programming",
+      "dimension": "execution",
+      "difficulty": 3,
+      "competency": "Performance reasoning",
+      "estimated_minutes": 40,
+      "submission_type": "text_or_file",
+      "summary": "Take a slow loop over a large file and make it stream instead of loading everything.",
+      "instructions": "Scenario: a script reads a 2 GB CSV, builds a list of every row, then filters it. It runs out of memory.\n1. Write a streaming version in Python (attach the file if you prefer).\n2. Explain what you changed and why memory improves.\n3. Say how you would measure the improvement before and after.",
+      "rubric": [
+        {
+          "criterion": "Streaming approach shown",
+          "weight": 35,
+          "min_words": 40,
+          "hint": "Show code that reads row by row.",
+          "keywords": [
+            "with open",
+            "for line",
+            "csv.reader",
+            "readline",
+            "yield",
+            "stream"
+          ]
+        },
+        {
+          "criterion": "Memory reasoning explained",
+          "weight": 30,
+          "min_words": 40,
+          "hint": "Explain why only one row is held at a time.",
+          "keywords": [
+            "memory",
+            "one row",
+            "load",
+            "all",
+            "once",
+            "buffer"
+          ]
+        },
+        {
+          "criterion": "Measurement plan",
+          "weight": 25,
+          "min_words": 25,
+          "hint": "Say what you would measure and how.",
+          "keywords": [
+            "time",
+            "measure",
+            "memory",
+            "profile",
+            "before",
+            "after"
+          ]
+        },
+        {
+          "criterion": "File attached (optional but valued)",
+          "weight": 10,
+          "min_words": 0,
+          "hint": "Attach your .py file if you wrote one."
+        }
+      ],
+      "next_activity": "Submit this as verified evidence on your profile once you explain your contribution."
+    },
+    {
+      "slug": "triage-three-deadlines",
+      "title": "Triage three deadlines",
+      "category": "problem-solving",
+      "dimension": "problem_solving",
+      "difficulty": 1,
+      "competency": "Prioritisation",
+      "estimated_minutes": 15,
+      "submission_type": "text",
+      "summary": "Three commitments land on the same day. Decide the order and defend it.",
+      "instructions": "Scenario: on Friday you must submit (a) a graded assignment worth 20% of a module, (b) a competition entry your team depends on, and (c) travel home with your family.\n1. Rank the three and give your reason for the order.\n2. State what you would deliberately drop or partially complete.\n3. Name one risk in your plan and how you would reduce it.",
+      "rubric": [
+        {
+          "criterion": "Clear ranked order",
+          "weight": 30,
+          "min_words": 20,
+          "hint": "State the order explicitly.",
+          "keywords": [
+            "first",
+            "second",
+            "third",
+            "order",
+            "then"
+          ]
+        },
+        {
+          "criterion": "Reasoning based on impact, not comfort",
+          "weight": 30,
+          "min_words": 40,
+          "hint": "Explain the consequence of delay for each item.",
+          "keywords": [
+            "impact",
+            "consequence",
+            "because",
+            "team",
+            "depend",
+            "graded"
+          ]
+        },
+        {
+          "criterion": "What is dropped or reduced",
+          "weight": 20,
+          "min_words": 15,
+          "hint": "Name the trade-off honestly.",
+          "keywords": [
+            "drop",
+            "reduce",
+            "partial",
+            "ask",
+            "defer",
+            "smaller"
+          ]
+        },
+        {
+          "criterion": "One risk and its mitigation",
+          "weight": 20,
+          "min_words": 15,
+          "hint": "Add a risk and a concrete fallback.",
+          "keywords": [
+            "risk",
+            "if",
+            "plan b",
+            "reduce",
+            "tell",
+            "early"
+          ]
+        }
+      ],
+      "next_activity": "Run the same analysis on your own week in the Growth roadmap."
+    },
+    {
+      "slug": "analyse-a-delayed-project",
+      "title": "Analyse a delayed team project",
+      "category": "problem-solving",
+      "dimension": "problem_solving",
+      "difficulty": 2,
+      "competency": "Constraint analysis",
+      "estimated_minutes": 25,
+      "submission_type": "text",
+      "summary": "Diagnose why a project slipped, then recommend a plan with explicit trade-offs.",
+      "instructions": "Scenario: a four-person project is two weeks behind with a demo in ten days. Two members are handling most of the work; the demo cannot move.\n1. List three likely causes (not symptoms).\n2. Give two options with a cost and a benefit each.\n3. Recommend one option and state what you are giving up.",
+      "rubric": [
+        {
+          "criterion": "Three root causes, not symptoms",
+          "weight": 30,
+          "min_words": 45,
+          "hint": "Aim for causes such as unclear ownership or scope creep.",
+          "keywords": [
+            "because",
+            "workload",
+            "unclear",
+            "scope",
+            "owner",
+            "blocked"
+          ]
+        },
+        {
+          "criterion": "Two options with cost and benefit",
+          "weight": 30,
+          "min_words": 50,
+          "hint": "Compare options explicitly.",
+          "keywords": [
+            "option",
+            "cost",
+            "benefit",
+            "instead"
+          ]
+        },
+        {
+          "criterion": "Recommendation with a stated trade-off",
+          "weight": 25,
+          "min_words": 30,
+          "hint": "Say what is sacrificed.",
+          "keywords": [
+            "recommend",
+            "give up",
+            "drop",
+            "scope",
+            "accept"
+          ]
+        },
+        {
+          "criterion": "Risk named",
+          "weight": 15,
+          "min_words": 15,
+          "hint": "Add one risk and a checkpoint.",
+          "keywords": [
+            "risk",
+            "if",
+            "fallback",
+            "checkpoint"
+          ]
+        }
+      ],
+      "next_activity": "Take the 'Respond to a difficult scenario' challenge in Communication."
+    },
+    {
+      "slug": "structure-a-five-minute-talk",
+      "title": "Structure a five-minute talk",
+      "category": "communication",
+      "dimension": "communication",
+      "difficulty": 2,
+      "competency": "Structuring a presentation",
+      "estimated_minutes": 20,
+      "submission_type": "text",
+      "summary": "Turn a project into a five-minute talk someone would actually follow.",
+      "instructions": "Plan a five-minute talk about a project you built.\n1. Write the outline with rough timings (0:00-0:30 ...).\n2. Write the exact first two sentences you would say.\n3. Say what you would cut if you were given only three minutes.",
+      "rubric": [
+        {
+          "criterion": "Timed outline",
+          "weight": 30,
+          "min_words": 40,
+          "hint": "Include rough timings for each part.",
+          "keywords": [
+            "0:",
+            "minute",
+            "opening",
+            "demo",
+            "close"
+          ]
+        },
+        {
+          "criterion": "Opening lines written out",
+          "weight": 25,
+          "min_words": 20,
+          "hint": "Write the actual sentences, not a description of them.",
+          "keywords": [
+            "problem",
+            "today",
+            "imagine",
+            "we built",
+            "i built"
+          ]
+        },
+        {
+          "criterion": "Demonstration or proof included",
+          "weight": 20,
+          "min_words": 15,
+          "hint": "Plan where you show the thing working.",
+          "keywords": [
+            "demo",
+            "show",
+            "result",
+            "screen"
+          ]
+        },
+        {
+          "criterion": "Cut plan for three minutes",
+          "weight": 25,
+          "min_words": 20,
+          "hint": "Say what survives a three-minute version.",
+          "keywords": [
+            "cut",
+            "drop",
+            "keep",
+            "shorten"
+          ]
+        }
+      ],
+      "next_activity": "Deliver the talk to one person and record how long it actually took."
+    },
+    {
+      "slug": "respond-to-a-difficult-scenario",
+      "title": "Respond to a difficult scenario",
+      "category": "communication",
+      "dimension": "communication",
+      "difficulty": 3,
+      "competency": "Handling pushback",
+      "estimated_minutes": 25,
+      "submission_type": "text",
+      "summary": "A stakeholder pushes back on your plan in a public meeting. Write your reply.",
+      "instructions": "Scenario: after your demo, a senior reviewer says: 'This solves a problem nobody has. I would not fund it.' Twelve people are in the room.\n1. Write your reply in 120-180 words exactly as you would say it.\n2. Then add a private note listing what you would check afterwards.",
+      "rubric": [
+        {
+          "criterion": "Acknowledges the challenge without collapsing",
+          "weight": 25,
+          "min_words": 50,
+          "hint": "Acknowledge first, then bring evidence.",
+          "keywords": [
+            "thank",
+            "understand",
+            "fair",
+            "point",
+            "however",
+            "evidence"
+          ]
+        },
+        {
+          "criterion": "Evidence or a test proposed",
+          "weight": 30,
+          "min_words": 50,
+          "hint": "Propose something checkable rather than an opinion.",
+          "keywords": [
+            "data",
+            "evidence",
+            "test",
+            "users",
+            "we found",
+            "measure",
+            "pilot"
+          ]
+        },
+        {
+          "criterion": "Keeps the door open for their decision",
+          "weight": 20,
+          "min_words": 40,
+          "hint": "Respect the decision owner.",
+          "keywords": [
+            "decision",
+            "you",
+            "agree",
+            "if",
+            "next",
+            "together"
+          ]
+        },
+        {
+          "criterion": "Private follow-up note included",
+          "weight": 25,
+          "min_words": 30,
+          "hint": "Add what you would verify afterwards.",
+          "keywords": [
+            "check",
+            "follow",
+            "ask",
+            "after",
+            "learn"
+          ]
+        }
+      ],
+      "next_activity": "Reflect this in your Communication dimension with a mentor conversation."
+    },
+    {
+      "slug": "redesign-a-noticeboard",
+      "title": "Redesign a college noticeboard",
+      "category": "creative-design",
+      "dimension": "creative",
+      "difficulty": 1,
+      "competency": "Ideation",
+      "estimated_minutes": 20,
+      "submission_type": "text_or_file",
+      "summary": "Make an ignored corridor noticeboard actually get read.",
+      "instructions": "Your department noticeboard is ignored. Students only check WhatsApp groups.\n1. Describe three specific changes (layout, content, placement, timing - your call).\n2. Say who each change helps and why.\n3. Sketch or describe the new layout; attach an image or PDF if you like.",
+      "rubric": [
+        {
+          "criterion": "Three concrete changes",
+          "weight": 35,
+          "min_words": 40,
+          "hint": "Be specific: what exactly changes?",
+          "keywords": [
+            "change",
+            "move",
+            "colour",
+            "size",
+            "section",
+            "date"
+          ]
+        },
+        {
+          "criterion": "Who benefits and why",
+          "weight": 30,
+          "min_words": 40,
+          "hint": "Tie each change to a reader.",
+          "keywords": [
+            "student",
+            "benefit",
+            "because",
+            "find",
+            "quick",
+            "first year"
+          ]
+        },
+        {
+          "criterion": "Layout described or attached",
+          "weight": 20,
+          "min_words": 20,
+          "hint": "Describe the arrangement or attach a sketch.",
+          "keywords": [
+            "top",
+            "left",
+            "column",
+            "header",
+            "section",
+            "image"
+          ]
+        },
+        {
+          "criterion": "One way to check it worked",
+          "weight": 15,
+          "min_words": 15,
+          "hint": "How would you know it improved?",
+          "keywords": [
+            "check",
+            "count",
+            "ask",
+            "before",
+            "after",
+            "measure"
+          ]
+        }
+      ],
+      "next_activity": "Turn the sketch into a design decision write-up."
+    },
+    {
+      "slug": "justify-a-design-decision",
+      "title": "Justify a design decision",
+      "category": "creative-design",
+      "dimension": "creative",
+      "difficulty": 2,
+      "competency": "Design justification",
+      "estimated_minutes": 20,
+      "submission_type": "text",
+      "summary": "Defend one design choice with evidence and the alternative you rejected.",
+      "instructions": "Pick one interface or layout decision you have made (any project, even a poster).\n1. State the decision in one line.\n2. State the alternative you rejected.\n3. Explain why, in terms of the user, not your taste.\n4. Say how you would test whether you were right.",
+      "rubric": [
+        {
+          "criterion": "Decision stated precisely",
+          "weight": 20,
+          "min_words": 20,
+          "hint": "State what you did and what you did not do.",
+          "keywords": [
+            "decided",
+            "chose",
+            "instead of",
+            "rather than"
+          ]
+        },
+        {
+          "criterion": "Alternative named",
+          "weight": 20,
+          "min_words": 15,
+          "hint": "Name the road not taken.",
+          "keywords": [
+            "alternative",
+            "instead",
+            "other option",
+            "could have"
+          ]
+        },
+        {
+          "criterion": "Justified from the user's perspective",
+          "weight": 35,
+          "min_words": 50,
+          "hint": "Explain the user consequence, not your preference.",
+          "keywords": [
+            "user",
+            "because",
+            "easier",
+            "faster",
+            "find",
+            "confus"
+          ]
+        },
+        {
+          "criterion": "Test plan",
+          "weight": 25,
+          "min_words": 20,
+          "hint": "Describe a quick test.",
+          "keywords": [
+            "test",
+            "ask",
+            "measure",
+            "task",
+            "before",
+            "after"
+          ]
+        }
+      ],
+      "next_activity": "Pair this with a Research challenge to add evidence to your justification."
+    },
+    {
+      "slug": "compare-two-sources",
+      "title": "Compare two sources on one claim",
+      "category": "research-analysis",
+      "dimension": "research",
+      "difficulty": 2,
+      "competency": "Source evaluation",
+      "estimated_minutes": 25,
+      "submission_type": "text",
+      "summary": "Take one factual claim and put two sources side by side.",
+      "instructions": "Pick a claim you have seen repeated online (for example a statistic about students and sleep).\n1. Name two sources that discuss it and what each says.\n2. Compare authorship, date and whether they cite original data.\n3. State which you trust more and what you still cannot verify.\nDo not attach copyrighted PDFs; links are fine.",
+      "rubric": [
+        {
+          "criterion": "Two sources identified",
+          "weight": 25,
+          "min_words": 25,
+          "hint": "Name the sources and what each claims.",
+          "keywords": [
+            "source",
+            "website",
+            "paper",
+            "article",
+            "link"
+          ]
+        },
+        {
+          "criterion": "Author, date and evidence compared",
+          "weight": 30,
+          "min_words": 50,
+          "hint": "Compare the three attributes explicitly.",
+          "keywords": [
+            "author",
+            "date",
+            "publish",
+            "data",
+            "original",
+            "cite"
+          ]
+        },
+        {
+          "criterion": "Trust judgement defended",
+          "weight": 25,
+          "min_words": 35,
+          "hint": "Say which you trust and why.",
+          "keywords": [
+            "trust",
+            "because",
+            "reliable",
+            "more",
+            "less"
+          ]
+        },
+        {
+          "criterion": "States remaining uncertainty",
+          "weight": 20,
+          "min_words": 20,
+          "hint": "Name what you still cannot verify.",
+          "keywords": [
+            "cannot",
+            "unknown",
+            "limit",
+            "uncertain",
+            "would need"
+          ]
+        }
+      ],
+      "next_activity": "Use the same source-evaluation habit in your next report."
+    },
+    {
+      "slug": "design-a-mini-survey",
+      "title": "Design a mini survey",
+      "category": "research-analysis",
+      "dimension": "research",
+      "difficulty": 3,
+      "competency": "Study design",
+      "estimated_minutes": 30,
+      "submission_type": "text",
+      "summary": "Write five questions that would actually answer a question you care about.",
+      "instructions": "Choose a question about your campus (for example: why students skip morning lectures).\n1. Write five questions - at most two may be yes/no.\n2. State who you would ask and how you would avoid only asking people like you.\n3. State what you would measure and one bias you cannot remove.",
+      "rubric": [
+        {
+          "criterion": "Five usable questions",
+          "weight": 30,
+          "min_words": 50,
+          "hint": "Most questions should invite more than yes/no.",
+          "keywords": [
+            "question",
+            "why",
+            "how often",
+            "which",
+            "rate"
+          ]
+        },
+        {
+          "criterion": "Sampling plan",
+          "weight": 25,
+          "min_words": 40,
+          "hint": "Say who is in and who might be missing.",
+          "keywords": [
+            "sample",
+            "who",
+            "avoid",
+            "random",
+            "different",
+            "year"
+          ]
+        },
+        {
+          "criterion": "What is measured",
+          "weight": 25,
+          "min_words": 25,
+          "hint": "Name the variable you would report.",
+          "keywords": [
+            "measure",
+            "count",
+            "compare",
+            "percentage",
+            "before",
+            "after"
+          ]
+        },
+        {
+          "criterion": "Bias acknowledged",
+          "weight": 20,
+          "min_words": 20,
+          "hint": "Name one bias you cannot remove.",
+          "keywords": [
+            "bias",
+            "cannot",
+            "limit",
+            "self-report",
+            "honest"
+          ]
+        }
+      ],
+      "next_activity": "Run the survey with 20 people and compare with your prediction."
+    },
+    {
+      "slug": "troubleshoot-a-dead-circuit",
+      "title": "Troubleshoot a dead LED circuit",
+      "category": "electronics",
+      "dimension": "technical",
+      "difficulty": 1,
+      "competency": "Circuit debugging",
+      "estimated_minutes": 20,
+      "submission_type": "text_or_file",
+      "summary": "Battery, resistor, LED, breadboard — and nothing lights up. Work the problem.",
+      "instructions": "Scenario: an LED on a breadboard stays dark with a fresh 9V battery, a 330 ohm resistor and jumper wires.\n1. Give an ordered list of checks you would perform, cheapest and most likely first.\n2. For each check, say what result would tell you the part is working.\n3. Name the two most common causes you would bet on.",
+      "rubric": [
+        {
+          "criterion": "Ordered diagnostic checks",
+          "weight": 35,
+          "min_words": 50,
+          "hint": "Order the checks and say what each rules out.",
+          "keywords": [
+            "check",
+            "first",
+            "then",
+            "measure",
+            "continuity",
+            "multimeter"
+          ]
+        },
+        {
+          "criterion": "Expected results stated",
+          "weight": 25,
+          "min_words": 40,
+          "hint": "Say what a working part would show.",
+          "keywords": [
+            "should",
+            "read",
+            "voltage",
+            "volts",
+            "beep",
+            "light"
+          ]
+        },
+        {
+          "criterion": "Most likely causes named",
+          "weight": 25,
+          "min_words": 25,
+          "hint": "Name your two top suspects.",
+          "keywords": [
+            "polarity",
+            "resistor",
+            "connection",
+            "loose",
+            "burnt",
+            "short"
+          ]
+        },
+        {
+          "criterion": "Safety note",
+          "weight": 15,
+          "min_words": 15,
+          "hint": "Mention safe handling.",
+          "keywords": [
+            "safety",
+            "disconnect",
+            "do not",
+            "unplug",
+            "current"
+          ]
+        }
+      ],
+      "next_activity": "Try 'Choose a power source' for a design-level electronics challenge."
+    },
+    {
+      "slug": "choose-a-power-source",
+      "title": "Choose a power source for a portable sensor",
+      "category": "electronics",
+      "dimension": "execution",
+      "difficulty": 3,
+      "competency": "Design reasoning",
+      "estimated_minutes": 35,
+      "submission_type": "text",
+      "summary": "A field sensor must run for a week. Compare options and defend a choice.",
+      "instructions": "A temperature logger samples every 5 minutes and must run for 7 days outdoors.\n1. Compare at least three power options (for example AA cells, Li-ion pack, USB power bank, solar plus battery).\n2. Give the numbers you would need to check and estimate them roughly.\n3. Recommend one, state the trade-off, and note what would change your mind.",
+      "rubric": [
+        {
+          "criterion": "Three options compared",
+          "weight": 30,
+          "min_words": 45,
+          "hint": "Compare at least three with their key numbers.",
+          "keywords": [
+            "option",
+            "compare",
+            "aa",
+            "lithium",
+            "solar",
+            "usb",
+            "battery"
+          ]
+        },
+        {
+          "criterion": "Capacity and runtime estimated",
+          "weight": 30,
+          "min_words": 40,
+          "hint": "Do a rough runtime calculation.",
+          "keywords": [
+            "mah",
+            "capacity",
+            "current",
+            "runtime",
+            "hour",
+            "day",
+            "average"
+          ]
+        },
+        {
+          "criterion": "Recommendation with trade-off",
+          "weight": 25,
+          "min_words": 30,
+          "hint": "State what you give up.",
+          "keywords": [
+            "recommend",
+            "trade-off",
+            "weight",
+            "cost",
+            "cold",
+            "risk"
+          ]
+        },
+        {
+          "criterion": "What would change your mind",
+          "weight": 15,
+          "min_words": 15,
+          "hint": "Name the condition that flips the decision.",
+          "keywords": [
+            "if",
+            "change",
+            "would",
+            "instead",
+            "constraint"
+          ]
+        }
+      ],
+      "next_activity": "Submit your build photos as evidence and explain your own contribution."
+    },
+    {
+      "slug": "write-a-project-summary",
+      "title": "Write a 150-word project summary",
+      "category": "writing",
+      "dimension": "communication",
+      "difficulty": 1,
+      "competency": "Concision",
+      "estimated_minutes": 20,
+      "submission_type": "text",
+      "summary": "The summary that would sit at the top of your repository README.",
+      "instructions": "Write a 140-160 word summary of a project you built.\nCover: the problem, what you built, one thing that worked, one thing that did not, and who it is for.\nDo not open with 'In this project we...'.",
+      "rubric": [
+        {
+          "criterion": "Problem and audience stated",
+          "weight": 30,
+          "min_words": 60,
+          "hint": "Say who the work is for.",
+          "keywords": [
+            "problem",
+            "student",
+            "user",
+            "for",
+            "because"
+          ]
+        },
+        {
+          "criterion": "What was built, concretely",
+          "weight": 30,
+          "min_words": 60,
+          "hint": "Describe the artefact, not the idea.",
+          "keywords": [
+            "built",
+            "made",
+            "feature",
+            "screen",
+            "script",
+            "tool"
+          ]
+        },
+        {
+          "criterion": "One thing that worked and one that failed",
+          "weight": 25,
+          "min_words": 60,
+          "hint": "Honesty scores well here.",
+          "keywords": [
+            "worked",
+            "failed",
+            "did not",
+            "but",
+            "learn"
+          ]
+        },
+        {
+          "criterion": "Length 140-160 words",
+          "weight": 15,
+          "min_words": 140,
+          "hint": "Trim or extend to the target length."
+        }
+      ],
+      "next_activity": "Use this text as the README opening of your next project."
+    },
+    {
+      "slug": "ship-a-60-minute-build-log",
+      "title": "Keep a 60-minute build log",
+      "category": "problem-solving",
+      "dimension": "execution",
+      "difficulty": 1,
+      "competency": "Practical execution",
+      "estimated_minutes": 60,
+      "submission_type": "text_or_file",
+      "summary": "Build something small and record what actually happened, including the dead ends.",
+      "instructions": "Spend 60 minutes making something work (a script, a circuit, a layout, a spreadsheet).\nLog it honestly: what you set out to do, the steps in order, where you got stuck, how you got unstuck, and what you would do next. Attach a photo or file if you have one.",
+      "rubric": [
+        {
+          "criterion": "Goal and steps recorded",
+          "weight": 30,
+          "min_words": 60,
+          "hint": "Number the steps as they happened.",
+          "keywords": [
+            "goal",
+            "step",
+            "then",
+            "first",
+            "next"
+          ]
+        },
+        {
+          "criterion": "Dead ends recorded honestly",
+          "weight": 25,
+          "min_words": 40,
+          "hint": "Include what did not work.",
+          "keywords": [
+            "stuck",
+            "failed",
+            "wrong",
+            "tried",
+            "did not work"
+          ]
+        },
+        {
+          "criterion": "How you got unstuck",
+          "weight": 25,
+          "min_words": 40,
+          "hint": "Describe the fix or the source that helped.",
+          "keywords": [
+            "fixed",
+            "found",
+            "asked",
+            "read",
+            "changed",
+            "solution"
+          ]
+        },
+        {
+          "criterion": "Next step named",
+          "weight": 20,
+          "min_words": 20,
+          "hint": "Say what you would do next.",
+          "keywords": [
+            "next",
+            "would",
+            "plan",
+            "improve",
+            "tomorrow"
+          ]
+        }
+      ],
+      "next_activity": "Submit the artefact as evidence with a contribution statement."
+    }
+  ]
+}

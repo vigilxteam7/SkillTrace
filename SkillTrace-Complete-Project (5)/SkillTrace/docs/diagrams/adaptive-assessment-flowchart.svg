@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 950" width="1000" height="950" role="img" aria-label="Adaptive assessment flowchart">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#46586F"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#12B489"/>
+    </marker>
+    <style>
+      .t { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; fill: #0E1A2A; }
+      .h { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-weight: 700; fill: #0E1A2A; }
+      .m { font-family: 'SFMono-Regular', Consolas, monospace; fill: #46586F; font-size: 12px; }
+      .s { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; fill: #46586F; font-size: 12px; }
+      .lbl { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; fill: #46586F; font-size: 11px; font-weight: 600; }
+    </style>
+  </defs>
+  <rect width="1000" height="950" fill="#F7F4EC"/>
+  <text class="h" x="32" y="42" font-size="21">Rule-based adaptive assessment</text>
+  <text class="s" x="32" y="64" font-size="13">backend/services/assessment_engine.py · rules R1–R7 · no machine learning involved</text>
+  <rect x="330" y="90" width="340" height="58" rx="10" fill="#E9F7F1" stroke="#A9DCC8" stroke-width="1.2"/>
+  <text class="h" x="344" y="112" font-size="13">Learner picks a category</text>
+  <text class="s" x="344" y="130">and a self-rating: exploring / comfortable / confident</text>
+  <path d="M500 148 L500 176" fill="none" stroke="#46586F" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="330" y="176" width="340" height="62" rx="10" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.2"/>
+  <text class="h" x="344" y="198" font-size="13">R1 · Set start difficulty</text>
+  <text class="s" x="344" y="216">exploring → 1 (Foundation)</text>
+  <text class="s" x="344" y="231">comfortable / confident → 2 (Intermediate)</text>
+  <path d="M500 238 L500 266" fill="none" stroke="#46586F" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="300" y="266" width="400" height="74" rx="10" fill="#EAF6FB" stroke="#A8D8E4" stroke-width="1.2"/>
+  <text class="h" x="314" y="288" font-size="13">R4–R5 · Select next question</text>
+  <text class="s" x="314" y="306">never repeat a question already served (R5)</text>
+  <text class="s" x="314" y="321">prefer the least-covered competency at the current level (R4)</text>
+  <path d="M500 340 L500 368" fill="none" stroke="#46586F" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="300" y="368" width="400" height="76" rx="10" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.2"/>
+  <text class="h" x="314" y="390" font-size="13">Learner answers</text>
+  <text class="s" x="314" y="408">multiple choice · logical reasoning · scenario</text>
+  <text class="s" x="314" y="423">short written answer scored by a keyword rubric</text>
+  <path d="M500 444 L500 472" fill="none" stroke="#46586F" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <polygon points="500,472 700,540 500,608 300,540" fill="#FBF3E4" stroke="#E9C892" stroke-width="1.2"/>
+  <text class="h" x="500" y="528" font-size="13" text-anchor="middle">Correct?</text>
+  <text class="s" x="500" y="548" text-anchor="middle" font-size="11">awarded ≥ 0.75</text>
+  <path d="M700 540 L810 540" fill="none" stroke="#12B489" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+  <rect x="810" y="498" width="168" height="84" rx="10" fill="#E9F7F1" stroke="#A9DCC8" stroke-width="1.2"/>
+  <text class="h" x="824" y="520" font-size="13">R2 · streak +1</text>
+  <text class="s" x="824" y="538">two correct in a row →</text>
+  <text class="s" x="824" y="553">difficulty +1 (max 3)</text>
+  <path d="M300 540 L196 540" fill="none" stroke="#46586F" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="24" y="498" width="172" height="84" rx="10" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.2"/>
+  <text class="h" x="38" y="520" font-size="13">R3 · ease down</text>
+  <text class="s" x="38" y="538">difficulty −1 (min 1),</text>
+  <text class="s" x="38" y="553">streak resets to 0</text>
+  <path d="M894 582 L894 654" fill="none" stroke="#46586F" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M110 582 L110 654" fill="none" stroke="#46586F" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M110 654 H894" fill="none" stroke="#46586F" stroke-width="1.5"/>
+  <path d="M500 654 L500 682" fill="none" stroke="#46586F" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="300" y="682" width="400" height="74" rx="10" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.2"/>
+  <text class="h" x="314" y="704" font-size="13">R6 · Finish session?</text>
+  <text class="s" x="314" y="722">stop at 9 questions, or after 5+ questions</text>
+  <text class="s" x="314" y="737">if the last three answers were all wrong</text>
+  <path d="M500 756 L500 784" fill="none" stroke="#46586F" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="230" y="784" width="260" height="46" rx="10" fill="#EAF6FB" stroke="#A8D8E4" stroke-width="1.2"/>
+  <text class="h" x="244" y="806" font-size="13">No → back to R4–R5</text>
+  <text class="s" x="244" y="824">serve the next question</text>
+  <path d="M230 807 H160 V305 H300" fill="none" stroke="#46586F" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <rect x="520" y="784" width="420" height="96" rx="10" fill="#E9F7F1" stroke="#A9DCC8" stroke-width="1.2"/>
+  <text class="h" x="534" y="806" font-size="13">Yes → R7 · Build the result</text>
+  <text class="s" x="534" y="824">competency breakdown + dimension scores</text>
+  <text class="s" x="534" y="839">difficulty-weighted skill signals written to the profile</text>
+  <text class="s" x="534" y="854">limitations of the method shown to the learner</text>
+  <path d="M730 784 L730 762" fill="none" stroke="#12B489" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+  <text class="s" x="300" y="912" font-size="13">No ML model and no external API: the engine is roughly 250 lines of readable Python.</text>
+</svg>

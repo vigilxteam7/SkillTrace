@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import icon %}
+{% block title %}Assessment in progress{% endblock %}
+{% block page_title %}Adaptive assessment{% endblock %}
+{% block page_context %}{{ category.label }} · question {{ total }}{% endblock %}
+
+{% block content %}
+<div class="assess-stage">
+  <div class="assess-progress">
+    <span class="badge badge-muted">Question {{ total }}</span>
+    <div style="flex:1">
+      <div class="meter thin"><span style="width: {{ (total / 9 * 100)|round(0,'floor') }}%"></span></div>
+    </div>
+    <div class="row" style="gap:8px">
+      <span class="tiny muted">difficulty</span>
+      <div class="difficulty-track" aria-label="Current difficulty {{ session.difficulty }} of 3">
+        {% for level in [1, 2, 3] %}
+          <span class="{{ 'on' if level <= session.difficulty }}"></span>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  {% if last_response %}
+  <div class="q-feedback {{ 'correct' if last_response.is_correct else 'incorrect' }}">
+    <strong>{{ 'Previous answer: correct' if last_response.is_correct else 'Previous answer: not quite' }}</strong>
+    — {{ last_response.feedback }}
+  </div>
+  {% endif %}
+
+  <form method="post" action="{{ url_for('assess.session_answer', session_id=session.id) }}"
+        class="q-card" style="margin-top:14px">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="q-meta">
+      <span class="badge badge-{{ 'teal' if question.difficulty == 3 else ('info' if question.difficulty == 2 else 'muted') }}">
+        {{ ['Foundation','Intermediate','Advanced'][question.difficulty-1] }}
+      </span>
+      <span class="tag">{{ question.competency }}</span>
+      <span class="tag">{{ question.qtype|replace('_',' ') }}</span>
+    </div>
+
+    {% if question.scenario %}
+      <div class="q-scenario">{{ question.scenario }}</div>
+    {% endif %}
+    <p class="q-prompt">{{ question.prompt }}</p>
+
+    {% if question.options_list %}
+      <div class="q-options" data-choice-group>
+        {% for option in question.options_list %}
+          <label class="q-option">
+            <input type="radio" name="answer_index" value="{{ loop.index0 }}" required>
+            <span class="q-option-body">
+              <span class="q-option-key">{{ 'ABCDEF'[loop.index0] }}</span>
+              <span>{{ option }}</span>
+            </span>
+          </label>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="field" style="margin-top:18px">
+        <label for="answer_text">Your answer</label>
+        <textarea class="textarea" id="answer_text" name="answer_text" data-counter="answer-count"
+                  placeholder="Write in your own words — the rubric looks for specific ideas, not perfect phrasing."></textarea>
+        <span class="hint"><span id="answer-count">0 words</span> · scored by a keyword rubric, so include
+          the concepts you would name to a friend</span>
+      </div>
+    {% endif %}
+
+    <div class="form-actions">
+      <button class="btn" type="submit"> Submit answer</button>
+      <span class="tiny muted">Nothing is timed. Your answer is stored until you submit.</span>
+    </div>
+  </form>
+
+  <p class="tiny muted" style="margin-top:14px">
+    Selection rule in force: two correct answers in a row raise the difficulty, a wrong answer lowers it,
+    and questions come from competencies you have answered least so far.
+  </p>
+</div>
+{% endblock %}

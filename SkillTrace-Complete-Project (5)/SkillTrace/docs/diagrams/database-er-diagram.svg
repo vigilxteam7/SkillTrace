@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 1000" width="1320" height="1000" role="img" aria-label="SkillTrace database ER diagram">
+  <defs>
+    <style>
+      .h { font-family: 'Inter','Segoe UI',Arial,sans-serif; font-weight: 700; fill: #0E1A2A; }
+      .m { font-family: 'SFMono-Regular',Consolas,monospace; fill: #46586F; font-size: 11px; }
+      .s { font-family: 'Inter','Segoe UI',Arial,sans-serif; fill: #46586F; font-size: 12px; }
+      .lbl { font-family: 'Inter','Segoe UI',Arial,sans-serif; fill: #46586F; font-size: 10px; font-weight: 700; }
+    </style>
+  </defs>
+  <rect width="1320" height="1000" fill="#F7F4EC"/>
+  <text class="h" x="30" y="40" font-size="21">Database schema (ER diagram)</text>
+  <text class="s" x="30" y="62" font-size="13">17 tables · SQLAlchemy models in backend/models/ · SQLite locally, PostgreSQL in production · all timestamps in UTC</text>
+  <rect x="30" y="92" width="270" height="135" rx="9" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.1"/>
+  <path d="M30 101 a9 9 0 0 1 9 -9 h252 a9 9 0 0 1 9 9 v21 h-270 z" fill="#0B1A2D"/>
+  <rect x="30" y="112" width="4" height="115" fill="#12B489" opacity="0.9"/>
+  <text class="h" x="42" y="112" font-size="12" style="fill:#FFFFFF">users</text>
+  <text class="m" x="42" y="135">id  PK</text>
+  <text class="m" x="42" y="150">name</text>
+  <text class="m" x="42" y="165">email  UNIQUE</text>
+  <text class="m" x="42" y="180">password_hash</text>
+  <text class="m" x="42" y="195">role  student|mentor</text>
+  <text class="m" x="42" y="210">is_demo  bool</text>
+  <text class="m" x="42" y="225">created_at</text>
+  <text class="lbl" x="290" y="112" text-anchor="end" style="fill:#8FB3C9">1</text>
+  <rect x="30" y="240" width="270" height="135" rx="9" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.1"/>
+  <path d="M30 249 a9 9 0 0 1 9 -9 h252 a9 9 0 0 1 9 9 v21 h-270 z" fill="#0B1A2D"/>
+  <rect x="30" y="260" width="4" height="115" fill="#38C3D4" opacity="0.9"/>
+  <text class="h" x="42" y="260" font-size="12" style="fill:#FFFFFF">student_profiles</text>
+  <text class="m" x="42" y="283">id  PK</text>
+  <text class="m" x="42" y="298">user_id  FK → users</text>
+  <text class="m" x="42" y="313">education_stage</text>
+  <text class="m" x="42" y="328">institution</text>
+  <text class="m" x="42" y="343">interests  JSON</text>
+  <text class="m" x="42" y="358">goal_summary</text>
+  <text class="m" x="42" y="373">onboarded</text>
+  <rect x="30" y="404" width="270" height="135" rx="9" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.1"/>
+  <path d="M30 413 a9 9 0 0 1 9 -9 h252 a9 9 0 0 1 9 9 v21 h-270 z" fill="#0B1A2D"/>
+  <rect x="30" y="424" width="4" height="115" fill="#7D6BD6" opacity="0.9"/>
+  <text class="h" x="42" y="424" font-size="12" style="fill:#FFFFFF">mentor_profiles</text>
+  <text class="m" x="42" y="447">id  PK</text>
+  <text class="m" x="42" y="462">user_id  FK → users</text>
+  <text class="m" x="42" y="477">professional_role</text>
+  <text class="m" x="42" y="492">expertise  JSON</text>
+  <text class="m" x="42" y="507">can_guide  JSON</text>
+  <text class="m" x="42" y="522">availability</text>
+  <text class="m" x="42" y="537">max_mentees</text>
+  <rect x="30" y="596" width="270" height="105" rx="9" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.1"/>
+  <path d="M30 605 a9 9 0 0 1 9 -9 h252 a9 9 0 0 1 9 9 v21 h-270 z" fill="#0B1A2D"/>
+  <rect x="30" y="616" width="4" height="85" fill="#C77BA6" opacity="0.9"/>
+  <text class="h" x="42" y="616" font-size="12" style="fill:#FFFFFF">activities</text>
+  <text class="m" x="42" y="639">id  PK</text>
+  <text class="m" x="42" y="654">user_id  FK → users</text>
+  <text class="m" x="42" y="669">kind</text>
+  <text class="m" x="42" y="684">summary</text>
+  <text class="m" x="42" y="699">created_at</text>
+  <rect x="350" y="92" width="270" height="135" rx="9" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.1"/>
+  <path d="M350 101 a9 9 0 0 1 9 -9 h252 a9 9 0 0 1 9 9 v21 h-270 z" fill="#0B1A2D"/>
+  <rect x="350" y="112" width="4" height="115" fill="#38C3D4" opacity="0.9"/>
+  <text class="h" x="362" y="112" font-size="12" style="fill:#FFFFFF">assessment_sessions</text>
+  <text class="m" x="362" y="135">id  PK</text>
+  <text class="m" x="362" y="150">user_id  FK → users</text>
+  <text class="m" x="362" y="165">category</text>
+  <text class="m" x="362" y="180">difficulty  current</text>
+  <text class="m" x="362" y="195">served_ids  JSON</text>
+  <text class="m" x="362" y="210">status</text>
+  <text class="m" x="362" y="225">result  JSON</text>
+  <rect x="350" y="272" width="270" height="135" rx="9" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.1"/>
+  <path d="M350 281 a9 9 0 0 1 9 -9 h252 a9 9 0 0 1 9 9 v21 h-270 z" fill="#0B1A2D"/>
+  <rect x="350" y="292" width="4" height="115" fill="#38C3D4" opacity="0.9"/>
+  <text class="h" x="362" y="292" font-size="12" style="fill:#FFFFFF">assessment_responses</text>
+  <text class="m" x="362" y="315">id  PK</text>
+  <text class="m" x="362" y="330">session_id  FK</text>
+  <text class="m" x="362" y="345">question_id  FK</text>
+  <text class="m" x="362" y="360">dimension, competency</text>
+  <text class="m" x="362" y="375">awarded  0–1</text>
+  <text class="m" x="362" y="390">is_correct</text>
+  <text class="m" x="362" y="405">matched_keywords  JSON</text>
+  <rect x="350" y="468" width="270" height="135" rx="9" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.1"/>
+  <path d="M350 477 a9 9 0 0 1 9 -9 h252 a9 9 0 0 1 9 9 v21 h-270 z" fill="#0B1A2D"/>
+  <rect x="350" y="488" width="4" height="115" fill="#38C3D4" opacity="0.9"/>
+  <text class="h" x="362" y="488" font-size="12" style="fill:#FFFFFF">questions</text>
+  <text class="m" x="362" y="511">id  PK</text>
+  <text class="m" x="362" y="526">category, dimension</text>
+  <text class="m" x="362" y="541">competency</text>
+  <text class="m" x="362" y="556">difficulty  1–3</text>
+  <text class="m" x="362" y="571">qtype</text>
+  <text class="m" x="362" y="586">options  JSON</text>
+  <text class="m" x="362" y="601">expected_keywords  JSON</text>
+  <rect x="350" y="668" width="270" height="105" rx="9" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.1"/>
+  <path d="M350 677 a9 9 0 0 1 9 -9 h252 a9 9 0 0 1 9 9 v21 h-270 z" fill="#0B1A2D"/>
+  <rect x="350" y="688" width="4" height="85" fill="#C77BA6" opacity="0.9"/>
+  <text class="h" x="362" y="688" font-size="12" style="fill:#FFFFFF">discovery_responses</text>
+  <text class="m" x="362" y="711">id  PK</text>
+  <text class="m" x="362" y="726">user_id  FK → users</text>
+  <text class="m" x="362" y="741">interests  JSON</text>
+  <text class="m" x="362" y="756">enjoyed_activities</text>
+  <text class="m" x="362" y="771">suggested_categories  JSON</text>
+  <rect x="670" y="92" width="270" height="135" rx="9" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.1"/>
+  <path d="M670 101 a9 9 0 0 1 9 -9 h252 a9 9 0 0 1 9 9 v21 h-270 z" fill="#0B1A2D"/>
+  <rect x="670" y="112" width="4" height="115" fill="#D99023" opacity="0.9"/>
+  <text class="h" x="682" y="112" font-size="12" style="fill:#FFFFFF">challenges</text>
+  <text class="m" x="682" y="135">id  PK</text>
+  <text class="m" x="682" y="150">slug  UNIQUE</text>
+  <text class="m" x="682" y="165">title</text>
+  <text class="m" x="682" y="180">dimension, difficulty</text>
+  <text class="m" x="682" y="195">rubric  JSON</text>
+  <text class="m" x="682" y="210">submission_type</text>
+  <text class="m" x="682" y="225">next_activity</text>
+  <rect x="670" y="272" width="270" height="135" rx="9" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.1"/>
+  <path d="M670 281 a9 9 0 0 1 9 -9 h252 a9 9 0 0 1 9 9 v21 h-270 z" fill="#0B1A2D"/>
+  <rect x="670" y="292" width="4" height="115" fill="#D99023" opacity="0.9"/>
+  <text class="h" x="682" y="292" font-size="12" style="fill:#FFFFFF">challenge_submissions</text>
+  <text class="m" x="682" y="315">id  PK</text>
+  <text class="m" x="682" y="330">user_id  FK → users</text>
+  <text class="m" x="682" y="345">challenge_id  FK</text>
+  <text class="m" x="682" y="360">content, file</text>
+  <text class="m" x="682" y="375">score  0–100</text>
+  <text class="m" x="682" y="390">rubric_result  JSON</text>
+  <text class="m" x="682" y="405">feedback</text>
+  <rect x="670" y="468" width="270" height="135" rx="9" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.1"/>
+  <path d="M670 477 a9 9 0 0 1 9 -9 h252 a9 9 0 0 1 9 9 v21 h-270 z" fill="#0B1A2D"/>
+  <rect x="670" y="488" width="4" height="115" fill="#D99023" opacity="0.9"/>
+  <text class="h" x="682" y="488" font-size="12" style="fill:#FFFFFF">evidence</text>
+  <text class="m" x="682" y="511">id  PK</text>
+  <text class="m" x="682" y="526">user_id  FK → users</text>
+  <text class="m" x="682" y="541">dimension, competency</text>
+  <text class="m" x="682" y="556">file / url</text>
+  <text class="m" x="682" y="571">contribution</text>
+  <text class="m" x="682" y="586">verification_status</text>
+  <text class="m" x="682" y="601">verification_score</text>
+  <rect x="670" y="668" width="270" height="135" rx="9" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.1"/>
+  <path d="M670 677 a9 9 0 0 1 9 -9 h252 a9 9 0 0 1 9 9 v21 h-270 z" fill="#0B1A2D"/>
+  <rect x="670" y="688" width="4" height="115" fill="#7D6BD6" opacity="0.9"/>
+  <text class="h" x="682" y="688" font-size="12" style="fill:#FFFFFF">opportunities</text>
+  <text class="m" x="682" y="711">id  PK</text>
+  <text class="m" x="682" y="726">title, provider</text>
+  <text class="m" x="682" y="741">opp_type</text>
+  <text class="m" x="682" y="756">skills  JSON</text>
+  <text class="m" x="682" y="771">eligibility</text>
+  <text class="m" x="682" y="786">deadline_text</text>
+  <text class="m" x="682" y="801">is_demonstration</text>
+  <rect x="990" y="92" width="270" height="165" rx="9" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.1"/>
+  <path d="M990 101 a9 9 0 0 1 9 -9 h252 a9 9 0 0 1 9 9 v21 h-270 z" fill="#0B1A2D"/>
+  <rect x="990" y="112" width="4" height="145" fill="#12B489" opacity="0.9"/>
+  <text class="h" x="1002" y="112" font-size="12" style="fill:#FFFFFF">skill_signals</text>
+  <text class="m" x="1002" y="135">id  PK</text>
+  <text class="m" x="1002" y="150">user_id  FK → users</text>
+  <text class="m" x="1002" y="165">dimension, competency</text>
+  <text class="m" x="1002" y="180">source  assessment |</text>
+  <text class="m" x="1002" y="195">      challenge | evidence</text>
+  <text class="m" x="1002" y="210">      | discovery</text>
+  <text class="m" x="1002" y="225">strength  0–1</text>
+  <text class="m" x="1002" y="240">confidence  0–1</text>
+  <text class="m" x="1002" y="255">is_evidence  bool</text>
+  <text class="lbl" x="1250" y="112" text-anchor="end" style="fill:#8FB3C9">profile core</text>
+  <rect x="990" y="288" width="270" height="120" rx="9" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.1"/>
+  <path d="M990 297 a9 9 0 0 1 9 -9 h252 a9 9 0 0 1 9 9 v21 h-270 z" fill="#0B1A2D"/>
+  <rect x="990" y="308" width="4" height="100" fill="#38C3D4" opacity="0.9"/>
+  <text class="h" x="1002" y="308" font-size="12" style="fill:#FFFFFF">roadmap_items</text>
+  <text class="m" x="1002" y="331">id  PK</text>
+  <text class="m" x="1002" y="346">user_id  FK → users</text>
+  <text class="m" x="1002" y="361">title, kind</text>
+  <text class="m" x="1002" y="376">reason  (the “why”)</text>
+  <text class="m" x="1002" y="391">status, priority</text>
+  <text class="m" x="1002" y="406">challenge_id  FK</text>
+  <rect x="990" y="452" width="270" height="135" rx="9" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.1"/>
+  <path d="M990 461 a9 9 0 0 1 9 -9 h252 a9 9 0 0 1 9 9 v21 h-270 z" fill="#0B1A2D"/>
+  <rect x="990" y="472" width="4" height="115" fill="#7D6BD6" opacity="0.9"/>
+  <text class="h" x="1002" y="472" font-size="12" style="fill:#FFFFFF">mentor_requests</text>
+  <text class="m" x="1002" y="495">id  PK</text>
+  <text class="m" x="1002" y="510">student_id  FK → users</text>
+  <text class="m" x="1002" y="525">mentor_id  FK → users</text>
+  <text class="m" x="1002" y="540">focus_area, message</text>
+  <text class="m" x="1002" y="555">match_score</text>
+  <text class="m" x="1002" y="570">status  pending |</text>
+  <text class="m" x="1002" y="585">       accepted | declined</text>
+  <rect x="990" y="616" width="270" height="120" rx="9" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.1"/>
+  <path d="M990 625 a9 9 0 0 1 9 -9 h252 a9 9 0 0 1 9 9 v21 h-270 z" fill="#0B1A2D"/>
+  <rect x="990" y="636" width="4" height="100" fill="#7D6BD6" opacity="0.9"/>
+  <text class="h" x="1002" y="636" font-size="12" style="fill:#FFFFFF">collaboration_requests</text>
+  <text class="m" x="1002" y="659">id  PK</text>
+  <text class="m" x="1002" y="674">requester_id  FK → users</text>
+  <text class="m" x="1002" y="689">recipient_id  FK → users</text>
+  <text class="m" x="1002" y="704">project_idea, message</text>
+  <text class="m" x="1002" y="719">complement_note</text>
+  <text class="m" x="1002" y="734">status</text>
+  <rect x="990" y="764" width="270" height="90" rx="9" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.1"/>
+  <path d="M990 773 a9 9 0 0 1 9 -9 h252 a9 9 0 0 1 9 9 v21 h-270 z" fill="#0B1A2D"/>
+  <rect x="990" y="784" width="4" height="70" fill="#7D6BD6" opacity="0.9"/>
+  <text class="h" x="1002" y="784" font-size="12" style="fill:#FFFFFF">opportunity_saves</text>
+  <text class="m" x="1002" y="807">id  PK</text>
+  <text class="m" x="1002" y="822">user_id  FK → users</text>
+  <text class="m" x="1002" y="837">opportunity_id  FK</text>
+  <text class="m" x="1002" y="852">note</text>
+  <path d="M150 232 L150 240" fill="none" stroke="#46586F" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <text class="lbl" x="155" y="236">1:1</text>
+  <path d="M150 386 L150 404" fill="none" stroke="#46586F" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <text class="lbl" x="155" y="400">1:1</text>
+  <path d="M150 552 L150 596" fill="none" stroke="#46586F" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <text class="lbl" x="155" y="592">1:N</text>
+  <path d="M150 664 L150 672" fill="none" stroke="#46586F" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <path d="M300 150 L320 150 L320 80 L1050 80 L1050 92" fill="none" stroke="#46586F" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <text class="lbl" x="325" y="76">/text>
+  <path d="M300 300 L335 300 L335 130 L475 130 L475 92" fill="none" stroke="#46586F" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <path d="M300 470 L340 470 L340 110 L1060 110 L1060 240" fill="none" stroke="#46586F" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <path d="M300 700 L344 700 L344 140 L760 140 L760 92" fill="none" stroke="#46586F" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <path d="M475 252 L475 272" fill="none" stroke="#46586F" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <text class="lbl" x="480" y="268">1:N</text>
+  <path d="M475 446 L475 468" fill="none" stroke="#46586F" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <text class="lbl" x="480" y="464">N:1</text>
+  <path d="M760 252 L760 272" fill="none" stroke="#46586F" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <text class="lbl" x="765" y="268">1:N</text>
+  <path d="M760 446 L760 468" fill="none" stroke="#46586F" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <text class="lbl" x="765" y="464">N:1</text>
+  <path d="M1035 468 L1035 420 L980 420 L980 300" fill="none" stroke="#46586F" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <text class="s" x="30" y="908">Dashed lines are foreign keys (child → parent). Every table that stores learner work carries a user_id foreign key with cascade delete, so an account and its evidence cannot drift apart.</text>
+  <text class="s" x="30" y="930">JSON columns store lists that the rule-based engines read directly (rubric criteria, served question ids, suggested categories, matched keywords).</text>
+  <text class="s" x="30" y="952">skill_signals.is_evidence = false is how interest exploration is stored without ever raising a competency level.</text>
+</svg>

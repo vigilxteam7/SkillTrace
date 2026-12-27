@@ -1,0 +1,755 @@
+{
+  "_comment": "DEMONSTRATION ACCOUNTS created by the seeder. Every account in this file is a sample profile written by the project team - none of these people are real faculty, industry mentors or live internship providers. The UI marks them as demonstration data. All demo accounts share the password below; a real deployment should delete them.",
+  "password": "Demo@1234",
+  "mentors": [
+    {
+      "name": "Dr. Meera Krishnan",
+      "email": "meera@skilltrace.demo",
+      "headline": "Associate Professor, Electronics & Communication",
+      "professional_role": "Associate Professor, Electronics & Communication",
+      "organisation": "Sample Institute of Technology",
+      "years_experience": 14,
+      "expertise": [
+        "technical",
+        "execution"
+      ],
+      "can_guide": [
+        "Circuit debugging",
+        "Troubleshooting method",
+        "Design reasoning",
+        "Practical execution",
+        "Circuit reading"
+      ],
+      "mentorship_areas": [
+        "Embedded systems",
+        "Hardware debugging",
+        "Project scoping"
+      ],
+      "availability": "Tuesday & Thursday, 4-6 PM IST",
+      "meeting_mode": "On campus or video call",
+      "max_mentees": 5,
+      "bio": "Teaches microcontrollers and analogue electronics. Spends most lab hours helping students debug circuits that 'should work'. Prefers questions with a photo of the board attached."
+    },
+    {
+      "name": "Rahul Verma",
+      "email": "rahul@skilltrace.demo",
+      "headline": "Backend engineer, 6 years in industry",
+      "professional_role": "Senior Backend Engineer",
+      "organisation": "Sample Product Company",
+      "years_experience": 6,
+      "expertise": [
+        "technical",
+        "problem_solving"
+      ],
+      "can_guide": [
+        "Debugging",
+        "Data structures",
+        "Complexity awareness",
+        "Performance reasoning",
+        "Explaining an algorithm",
+        "Decomposition"
+      ],
+      "mentorship_areas": [
+        "Interview preparation",
+        "Code review",
+        "System design basics"
+      ],
+      "availability": "Saturday, 11 AM-1 PM IST",
+      "meeting_mode": "Video call",
+      "max_mentees": 4,
+      "bio": "Works on high-traffic APIs. Volunteers to review student projects and explain the reasoning behind code review comments, not just the comments."
+    },
+    {
+      "name": "Fatima Sheikh",
+      "email": "fatima@skilltrace.demo",
+      "headline": "Product designer and communication coach",
+      "professional_role": "Product Designer",
+      "organisation": "Sample Design Studio",
+      "years_experience": 9,
+      "expertise": [
+        "creative",
+        "communication"
+      ],
+      "can_guide": [
+        "Design justification",
+        "Ideation",
+        "Structuring a presentation",
+        "Plain-language explanation",
+        "Handling pushback",
+        "Audience awareness"
+      ],
+      "mentorship_areas": [
+        "Portfolio storytelling",
+        "Demo practice",
+        "Design critique"
+      ],
+      "availability": "Wednesday, 6-8 PM IST",
+      "meeting_mode": "Video call",
+      "max_mentees": 6,
+      "bio": "Runs portfolio reviews for design students and helps engineers explain their work without jargon. Will always ask you to show the thing working."
+    },
+    {
+      "name": "Vikram Rajan",
+      "email": "vikram@skilltrace.demo",
+      "headline": "Data analyst, survey and evaluation specialist",
+      "professional_role": "Data Analyst",
+      "organisation": "Sample Research Foundation",
+      "years_experience": 7,
+      "expertise": [
+        "research",
+        "problem_solving"
+      ],
+      "can_guide": [
+        "Source evaluation",
+        "Study design",
+        "Interpreting data",
+        "Descriptive statistics",
+        "Decomposition",
+        "Trade-off reasoning"
+      ],
+      "mentorship_areas": [
+        "Survey design",
+        "Report writing",
+        "Evidence-based arguments"
+      ],
+      "availability": "Monday, 5-7 PM IST",
+      "meeting_mode": "Video call",
+      "max_mentees": 4,
+      "bio": "Designs campus surveys and gets quietly annoyed by charts without axes. Happy to sanity-check your numbers before a competition submission."
+    }
+  ],
+  "students": [
+    {
+      "name": "Aditi Ramesh",
+      "email": "aditi@skilltrace.demo",
+      "headline": "Third-year ECE student · builds small robots",
+      "education_stage": "Undergraduate, year 3",
+      "institution": "Sample Institute of Technology",
+      "interests": [
+        "electronics",
+        "robotics",
+        "coding",
+        "teaching"
+      ],
+      "goal_summary": "Wants a hardware-adjacent internship but freezes when asked to present her own work.",
+      "signals": [
+        {
+          "dimension": "technical",
+          "competency": "Circuit debugging",
+          "strength": 0.88,
+          "confidence": 0.9,
+          "source": "challenge",
+          "note": "Rubric 88/100 on 'Troubleshoot a dead LED circuit'"
+        },
+        {
+          "dimension": "technical",
+          "competency": "Reading code",
+          "strength": 0.72,
+          "confidence": 0.8,
+          "source": "assessment",
+          "note": "2 questions correct at Intermediate"
+        },
+        {
+          "dimension": "technical",
+          "competency": "Design reasoning",
+          "strength": 0.66,
+          "confidence": 0.7,
+          "source": "evidence",
+          "note": "Verified robot build explanation"
+        },
+        {
+          "dimension": "execution",
+          "competency": "Practical execution",
+          "strength": 0.82,
+          "confidence": 0.85,
+          "source": "challenge",
+          "note": "Rubric 82/100 on 'Keep a 60-minute build log'"
+        },
+        {
+          "dimension": "problem_solving",
+          "competency": "Prioritisation",
+          "strength": 0.58,
+          "confidence": 0.7,
+          "source": "assessment",
+          "note": "Developing band on prioritisation"
+        },
+        {
+          "dimension": "communication",
+          "competency": "Plain-language explanation",
+          "strength": 0.34,
+          "confidence": 0.6,
+          "source": "challenge",
+          "note": "Rubric 34/100 on 'Explain a concept in plain language'"
+        }
+      ],
+      "evidence": [
+        {
+          "title": "Line-following robot for the college fest",
+          "item_type": "project",
+          "dimension": "technical",
+          "competency": "Design reasoning",
+          "verification_status": "verified",
+          "verification_score": 0.85,
+          "description": "A two-sensor line follower built on an Arduino Nano, driven by a PID loop tuned by hand.",
+          "contribution": "I designed the sensor mount, wrote the control loop and debugged the motor driver. I also tuned the proportional term on the floor of our lab over three evenings.",
+          "tools_used": "Arduino Nano, IR sensors, L298N driver, C++"
+        },
+        {
+          "title": "Lab troubleshooting notebook (photos)",
+          "item_type": "image",
+          "dimension": "execution",
+          "competency": "Practical execution",
+          "verification_status": "partial",
+          "verification_score": 0.5,
+          "description": "Photos of three repaired lab boards with notes on what was wrong.",
+          "contribution": "I repaired three boards over the semester and photographed the process. The notes are brief because they were written for myself.",
+          "tools_used": "Multimeter, soldering iron"
+        }
+      ],
+      "requests": [
+        {
+          "mentor_email": "meera@skilltrace.demo",
+          "focus_area": "Hardware debugging",
+          "message": "I would like a second pair of eyes on my robot's power design before the fest, and advice on presenting it without reading from notes.",
+          "status": "accepted",
+          "days_ago": 9,
+          "mentor_note": "Happy to help. Bring the board and a 3-minute explanation."
+        }
+      ],
+      "activities": [
+        [
+          "challenge",
+          "Completed 'Troubleshoot a dead LED circuit' with 88/100",
+          2
+        ],
+        [
+          "evidence",
+          "Verified evidence: Line-following robot",
+          4
+        ],
+        [
+          "assessment",
+          "Finished a programming assessment at Intermediate level",
+          7
+        ],
+        [
+          "discovery",
+          "Explored interests: electronics, robotics, coding",
+          11
+        ]
+      ],
+      "submissions": [
+        {
+          "slug": "troubleshoot-a-dead-circuit",
+          "score": 88,
+          "days_ago": 2
+        },
+        {
+          "slug": "ship-a-60-minute-build-log",
+          "score": 82,
+          "days_ago": 6
+        }
+      ]
+    },
+    {
+      "name": "Karthik Subramanian",
+      "email": "karthik@skilltrace.demo",
+      "headline": "Second-year literature student · magazine editor",
+      "education_stage": "Undergraduate, year 2",
+      "institution": "Sample Arts College",
+      "interests": [
+        "writing",
+        "debating",
+        "teaching",
+        "social service"
+      ],
+      "goal_summary": "Confident in front of people, unsure whether he can survive a technical internship.",
+      "signals": [
+        {
+          "dimension": "communication",
+          "competency": "Plain-language explanation",
+          "strength": 0.86,
+          "confidence": 0.9,
+          "source": "challenge",
+          "note": "Rubric 86/100 on 'Explain a concept in plain language'"
+        },
+        {
+          "dimension": "communication",
+          "competency": "Structuring a presentation",
+          "strength": 0.8,
+          "confidence": 0.85,
+          "source": "assessment",
+          "note": "Advanced question answered correctly"
+        },
+        {
+          "dimension": "problem_solving",
+          "competency": "Decomposition",
+          "strength": 0.55,
+          "confidence": 0.7,
+          "source": "assessment",
+          "note": "Developing band on decomposition"
+        },
+        {
+          "dimension": "technical",
+          "competency": "Reading code",
+          "strength": 0.46,
+          "confidence": 0.7,
+          "source": "assessment",
+          "note": "Foundation questions correct, Intermediate missed"
+        }
+      ],
+      "evidence": [
+        {
+          "title": "Department magazine — issue 12",
+          "item_type": "document",
+          "dimension": "communication",
+          "competency": "Concision",
+          "verification_status": "verified",
+          "verification_score": 0.8,
+          "description": "A 24-page student magazine edited and laid out in two weeks.",
+          "contribution": "I collected submissions, edited every article and wrote the editorial. I used a shared document with a style checklist so contributors could self-check before sending drafts.",
+          "tools_used": "Google Docs, Canva"
+        }
+      ],
+      "requests": [
+        {
+          "mentor_email": "fatima@skilltrace.demo",
+          "focus_area": "Portfolio storytelling",
+          "message": "Could you look at how I present my editing work as evidence of technical collaboration?",
+          "status": "pending",
+          "days_ago": 3
+        }
+      ],
+      "activities": [
+        [
+          "challenge",
+          "Completed 'Explain a concept in plain language' with 86/100",
+          3
+        ],
+        [
+          "evidence",
+          "Verified evidence: Department magazine issue 12",
+          6
+        ],
+        [
+          "mentor",
+          "Sent a mentorship request",
+          3
+        ],
+        [
+          "assessment",
+          "Finished a communication assessment",
+          8
+        ]
+      ],
+      "submissions": [
+        {
+          "slug": "explain-a-concept-simply",
+          "score": 86,
+          "days_ago": 3
+        }
+      ]
+    },
+    {
+      "name": "Neha Iyer",
+      "email": "neha@skilltrace.demo",
+      "headline": "Third-year design student · research-heavy portfolio",
+      "education_stage": "Undergraduate, year 3",
+      "institution": "Sample Design College",
+      "interests": [
+        "drawing",
+        "photography",
+        "reading",
+        "social service"
+      ],
+      "goal_summary": "Strong portfolio, but has never built a working prototype end to end.",
+      "signals": [
+        {
+          "dimension": "creative",
+          "competency": "Ideation",
+          "strength": 0.91,
+          "confidence": 0.9,
+          "source": "challenge",
+          "note": "Rubric 91/100 on 'Redesign a college noticeboard'"
+        },
+        {
+          "dimension": "creative",
+          "competency": "Design justification",
+          "strength": 0.78,
+          "confidence": 0.85,
+          "source": "assessment",
+          "note": "Advanced design reasoning question correct"
+        },
+        {
+          "dimension": "research",
+          "competency": "Source evaluation",
+          "strength": 0.7,
+          "confidence": 0.75,
+          "source": "challenge",
+          "note": "Rubric 70/100 on 'Compare two sources on one claim'"
+        },
+        {
+          "dimension": "communication",
+          "competency": "Plain-language explanation",
+          "strength": 0.62,
+          "confidence": 0.7,
+          "source": "assessment",
+          "note": "Developing to strong band"
+        },
+        {
+          "dimension": "execution",
+          "competency": "Practical execution",
+          "strength": 0.3,
+          "confidence": 0.55,
+          "source": "challenge",
+          "note": "Rubric 30/100 on 'Keep a 60-minute build log'"
+        }
+      ],
+      "evidence": [
+        {
+          "title": "Accessibility audit of the college website",
+          "item_type": "document",
+          "dimension": "research",
+          "competency": "Source evaluation",
+          "verification_status": "verified",
+          "verification_score": 0.78,
+          "description": "A 9-page audit of two campus sites against WCAG contrast and keyboard-navigation basics.",
+          "contribution": "I ran the contrast checks myself with a browser extension, screenshotted each failure, and wrote the recommendations. A friend helped with the keyboard testing.",
+          "tools_used": "WAVE extension, Chrome DevTools, Figma"
+        }
+      ],
+      "requests": [
+        {
+          "mentor_email": "vikram@skilltrace.demo",
+          "focus_area": "Survey design",
+          "message": "I want to turn my usability observations into a small survey. Would you review my questions?",
+          "status": "pending",
+          "days_ago": 2
+        }
+      ],
+      "activities": [
+        [
+          "challenge",
+          "Completed 'Redesign a college noticeboard' with 91/100",
+          5
+        ],
+        [
+          "evidence",
+          "Verified evidence: Accessibility audit",
+          9
+        ],
+        [
+          "roadmap",
+          "Started a growth roadmap step",
+          6
+        ]
+      ],
+      "submissions": [
+        {
+          "slug": "redesign-a-noticeboard",
+          "score": 91,
+          "days_ago": 5
+        },
+        {
+          "slug": "compare-two-sources",
+          "score": 70,
+          "days_ago": 10
+        }
+      ]
+    },
+    {
+      "name": "Arjun Patel",
+      "email": "arjun@skilltrace.demo",
+      "headline": "Self-taught developer · no formal CS course",
+      "education_stage": "Undergraduate, year 1",
+      "institution": "Sample Engineering College",
+      "interests": [
+        "coding",
+        "games",
+        "automation"
+      ],
+      "goal_summary": "Has shipped three side projects but has no idea how to talk about them in an interview.",
+      "signals": [
+        {
+          "dimension": "technical",
+          "competency": "Reading code",
+          "strength": 0.9,
+          "confidence": 0.9,
+          "source": "assessment",
+          "note": "Advanced questions correct"
+        },
+        {
+          "dimension": "technical",
+          "competency": "Data structures",
+          "strength": 0.84,
+          "confidence": 0.85,
+          "source": "challenge",
+          "note": "Rubric 84/100 on 'Rewrite a slow script'"
+        },
+        {
+          "dimension": "technical",
+          "competency": "Complexity awareness",
+          "strength": 0.8,
+          "confidence": 0.8,
+          "source": "assessment",
+          "note": "Advanced band"
+        },
+        {
+          "dimension": "problem_solving",
+          "competency": "Decomposition",
+          "strength": 0.76,
+          "confidence": 0.8,
+          "source": "assessment",
+          "note": "Advanced band"
+        },
+        {
+          "dimension": "communication",
+          "competency": "Plain-language explanation",
+          "strength": 0.28,
+          "confidence": 0.5,
+          "source": "assessment",
+          "note": "Short written answers scored low"
+        }
+      ],
+      "evidence": [
+        {
+          "title": "Timetable clash resolver (web app)",
+          "item_type": "link",
+          "dimension": "technical",
+          "competency": "Data structures",
+          "verification_status": "verified",
+          "verification_score": 0.82,
+          "description": "A small web app that finds clashes across course timetables using interval overlap checks.",
+          "contribution": "I built the whole thing: the parser, the overlap algorithm and the UI. I tested it against our department's published timetable and fixed three parsing bugs.",
+          "tools_used": "Python, Flask, SQLite, HTML/CSS"
+        }
+      ],
+      "requests": [
+        {
+          "mentor_email": "rahul@skilltrace.demo",
+          "focus_area": "Code review",
+          "message": "Could you review my timetable app and tell me what an interviewer would ask about it?",
+          "status": "accepted",
+          "days_ago": 14,
+          "mentor_note": "Accepted — send the repository link before Saturday."
+        }
+      ],
+      "activities": [
+        [
+          "assessment",
+          "Finished a programming assessment at Advanced level",
+          1
+        ],
+        [
+          "evidence",
+          "Verified evidence: Timetable clash resolver",
+          12
+        ],
+        [
+          "challenge",
+          "Completed 'Rewrite a slow script' with 84/100",
+          13
+        ]
+      ],
+      "submissions": [
+        {
+          "slug": "rewrite-a-slow-script",
+          "score": 84,
+          "days_ago": 13
+        }
+      ]
+    },
+    {
+      "name": "Divya Menon",
+      "email": "divya@skilltrace.demo",
+      "headline": "Final-year physics student · measures everything",
+      "education_stage": "Undergraduate, year 4",
+      "institution": "Sample Science College",
+      "interests": [
+        "science experiments",
+        "electronics",
+        "reading",
+        "data"
+      ],
+      "goal_summary": "Wants a research internship and needs practical build evidence, not just lab reports.",
+      "signals": [
+        {
+          "dimension": "research",
+          "competency": "Study design",
+          "strength": 0.86,
+          "confidence": 0.9,
+          "source": "challenge",
+          "note": "Rubric 86/100 on 'Design a mini survey'"
+        },
+        {
+          "dimension": "research",
+          "competency": "Interpreting data",
+          "strength": 0.8,
+          "confidence": 0.85,
+          "source": "assessment",
+          "note": "Advanced band"
+        },
+        {
+          "dimension": "technical",
+          "competency": "Circuit reading",
+          "strength": 0.58,
+          "confidence": 0.7,
+          "source": "assessment",
+          "note": "Intermediate band"
+        },
+        {
+          "dimension": "execution",
+          "competency": "Practical execution",
+          "strength": 0.5,
+          "confidence": 0.65,
+          "source": "evidence",
+          "note": "Partially verified build log"
+        },
+        {
+          "dimension": "creative",
+          "competency": "Ideation",
+          "strength": 0.6,
+          "confidence": 0.6,
+          "source": "discovery",
+          "note": "Interest-based exploration only"
+        }
+      ],
+      "evidence": [
+        {
+          "title": "Low-cost soil moisture logger",
+          "item_type": "project",
+          "dimension": "execution",
+          "competency": "Practical execution",
+          "verification_status": "partial",
+          "verification_score": 0.55,
+          "description": "A capacitive sensor logger built on an ESP32, logging to a spreadsheet every ten minutes.",
+          "contribution": "I assembled the circuit and wrote the logging script. My lab partner calibrated the sensor, which is why the verification score is partial.",
+          "tools_used": "ESP32, capacitive sensor, MicroPython"
+        }
+      ],
+      "requests": [
+        {
+          "mentor_email": "meera@skilltrace.demo",
+          "focus_area": "Design reasoning",
+          "message": "I documented three electronics mini-projects and a lab report, but I am not sure my write-ups explain the design trade-offs clearly. I would like help turning my lab notes into evidence that actually shows how I choose components and debug circuits.",
+          "status": "pending",
+          "days_ago": 2
+        }
+      ],
+      "activities": [
+        [
+          "challenge",
+          "Completed 'Design a mini survey' with 86/100",
+          4
+        ],
+        [
+          "evidence",
+          "Submitted evidence: Low-cost soil moisture logger",
+          8
+        ]
+      ],
+      "submissions": [
+        {
+          "slug": "design-a-mini-survey",
+          "score": 86,
+          "days_ago": 4
+        }
+      ]
+    },
+    {
+      "name": "Sanjay Kumar",
+      "email": "sanjay@skilltrace.demo",
+      "headline": "First-year student · writes more than he codes",
+      "education_stage": "Undergraduate, year 1",
+      "institution": "Sample Engineering College",
+      "interests": [
+        "writing",
+        "journalism",
+        "current affairs",
+        "music"
+      ],
+      "goal_summary": "Exploring. Has not picked a direction and is worried he is 'behind'.",
+      "signals": [
+        {
+          "dimension": "communication",
+          "competency": "Concision",
+          "strength": 0.74,
+          "confidence": 0.8,
+          "source": "challenge",
+          "note": "Rubric 74/100 on 'Write a 150-word project summary'"
+        },
+        {
+          "dimension": "research",
+          "competency": "Source evaluation",
+          "strength": 0.5,
+          "confidence": 0.6,
+          "source": "assessment",
+          "note": "Foundation band"
+        },
+        {
+          "dimension": "communication",
+          "competency": "Audience awareness",
+          "strength": 0.66,
+          "confidence": 0.7,
+          "source": "assessment",
+          "note": "Intermediate band"
+        }
+      ],
+      "evidence": [],
+      "requests": [],
+      "activities": [
+        [
+          "discovery",
+          "Explored interests: writing, journalism, current affairs",
+          1
+        ],
+        [
+          "challenge",
+          "Completed 'Write a 150-word project summary' with 74/100",
+          2
+        ]
+      ],
+      "submissions": [
+        {
+          "slug": "write-a-project-summary",
+          "score": 74,
+          "days_ago": 2
+        }
+      ]
+    }
+  ],
+  "collaboration_requests": [
+    {
+      "from": "karthik@skilltrace.demo",
+      "to": "aditi@skilltrace.demo",
+      "status": "pending",
+      "days_ago": 2,
+      "project_idea": "A demo video for the line-following robot",
+      "message": "You built the robot and I can write the script and narrate the demo. Would you like to try that for the fest?",
+      "complement_note": "Aditi has demonstrated technical and practical execution; Karthik has demonstrated communication. A demo video needs both."
+    },
+    {
+      "from": "arjun@skilltrace.demo",
+      "to": "karthik@skilltrace.demo",
+      "status": "accepted",
+      "days_ago": 12,
+      "project_idea": "Documentation site for a student timetable tool",
+      "message": "My app works but the docs are unreadable. Could we write them together?",
+      "complement_note": "Arjun has demonstrated technical skills; Karthik has demonstrated writing and communication."
+    }
+  ],
+  "opportunity_saves": [
+    {
+      "email": "aditi@skilltrace.demo",
+      "title": "Junior backend developer internship (sample listing)",
+      "note": "Needs a stronger communication example first.",
+      "days_ago": 5
+    },
+    {
+      "email": "neha@skilltrace.demo",
+      "title": "Accessibility audit volunteer project (sample listing)",
+      "note": "Directly extends my audit.",
+      "days_ago": 7
+    }
+  ]
+}

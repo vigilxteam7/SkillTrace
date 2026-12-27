@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import icon, meter %}
+{% block title %}{{ challenge.title }}{% endblock %}
+{% block page_title %}{{ challenge.title }}{% endblock %}
+{% block page_context %}{{ challenge.category|replace('-',' ') }} · {{ ['Foundation','Intermediate','Advanced'][challenge.difficulty-1] }}{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="h1">{{ challenge.title }}</h1>
+    <p class="lede">{{ challenge.summary }}</p>
+  </div>
+  <div class="page-head-actions">
+    <a class="btn btn-ghost" href="{{ url_for('challenges.index') }}">All challenges</a>
+  </div>
+</div>
+
+<div class="grid grid-side">
+  <div class="stack">
+    <section class="card">
+      <div class="card-head">
+        <h2>Instructions</h2>
+        <div class="row" style="gap:6px">
+          <span class="tag">{{ challenge.dimension|replace('_',' ') }}</span>
+          <span class="tag">~{{ challenge.estimated_minutes }} min</span>
+        </div>
+      </div>
+      <div class="small" style="white-space:pre-wrap;line-height:1.7;color:var(--ink-soft)">{{ challenge.instructions }}</div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Your submission</h2>
+        <span class="badge badge-muted">Rule-based rubric</span>
+      </div>
+      <form method="post" action="{{ url_for('challenges.submit', slug=challenge.slug) }}"
+            enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="field">
+          <label for="content">Your answer</label>
+          <textarea class="textarea" id="content" name="content" data-counter="content-count"
+                    style="min-height:180px"
+                    placeholder="Work through the instructions step by step. Say what you did, why, and what you would change."></textarea>
+          <span class="hint"><span id="content-count">0 words</span> · the rubric rewards specific detail, not length alone</span>
+        </div>
+        {% if challenge.submission_type == 'text_or_file' %}
+        <div class="field">
+          <label for="file">Attach a file (optional)</label>
+          <input class="input" id="file" name="file" type="file">
+          <span class="hint">PDF, image, text, code or zip · up to 5 MB · stored privately and served only to you</span>
+        </div>
+        {% endif %}
+        <div class="form-actions">
+          <button class="btn" type="submit"> Submit for scoring</button>
+          <span class="tiny muted">You can retry as many times as you like.</span>
+        </div>
+      </form>
+    </section>
+
+    {% if submissions %}
+    <section class="card">
+      <div class="card-head">
+        <h2>Your attempts</h2>
+        <span class="badge badge-teal">{{ submissions|length }} so far</span>
+      </div>
+      <div class="stack">
+        {% for submission in submissions %}
+          <div style="border:1px solid var(--line);border:1px solid var(--line);border-radius:8px;padding:14px">
+            <div class="row-between">
+              <div class="row" style="gap:8px">
+                <span class="badge badge-{{ 'teal' if submission.score >= 70 else ('amber' if submission.score >= 45 else 'rose') }}">
+                  {{ submission.score|round(0)|int }}/100
+                </span>
+                <span class="tiny muted">{{ submission.created_at|timefmt }}</span>
+              </div>
+              {% if submission.file_name %}
+                <a class="tiny" href="#">{{ submission.file_name }}</a>
+              {% endif %}
+            </div>
+            <p class="small soft" style="margin-top:8px">{{ submission.feedback }}</p>
+            {% if submission.rubric_result %}
+              <div class="table-wrap" style="margin-top:10px">
+                <table class="table">
+                  <thead><tr><th>Criterion</th><th>Weight</th><th>Your score</th><th>Met</th></tr></thead>
+                  <tbody>
+                    {% for row in submission.rubric_result %}
+                      <tr>
+                        <td data-label="Criterion">
+                          <div class="small strong">{{ row.criterion }}</div>
+                          {% for note in row.notes %}<div class="tiny muted">{{ note }}</div>{% endfor %}
+                        </td>
+                        <td class="tabular" data-label="Weight">{{ row.weight }}%</td>
+                        <td style="width:110px" data-label="Strength"><div class="row" style="gap:8px">
+                          <span class="tabular small">{{ row.score }}</span>
+                          <div style="width:60px">{{ meter(row.score, None, 6) }}</div>
+                        </div></td>
+                        <td data-label="Criterion">
+                          <span class="badge badge-{{ 'teal' if row.met else 'muted' }}">{{ 'Yes' if row.met else 'No' }}</span>
+                        </td>
+                      </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            {% endif %}
+            {% if submission.improvements %}
+              <div class="callout callout-amber" style="margin-top:10px">
+                <div><strong>To improve:</strong>
+                  <ul style="padding-left:16px;margin:4px 0 0">
+                    {% for tip in submission.improvements %}<li>{{ tip }}</li>{% endfor %}
+                  </ul>
+                </div>
+              </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </div>
+
+  <div class="stack">
+    <section class="card">
+      <div class="card-head"><h2>Evaluation criteria</h2></div>
+      <p class="tiny muted" style="margin-bottom:10px">
+        Published before you submit. Scored by counting the ideas below and checking structure —
+        no AI model and no human marker is involved.
+      </p>
+      <div class="stack-sm">
+        {% for criterion in challenge.rubric_list %}
+          <div style="padding:10px 0;border-bottom:1px solid var(--line)">
+            <div class="row-between">
+              <span class="small strong">{{ criterion.criterion }}</span>
+              <span class="badge badge-muted">{{ criterion.weight }}%</span>
+            </div>
+            {% if criterion.hint %}<div class="tiny muted" style="margin-top:3px">{{ criterion.hint }}</div>{% endif %}
+            {% if criterion.min_words %}<div class="tiny muted">Minimum {{ criterion.min_words }} words</div>{% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>What this proves</h2></div>
+      <p class="small soft">Completing this challenge creates a <strong>{{ challenge.dimension|replace('_',' ') }}</strong>
+        signal on your profile with confidence based on your score. Verified evidence and a mentor
+        conversation raise it further.</p>
+      {% if challenge.next_activity %}
+        <div class="callout callout-teal" style="margin-top:12px">
+          <div><strong>Recommended next:</strong> {{ challenge.next_activity }}</div>
+        </div>
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

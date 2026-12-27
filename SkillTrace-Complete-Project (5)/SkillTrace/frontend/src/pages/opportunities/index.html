@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import icon, empty_state %}
+{% block title %}Opportunities{% endblock %}
+{% block page_title %}Opportunities{% endblock %}
+{% block page_context %}{{ matches|length }} shown from {{ total }} sample records{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="h1">Where your demonstrated skills fit</h1>
+    <p class="lede">Each listing names the skills it asks for; the match compares them with your
+      demonstrated competencies. A match is not a guarantee of selection.</p>
+  </div>
+</div>
+
+<div class="callout callout-amber" style="margin-bottom:18px">
+  <div><strong>Sample catalogue.</strong> These {{ total }} listings are demonstration records written by the
+    project team. They are not live vacancies or programmes, and no provider relationship is implied.</div>
+</div>
+
+<div class="card tight" style="margin-bottom:18px">
+  <div class="row" style="gap:8px">
+    <a class="btn btn-sm {{ 'btn-dark' if not selected_type else 'btn-ghost' }}"
+       href="{{ url_for('opportunities.index') }}">All types</a>
+    {% for type in types %}
+      <a class="btn btn-sm {{ 'btn-dark' if selected_type == type else 'btn-ghost' }}"
+         href="{{ url_for('opportunities.index', type=type) }}">{{ type }}</a>
+    {% endfor %}
+    <a class="btn btn-sm {{ 'btn-dark' if saved_only else 'btn-ghost' }} push"
+       href="{{ url_for('opportunities.index', saved='1') }}">My shortlist</a>
+  </div>
+</div>
+
+{% if matches %}
+  <div class="grid grid-2">
+    {% for row in matches %}
+      <article class="opp-card">
+        <div class="row-between">
+          <span class="opp-type">{{ row.opportunity.opp_type }}</span>
+          <span class="match-score">{{ row.score }}%<small>skill fit</small></span>
+        </div>
+        <h2 class="opp-title">{{ row.opportunity.title }}</h2>
+        <div class="small soft">{{ row.opportunity.provider }}</div>
+        <p class="small soft" style="margin-top:8px">{{ row.opportunity.description }}</p>
+
+        <ul class="reason-list" style="margin-top:10px">
+          <li>{{ row.reason|sentence(180) }}</li>
+          {% if row.gap_note %}<li>{{ row.gap_note }}</li>{% endif %}
+        </ul>
+
+        <div class="row" style="margin-top:10px;gap:6px">
+          {% for skill in row.matched %}
+            <span class="badge badge-teal">{{ skill|replace('_',' ') }} ✓</span>
+          {% endfor %}
+          {% for skill in row.developing %}
+            <span class="badge badge-amber">{{ skill|replace('_',' ') }} developing</span>
+          {% endfor %}
+          {% for skill in row.gaps %}
+            <span class="badge badge-muted">{{ skill|replace('_',' ') }} — no evidence</span>
+          {% endfor %}
+        </div>
+
+        <dl class="def-list" style="margin-top:14px">
+          <dt>Eligibility</dt><dd>{{ row.opportunity.eligibility }}</dd>
+          <dt>Requirements</dt><dd>{{ row.opportunity.requirements }}</dd>
+          <dt>Mode</dt><dd>{{ row.opportunity.location_mode }}</dd>
+          <dt>Deadline</dt><dd>{{ row.opportunity.deadline_text or 'Not stated' }}</dd>
+        </dl>
+
+        <div class="row" style="margin-top:14px;gap:8px">
+          <form method="post" action="{{ url_for('opportunities.toggle_save', opportunity_id=row.opportunity.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-ghost btn-sm" type="submit">
+              {{ 'Remove from shortlist' if row.opportunity.id in saves else 'Add to shortlist' }}
+            </button>
+          </form>
+          <span class="tiny muted push">
+            {% if row.opportunity.link %}
+              <a href="{{ row.opportunity.link }}" target="_blank" rel="noopener noreferrer">Official page</a>
+            {% else %}
+              {{ row.opportunity.link_label }}
+            {% endif %}
+          </span>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  {{ empty_state("Nothing to show with that filter",
+                 "Try another opportunity type, or clear the shortlist filter.",
+                 "briefcase", url_for('opportunities.index'), "Show everything") }}
+{% endif %}
+{% endblock %}

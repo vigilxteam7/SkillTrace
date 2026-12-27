@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import icon, avatar %}
+{% block title %}Mentorship requests{% endblock %}
+{% block page_title %}Mentorship requests{% endblock %}
+{% block page_context %}All requests, newest first{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="h1">Every request, in one place</h1>
+    <p class="lede">Accepting adds the student to your mentee list. Declining is a legitimate answer and
+      the student sees a neutral message.</p>
+  </div>
+</div>
+
+{% if rows %}
+<div class="stack">
+  {% for row in rows %}
+    <section class="card">
+      <div class="row" style="gap:12px;align-items:flex-start">
+        {{ avatar(row.student, "sm") }}
+        <div style="flex:1;min-width:0">
+          <div class="list-title">{{ row.student.name }}</div>
+          <div class="list-meta">{{ row.student.headline or 'Student' }} · {{ row.request.created_at|timefmt }}</div>
+        </div>
+        <span class="badge badge-{{ 'teal' if row.request.status == 'accepted' else ('amber' if row.request.status == 'pending' else 'muted') }}">
+          {{ row.request.status_label }}
+        </span>
+      </div>
+      <p class="small soft" style="margin-top:10px">“{{ row.request.message }}”</p>
+      <div class="row" style="margin-top:8px;gap:6px">
+        {% if row.request.focus_area %}<span class="tag">{{ row.request.focus_area }}</span>{% endif %}
+        {% for strength in row.strengths %}<span class="badge badge-teal">{{ strength }}</span>{% endfor %}
+        {% for growing in row.growing %}<span class="badge badge-amber">{{ growing }} developing</span>{% endfor %}
+      </div>
+      {% if row.request.mentor_note %}
+        <div class="callout callout-quiet" style="margin-top:10px">
+          <div>Your note: {{ row.request.mentor_note }}</div></div>
+      {% endif %}
+      {% if row.request.status == 'pending' %}
+        <form method="post" action="{{ url_for('mentor_portal.respond', request_id=row.request.id) }}"
+              class="row" style="margin-top:12px;gap:8px">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <label class="sr-only" for="note-{{ row.request.id }}">Optional note for the student</label>
+          <input class="input" id="note-{{ row.request.id }}" name="note"
+                 placeholder="Optional note" style="max-width:320px">
+          <button class="btn btn-sm" type="submit" name="decision" value="accepted">Accept</button>
+          <button class="btn btn-ghost btn-sm" type="submit" name="decision" value="declined">Decline</button>
+        </form>
+      {% endif %}
+    </section>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card"><p class="small muted">No requests yet.</p></div>
+{% endif %}
+{% endblock %}

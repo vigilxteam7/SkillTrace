@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import icon, avatar, level_badge, meter, radar_chart, evidence_badge %}
+{% block title %}{{ student.name }}{% endblock %}
+{% block page_title %}Mentee profile{% endblock %}
+{% block page_context %}Read-only · shared because you accepted{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div class="row" style="gap:14px;align-items:flex-start">
+    {{ avatar(student, "lg") }}
+    <div>
+      <h1 class="h1" style="margin-top:8px">{{ student.name }}</h1>
+      <p class="lede">{{ student.headline or 'Student' }}</p>
+      <div class="row" style="margin-top:8px;gap:8px">
+        <span class="badge badge-teal">{{ profile.demonstrated_count }} demonstrated</span>
+        <span class="badge badge-amber">{{ profile.developing_count }} developing</span>
+        <span class="badge badge-muted">{{ profile.assessed_count }}/6 assessed</span>
+      </div>
+    </div>
+  </div>
+  <div class="page-head-actions">
+    <a class="btn btn-ghost" href="{{ url_for('mentor_portal.mentees') }}">All mentees</a>
+  </div>
+</div>
+
+<div class="grid grid-side">
+  <section class="card">
+    <div class="card-head"><h2>Dimensions</h2></div>
+    <div class="stack-sm">
+      {% for dim in profile.dimensions %}
+        <div class="row" style="gap:12px">
+          <span class="small" style="width:150px;flex:0 0 150px">{{ dim.label }}</span>
+          <div style="flex:1">{{ meter(dim.score, dim.colour, 7) }}</div>
+          <span style="width:70px;text-align:right">{{ level_badge(dim.level) }}</span>
+        </div>
+      {% endfor %}
+    </div>
+    <div class="callout callout-quiet" style="margin-top:14px">
+      <div>Scores are evidence strength, not ability ratings. “Not yet assessed” means no data — an
+        invitation, not a judgement.</div>
+    </div>
+  </section>
+
+  <div class="stack">
+    <section class="card" style="padding:16px">
+      <div class="card-head"><h2>Shape</h2></div>
+      {{ radar_chart(profile) }}
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>Why they asked</h2></div>
+      <p class="small soft">“{{ request.message }}”</p>
+      {% if request.focus_area %}<div class="row" style="margin-top:8px"><span class="tag">{{ request.focus_area }}</span></div>{% endif %}
+    </section>
+  </div>
+</div>
+
+<div class="grid grid-side" style="margin-top:18px">
+  <section class="card">
+    <div class="card-head"><h2>Verified evidence</h2></div>
+    {% if profile.verified_evidence %}
+      <div class="stack-sm">
+        {% for item in profile.verified_evidence %}
+          <div class="list-row" style="padding:10px 0">
+            <div class="list-body">
+              <div class="list-title">{{ item.title }}</div>
+              <div class="list-meta">{{ item.dimension|replace('_',' ') }} · {{ item.created_at|datefmt }}</div>
+              <div class="tiny muted" style="margin-top:3px">{{ item.contribution|truncate(160) }}</div>
+            </div>
+            {{ evidence_badge(item) }}
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="small muted">No verified evidence yet — a good first task for your first session.</p>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Their roadmap</h2></div>
+    {% if roadmap %}
+      <div class="stack-sm">
+        {% for item in roadmap %}
+          <div class="row-between small" style="padding:7px 0;border-bottom:1px solid var(--line)">
+            <span>{{ item.title }}</span>
+            <span class="badge badge-muted">{{ item.status|replace('_',' ') }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="small muted">No roadmap generated yet.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

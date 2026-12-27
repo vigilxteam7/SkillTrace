@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import icon, meter, level_badge %}
+{% block title %}Assessment result{% endblock %}
+{% block page_title %}Assessment result{% endblock %}
+{% block page_context %}{{ category.label }} · {{ result.completed_at[:10] }}{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="h1">{{ category.label }}</h1>
+    <p class="lede">
+      {{ result.question_count }} questions answered · {{ result.accuracy }}% correct ·
+      finished at <strong>{{ result.final_difficulty_label }}</strong> difficulty
+      (started at {{ ['Foundation','Intermediate','Advanced'][result.start_difficulty-1] }}).
+    </p>
+  </div>
+  <div class="page-head-actions">
+    <a class="btn btn-ghost" href="{{ url_for('assess.index') }}">Another assessment</a>
+    <a class="btn" href="{{ url_for('profile.index') }}">See my profile</a>
+  </div>
+</div>
+
+<section class="card tight" style="margin-bottom:16px">
+  <div class="row" style="gap:26px">
+    <div class="stat"><span class="stat-value tabular">{{ result.accuracy }}%</span><span class="stat-label">Correct</span></div>
+    <div class="stat"><span class="stat-value tabular">{{ result.correct_count }}/{{ result.question_count }}</span><span class="stat-label">Answers</span></div>
+    <div class="stat"><span class="stat-value">{{ result.final_difficulty_label }}</span><span class="stat-label">Level reached</span></div>
+    <div class="stat"><span class="stat-value tabular">{{ result.strengths|length }}</span><span class="stat-label">Strong competencies</span></div>
+  </div>
+</section>
+
+<div class="grid grid-side">
+  <section class="card">
+    <div class="card-head"><h2>Competencies tested</h2></div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr><th>Competency</th><th>Dimension</th><th>Questions</th><th>Score</th><th>Band</th></tr>
+        </thead>
+        <tbody>
+          {% for row in result.competencies %}
+            <tr>
+              <td data-label="Competency"><strong>{{ row.competency }}</strong></td>
+              <td class="small muted" data-label="Dimension">{{ row.dimension_label }}</td>
+              <td class="tabular" data-label="Correct">{{ row.correct }}/{{ row.asked }}</td>
+              <td style="width:120px" data-label="Score">
+                <div class="row" style="gap:8px"><span class="tabular small">{{ row.score }}</span>
+                  <div style="width:70px">{{ meter(row.score, None, 6) }}</div></div>
+              </td>
+              <td data-label="Band">
+                <span class="badge badge-{{ 'teal' if row.band == 'strong' else ('amber' if row.band == 'developing' else 'rose') }}">
+                  {{ row.band_label }}
+                </span>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:16px">
+      <div>
+        <div class="card-title-sm">You handled well</div>
+        {% if result.strengths %}
+          <div class="row" style="gap:6px;margin-top:8px">
+            {% for item in result.strengths %}<span class="tag">{{ item }}</span>{% endfor %}
+          </div>
+        {% else %}
+          <p class="small muted" style="margin-top:8px">Nothing reached the strong band this time — that is
+            information, not a verdict. Another attempt after practice usually moves it.</p>
+        {% endif %}
+      </div>
+      <div>
+        <div class="card-title-sm">Worth practising next</div>
+        {% if result.practice %}
+          <div class="row" style="gap:6px;margin-top:8px">
+            {% for item in result.practice %}<span class="tag">{{ item }}</span>{% endfor %}
+          </div>
+        {% else %}
+          <p class="small muted" style="margin-top:8px">No weak spots surfaced in this sample.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="stack">
+    <section class="card">
+      <div class="card-head"><h2>How this was scored</h2></div>
+      <p class="small soft">{{ result.method }}</p>
+      <div class="stack-sm" style="margin-top:12px">
+        <div class="row-between small"><span>Started</span><span class="strong">{{ ['Foundation','Intermediate','Advanced'][result.start_difficulty-1] }}</span></div>
+        <div class="row-between small"><span>Finished</span><span class="strong">{{ result.final_difficulty_label }}</span></div>
+        <div class="row-between small"><span>Correct answers</span><span class="strong">{{ result.correct_count }}/{{ result.question_count }}</span></div>
+      </div>
+    </section>
+
+    <section class="card" style="border-color:rgba(217,144,35,.35);background:var(--amber-soft)">
+      <div class="card-head"><h2>Limits of this assessment</h2></div>
+      <ul class="small" style="padding-left:18px;display:flex;flex-direction:column;gap:8px;color:#7a5004">
+        {% for limit in result.limitations %}<li>{{ limit }}</li>{% endfor %}
+      </ul>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>What happens now</h2></div>
+      <p class="small soft">These competencies were added to your profile as assessment signals.
+        A practical challenge in the same dimension raises the confidence, and verified evidence raises it further.</p>
+      <div class="row" style="margin-top:12px">
+        <a class="btn btn-sm" href="{{ url_for('challenges.index', category=category.code) }}">Practise this area</a>
+        <a class="btn btn-ghost btn-sm" href="{{ url_for('roadmap.index') }}">View roadmap</a>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}

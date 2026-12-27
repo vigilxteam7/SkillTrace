@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import icon, level_badge %}
+{% block title %}Assess skills{% endblock %}
+{% block page_title %}Assess skills{% endblock %}
+{% block page_context %}Adaptive assessment · rule-based selection{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="h1">Choose a category to assess</h1>
+    <p class="lede">5–9 questions. Difficulty rises after two correct answers in a row and drops after a
+      wrong one.</p>
+  </div>
+</div>
+
+<div class="callout callout-quiet" style="margin-bottom:18px">
+  <div>
+    <strong>What this is:</strong> rule-based adaptive question selection with a published rule set.
+    <strong>What this is not:</strong> machine learning, or a statistically validated adaptive test.
+    Written answers are scored with a keyword rubric — the result screen always lists what was tested
+    and what the method cannot tell you.
+  </div>
+</div>
+
+<div class="grid grid-3">
+  {% for card in cards %}
+    <article class="card">
+      <div class="row-between">
+        <span class="badge badge-muted">{{ card.dimension|replace('_',' ') }}</span>
+        <span class="tiny muted">{{ card.bank_size }} questions in bank</span>
+      </div>
+      <h2 class="h3" style="margin-top:10px">{{ card.label }}</h2>
+      <p class="small soft" style="margin-top:6px">{{ card.blurb }}</p>
+
+      {% if card.last_result %}
+        <div class="row" style="margin-top:10px;gap:6px">
+          <span class="badge badge-teal">Last: {{ card.last_result.result.accuracy }}% correct</span>
+          <a class="tiny" href="{{ url_for('assess.result', session_id=card.last_result.id) }}">view result</a>
+        </div>
+      {% else %}
+        <p class="tiny muted" style="margin-top:10px">Not attempted yet</p>
+      {% endif %}
+
+      <form method="post" action="{{ url_for('assess.start') }}" style="margin-top:14px">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="category" value="{{ card.code }}">
+        <div class="field" style="margin-bottom:10px">
+          <label class="tiny" for="rating-{{ card.code }}">How familiar are you with this area?</label>
+          <select class="select" id="rating-{{ card.code }}" name="self_rating">
+            <option value="exploring">Just exploring — start gently</option>
+            <option value="comfortable" selected>I have used it a few times</option>
+            <option value="confident">I use it regularly</option>
+          </select>
+        </div>
+        <button class="btn btn-sm btn-full" type="submit"> Start assessment</button>
+      </form>
+    </article>
+  {% endfor %}
+</div>
+{% endblock %}

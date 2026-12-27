@@ -1,0 +1,1140 @@
+{
+  "_comment": "SkillTrace question bank. Difficulty 1=Foundation, 2=Intermediate, 3=Advanced. Scored by the rule-based adaptive engine in backend/services/assessment_engine.py.",
+  "_licence": "Original questions written for this hackathon project.",
+  "questions": [
+    {
+      "external_id": "prog-d1-01",
+      "category": "programming",
+      "dimension": "technical",
+      "competency": "Reading code",
+      "difficulty": 1,
+      "qtype": "multiple_choice",
+      "prompt": "What does this print?\n\nnumbers = [4, 8, 15]\nprint(numbers[-1])",
+      "options": [
+        "4",
+        "8",
+        "15",
+        "An error"
+      ],
+      "correct_index": 2,
+      "explanation": "In Python, index -1 refers to the last element, which is 15."
+    },
+    {
+      "external_id": "prog-d1-02",
+      "category": "programming",
+      "dimension": "technical",
+      "competency": "Variables and naming",
+      "difficulty": 1,
+      "qtype": "multiple_choice",
+      "prompt": "Which of these is a valid Python variable name?",
+      "options": [
+        "2nd_name",
+        "total marks",
+        "total_marks",
+        "class"
+      ],
+      "correct_index": 2,
+      "explanation": "'total_marks' uses letters and an underscore. Names cannot start with a digit, contain spaces, or be a reserved keyword such as 'class'."
+    },
+    {
+      "external_id": "prog-d1-03",
+      "category": "programming",
+      "dimension": "technical",
+      "competency": "Error handling",
+      "difficulty": 1,
+      "qtype": "scenario",
+      "prompt": "Your program stops with the message 'ZeroDivisionError: division by zero'. What is the most useful first step?",
+      "options": [
+        "Delete the line that divides",
+        "Check which value became 0 and why",
+        "Turn off error messages",
+        "Rewrite the whole program"
+      ],
+      "correct_index": 1,
+      "explanation": "The error names the operation; the useful question is which input made the denominator 0.",
+      "scenario": "A script that worked yesterday now crashes on a new data file."
+    },
+    {
+      "external_id": "prog-d1-04",
+      "category": "programming",
+      "dimension": "technical",
+      "competency": "Explaining code",
+      "difficulty": 1,
+      "qtype": "short_answer",
+      "prompt": "In your own words, explain what a loop does and when you would use one.",
+      "options": [],
+      "correct_index": null,
+      "explanation": "A loop repeats a block of instructions, usually while a condition holds or once per item in a collection.",
+      "expected_keywords": [
+        "repeat",
+        "condition",
+        "until",
+        "each",
+        "list",
+        "again"
+      ],
+      "min_keywords": 2
+    },
+    {
+      "external_id": "prog-d2-01",
+      "category": "programming",
+      "dimension": "technical",
+      "competency": "Debugging",
+      "difficulty": 2,
+      "qtype": "multiple_choice",
+      "prompt": "This loop should print 1, 2, 3, 4 but prints 1, 2, 3, 4, 5:\n\nfor i in range(1, 6):\n    print(i)\n\nWhat is the fix?",
+      "options": [
+        "range(1, 4)",
+        "range(1, 5)",
+        "range(0, 6)",
+        "print(i - 1)"
+      ],
+      "correct_index": 1,
+      "explanation": "range(start, stop) excludes 'stop', so range(1, 5) prints 1 to 4. This is the classic off-by-one error."
+    },
+    {
+      "external_id": "prog-d2-02",
+      "category": "programming",
+      "dimension": "technical",
+      "competency": "Data structures",
+      "difficulty": 2,
+      "qtype": "multiple_choice",
+      "prompt": "You need to check thousands of times whether an email address has already been seen. Which structure is the best fit?",
+      "options": [
+        "A list you scan each time",
+        "A set",
+        "A single string",
+        "A nested if-else chain"
+      ],
+      "correct_index": 1,
+      "explanation": "A set stores unique values and membership tests are close to constant time, unlike scanning a list."
+    },
+    {
+      "external_id": "prog-d2-03",
+      "category": "programming",
+      "dimension": "technical",
+      "competency": "Debugging approach",
+      "difficulty": 2,
+      "qtype": "scenario",
+      "prompt": "A bug appears only every few runs. What is the most reliable approach?",
+      "options": [
+        "Change random lines until it stops",
+        "Reproduce it with the same input and add logging around the suspect code",
+        "Add try/except and hide the error",
+        "Assume it is a browser problem"
+      ],
+      "correct_index": 1,
+      "explanation": "Intermittent bugs need reproduction plus observation. Guessing or hiding the error removes your only information.",
+      "scenario": "Your quiz app sometimes shows the same question twice."
+    },
+    {
+      "external_id": "prog-d2-04",
+      "category": "programming",
+      "dimension": "technical",
+      "competency": "Explaining an algorithm",
+      "difficulty": 2,
+      "qtype": "short_answer",
+      "prompt": "Explain the difference between a 'for' loop and a 'while' loop, and give one situation where each is the better choice.",
+      "options": [],
+      "correct_index": null,
+      "explanation": "A for loop is natural when the number of repetitions is known or you iterate a collection; a while loop suits 'repeat until a condition changes'.",
+      "expected_keywords": [
+        "for",
+        "while",
+        "condition",
+        "known",
+        "unknown",
+        "count",
+        "repeat"
+      ],
+      "min_keywords": 3
+    },
+    {
+      "external_id": "prog-d3-01",
+      "category": "programming",
+      "dimension": "technical",
+      "competency": "Complexity awareness",
+      "difficulty": 3,
+      "qtype": "multiple_choice",
+      "prompt": "A function contains a loop over n items and, inside it, another loop over the same n items. Roughly how does its running time grow?",
+      "options": [
+        "Linearly with n",
+        "n log n",
+        "n squared",
+        "Constant"
+      ],
+      "correct_index": 2,
+      "explanation": "Nested loops over the same collection give O(n^2) work, which becomes slow quickly as n grows."
+    },
+    {
+      "external_id": "prog-d3-02",
+      "category": "programming",
+      "dimension": "technical",
+      "competency": "State and mutation",
+      "difficulty": 3,
+      "qtype": "multiple_choice",
+      "prompt": "Why is this function dangerous?\n\ndef add_item(item, bucket=[]):\n    bucket.append(item)\n    return bucket",
+      "options": [
+        "It is slower than a loop",
+        "The default list is shared between calls, so items leak across calls",
+        "It cannot return a value",
+        "It breaks when the item is a string"
+      ],
+      "correct_index": 1,
+      "explanation": "Default arguments are evaluated once. A mutable default accumulates state across every call."
+    },
+    {
+      "external_id": "prog-d3-03",
+      "category": "programming",
+      "dimension": "technical",
+      "competency": "Design reasoning",
+      "difficulty": 3,
+      "qtype": "short_answer",
+      "prompt": "You are asked to write a function that applies discount codes to a shopping cart. Describe how you would test it before trusting it.",
+      "options": [],
+      "correct_index": null,
+      "explanation": "Strong answers mention normal cases, boundary cases (empty cart, 100% discount), invalid codes and expected versus actual output.",
+      "expected_keywords": [
+        "test",
+        "edge",
+        "zero",
+        "invalid",
+        "expected",
+        "input",
+        "case",
+        "boundary"
+      ],
+      "min_keywords": 3
+    },
+    {
+      "external_id": "prog-d3-04",
+      "category": "programming",
+      "dimension": "technical",
+      "competency": "Performance reasoning",
+      "difficulty": 3,
+      "qtype": "scenario",
+      "prompt": "A script must process a 2 GB CSV file on a laptop with 4 GB of RAM and it runs out of memory. What is the best first change?",
+      "options": [
+        "Buy more RAM",
+        "Process the file line by line instead of loading it all",
+        "Convert the file to JSON",
+        "Split the program into two files"
+      ],
+      "correct_index": 1,
+      "explanation": "Streaming keeps only one row in memory at a time; the total file size stops mattering.",
+      "scenario": "The file is far larger than available memory."
+    },
+    {
+      "external_id": "ps-d1-01",
+      "category": "problem-solving",
+      "dimension": "problem_solving",
+      "competency": "Pattern recognition",
+      "difficulty": 1,
+      "qtype": "logical_reasoning",
+      "prompt": "Continue the pattern: 3, 6, 12, 24, ?",
+      "options": [
+        "30",
+        "36",
+        "48",
+        "54"
+      ],
+      "correct_index": 2,
+      "explanation": "Each term doubles: 24 x 2 = 48."
+    },
+    {
+      "external_id": "ps-d1-02",
+      "category": "problem-solving",
+      "dimension": "problem_solving",
+      "competency": "Deductive reasoning",
+      "difficulty": 1,
+      "qtype": "logical_reasoning",
+      "prompt": "All Bloops are Razzies. All Razzies are Lazzies. Which statement must be true?",
+      "options": [
+        "All Lazzies are Bloops",
+        "All Bloops are Lazzies",
+        "No Lazzies are Bloops",
+        "Some Razzies are not Lazzies"
+      ],
+      "correct_index": 1,
+      "explanation": "Chaining the two 'all' statements gives: all Bloops are Razzies, and all Razzies are Lazzies, so all Bloops are Lazzies."
+    },
+    {
+      "external_id": "ps-d1-03",
+      "category": "problem-solving",
+      "dimension": "problem_solving",
+      "competency": "Prioritisation",
+      "difficulty": 1,
+      "qtype": "scenario",
+      "prompt": "Three deadlines land on the same day and you cannot finish all three. What is the best first move?",
+      "options": [
+        "Start with the easiest task",
+        "Ask which task has the highest consequence if delayed, then plan around it",
+        "Work on all three at once",
+        "Skip the one you dislike"
+      ],
+      "correct_index": 1,
+      "explanation": "Impact of delay, not ease, is the right sorting key when capacity is fixed.",
+      "scenario": "An assignment, a competition entry and a family commitment all fall on Friday."
+    },
+    {
+      "external_id": "ps-d2-01",
+      "category": "problem-solving",
+      "dimension": "problem_solving",
+      "competency": "Rate reasoning",
+      "difficulty": 2,
+      "qtype": "logical_reasoning",
+      "prompt": "If 5 machines take 5 minutes to make 5 widgets, how long do 100 machines take to make 100 widgets?",
+      "options": [
+        "100 minutes",
+        "20 minutes",
+        "5 minutes",
+        "1 minute"
+      ],
+      "correct_index": 2,
+      "explanation": "One machine makes one widget in 5 minutes, so 100 machines working in parallel make 100 widgets in 5 minutes."
+    },
+    {
+      "external_id": "ps-d2-02",
+      "category": "problem-solving",
+      "dimension": "problem_solving",
+      "competency": "Algebraic reasoning",
+      "difficulty": 2,
+      "qtype": "logical_reasoning",
+      "prompt": "A bat and a ball cost Rs 110 together. The bat costs Rs 100 more than the ball. How much is the ball?",
+      "options": [
+        "Rs 10",
+        "Rs 5",
+        "Rs 1",
+        "Rs 15"
+      ],
+      "correct_index": 1,
+      "explanation": "Ball = x, bat = x + 100, so 2x + 100 = 110 and x = 5. The tempting answer (10) comes from subtracting instead of solving."
+    },
+    {
+      "external_id": "ps-d2-03",
+      "category": "problem-solving",
+      "dimension": "problem_solving",
+      "competency": "Trade-off reasoning",
+      "difficulty": 2,
+      "qtype": "scenario",
+      "prompt": "You can hide a bug with a quick patch in 10 minutes, or fix the root cause in 2 hours. The demo is tomorrow. What is the defensible choice?",
+      "options": [
+        "Always quick patch",
+        "Always root fix",
+        "Patch now to protect the demo, log the root cause as a task and fix it right after",
+        "Leave the bug and hope nobody notices"
+      ],
+      "correct_index": 2,
+      "explanation": "A time-boxed mitigation plus a recorded follow-up task balances risk and honesty; the failure mode is forgetting the follow-up.",
+      "scenario": "A teammate suggests the quick patch."
+    },
+    {
+      "external_id": "ps-d2-04",
+      "category": "problem-solving",
+      "dimension": "problem_solving",
+      "competency": "Decomposition",
+      "difficulty": 2,
+      "qtype": "short_answer",
+      "prompt": "Describe how you break a large unfamiliar task into smaller steps you can actually start.",
+      "options": [],
+      "correct_index": null,
+      "explanation": "Decomposition works best when each piece has a clear output you can check, and you order pieces by dependency, not by comfort.",
+      "expected_keywords": [
+        "step",
+        "smaller",
+        "order",
+        "priority",
+        "list",
+        "sub-task",
+        "first",
+        "test",
+        "milestone"
+      ],
+      "min_keywords": 3
+    },
+    {
+      "external_id": "ps-d3-01",
+      "category": "problem-solving",
+      "dimension": "problem_solving",
+      "competency": "Constraint analysis",
+      "difficulty": 3,
+      "qtype": "scenario",
+      "prompt": "A four-person project is two weeks behind with a demo in 10 days. Which plan is strongest?",
+      "options": [
+        "Add more features to catch up",
+        "Cut scope to the demonstrable core, assign owners with daily checkpoints, and state what is dropped",
+        "Work longer hours without changing scope",
+        "Move the demo date silently"
+      ],
+      "correct_index": 1,
+      "explanation": "With fixed time and people, scope is the variable you can control. Explicit trade-offs and owners make the plan real.",
+      "scenario": "The client demo cannot move."
+    },
+    {
+      "external_id": "ps-d3-02",
+      "category": "problem-solving",
+      "dimension": "problem_solving",
+      "competency": "Trade-off reasoning",
+      "difficulty": 3,
+      "qtype": "short_answer",
+      "prompt": "Describe a real decision where two options were both reasonable. Explain what you chose and the evidence or constraint that decided it.",
+      "options": [],
+      "correct_index": null,
+      "explanation": "The rubric looks for an explicit comparison of alternatives and the constraint that broke the tie.",
+      "expected_keywords": [
+        "because",
+        "cost",
+        "time",
+        "risk",
+        "constraint",
+        "chose",
+        "alternative",
+        "evidence"
+      ],
+      "min_keywords": 3
+    },
+    {
+      "external_id": "comm-d1-01",
+      "category": "communication",
+      "dimension": "communication",
+      "competency": "Audience awareness",
+      "difficulty": 1,
+      "qtype": "multiple_choice",
+      "prompt": "You must explain version control to a first-year student who has never used Git. Which opening works best?",
+      "options": [
+        "\"It is a distributed DAG-based content tracker.\"",
+        "\"Think of it as a saved-history feature for your project folder.\"",
+        "\"Read the documentation.\"",
+        "\"It is what professionals use.\""
+      ],
+      "correct_index": 1,
+      "explanation": "An analogy from something the listener already knows beats jargon for a first explanation."
+    },
+    {
+      "external_id": "comm-d1-02",
+      "category": "communication",
+      "dimension": "communication",
+      "competency": "Giving feedback",
+      "difficulty": 1,
+      "qtype": "scenario",
+      "prompt": "A teammate's code has a bug that will break the demo. What is the most useful way to raise it?",
+      "options": [
+        "\"Your code is broken again.\"",
+        "\"When the cart is empty this crashes - here is the input I used. Can we look together?\"",
+        "Mention it to the teacher instead",
+        "Fix it silently without telling anyone"
+      ],
+      "correct_index": 1,
+      "explanation": "Describe the observation and the input, invite joint debugging, avoid judging the person.",
+      "scenario": "You are in a group chat 20 minutes before the demo."
+    },
+    {
+      "external_id": "comm-d1-03",
+      "category": "communication",
+      "dimension": "communication",
+      "competency": "Plain-language explanation",
+      "difficulty": 1,
+      "qtype": "short_answer",
+      "prompt": "Explain what a database is, as if you were talking to a 12-year-old.",
+      "options": [],
+      "correct_index": null,
+      "explanation": "A good answer avoids jargon and gives a concrete picture: an organised store of information you can search quickly.",
+      "expected_keywords": [
+        "store",
+        "data",
+        "organised",
+        "table",
+        "find",
+        "information",
+        "collection"
+      ],
+      "min_keywords": 2
+    },
+    {
+      "external_id": "comm-d2-01",
+      "category": "communication",
+      "dimension": "communication",
+      "competency": "Structuring a message",
+      "difficulty": 2,
+      "qtype": "multiple_choice",
+      "prompt": "Which structure works best for a three-minute project update?",
+      "options": [
+        "Every detail chronologically",
+        "Context, current status, current risk, and the decision or help you need",
+        "Only the good news",
+        "A list of every commit"
+      ],
+      "correct_index": 1,
+      "explanation": "Listeners need to know why the update matters and what they should do, before the detail."
+    },
+    {
+      "external_id": "comm-d2-02",
+      "category": "communication",
+      "dimension": "communication",
+      "competency": "Disagreement",
+      "difficulty": 2,
+      "qtype": "scenario",
+      "prompt": "A mentor proposes an approach you think is weaker than your own. What do you do in the meeting?",
+      "options": [
+        "Say nothing and do it your way",
+        "Restate their idea fairly, then ask how it handles your concern",
+        "Point out that they are wrong",
+        "Agree now and complain later"
+      ],
+      "correct_index": 1,
+      "explanation": "Restating first shows you understood, and a question about a specific concern invites evidence rather than conflict.",
+      "scenario": "There are five other people in the meeting."
+    },
+    {
+      "external_id": "comm-d2-03",
+      "category": "communication",
+      "dimension": "communication",
+      "competency": "Structuring a presentation",
+      "difficulty": 2,
+      "qtype": "short_answer",
+      "prompt": "Outline how you would structure a five-minute talk that explains a project you built.",
+      "options": [],
+      "correct_index": null,
+      "explanation": "Strong outlines move from problem to demonstration to result, and finish with what was learned or what is next.",
+      "expected_keywords": [
+        "intro",
+        "problem",
+        "demo",
+        "result",
+        "next",
+        "conclusion",
+        "audience",
+        "example"
+      ],
+      "min_keywords": 3
+    },
+    {
+      "external_id": "comm-d3-01",
+      "category": "communication",
+      "dimension": "communication",
+      "competency": "Influence with evidence",
+      "difficulty": 3,
+      "qtype": "scenario",
+      "prompt": "A senior person asks for a feature you believe will hurt users. What is the strongest response?",
+      "options": [
+        "Refuse to build it",
+        "Build it silently and note the concern later",
+        "Present the user evidence you have, propose a small test, and accept the final decision",
+        "Ask a third person to argue for you"
+      ],
+      "correct_index": 2,
+      "explanation": "Bring evidence, propose a cheap experiment, and respect the decision owner. That keeps trust and improves the outcome.",
+      "scenario": "You have session recordings showing where users get lost."
+    },
+    {
+      "external_id": "comm-d3-02",
+      "category": "communication",
+      "dimension": "communication",
+      "competency": "Handling pushback",
+      "difficulty": 3,
+      "qtype": "short_answer",
+      "prompt": "Someone challenges your design decision in public. Write the first three sentences of your reply.",
+      "options": [],
+      "correct_index": null,
+      "explanation": "The rubric rewards acknowledgement, a clarifying question and a route to evidence rather than defensiveness.",
+      "expected_keywords": [
+        "understand",
+        "clarify",
+        "evidence",
+        "data",
+        "question",
+        "agree",
+        "concern",
+        "test"
+      ],
+      "min_keywords": 3
+    },
+    {
+      "external_id": "crea-d1-01",
+      "category": "creative-design",
+      "dimension": "creative",
+      "competency": "Interface basics",
+      "difficulty": 1,
+      "qtype": "multiple_choice",
+      "prompt": "A screen has eight equally prominent buttons. What is the most likely usability problem?",
+      "options": [
+        "It loads slowly",
+        "Users cannot tell what the primary action is",
+        "It is too colourful",
+        "It needs more text"
+      ],
+      "correct_index": 1,
+      "explanation": "Equal visual weight removes hierarchy, so the user has to read everything instead of following the intended path."
+    },
+    {
+      "external_id": "crea-d1-02",
+      "category": "creative-design",
+      "dimension": "creative",
+      "competency": "Design process",
+      "difficulty": 1,
+      "qtype": "scenario",
+      "prompt": "You are asked to build a lost-and-found board for your college. What is the best first step?",
+      "options": [
+        "Pick the colour palette",
+        "Talk to five people who have lost or found something",
+        "Choose the framework",
+        "Draw the final screen"
+      ],
+      "correct_index": 1,
+      "explanation": "Understanding the real situation (what people would post, how they would search) shapes everything that follows.",
+      "scenario": "You have one week and no budget."
+    },
+    {
+      "external_id": "crea-d1-03",
+      "category": "creative-design",
+      "dimension": "creative",
+      "competency": "Ideation breadth",
+      "difficulty": 1,
+      "qtype": "short_answer",
+      "prompt": "Describe three genuinely different ideas for helping students find project partners.",
+      "options": [],
+      "correct_index": null,
+      "explanation": "The rubric rewards variety, not polish: three structurally different ideas score better than one idea with three details.",
+      "expected_keywords": [
+        "poster",
+        "noticeboard",
+        "group",
+        "app",
+        "event",
+        "club",
+        "survey",
+        "class"
+      ],
+      "min_keywords": 3
+    },
+    {
+      "external_id": "crea-d2-01",
+      "category": "creative-design",
+      "dimension": "creative",
+      "competency": "Accessibility",
+      "difficulty": 2,
+      "qtype": "multiple_choice",
+      "prompt": "Status is shown only with a green or red dot. What does this fail?",
+      "options": [
+        "Loading speed",
+        "Users with colour-vision deficiency, and anyone with a poor screen",
+        "Mouse support",
+        "Search engine ranking"
+      ],
+      "correct_index": 1,
+      "explanation": "Colour alone cannot be the only signal; add text or an icon so meaning survives colour-blindness and glare."
+    },
+    {
+      "external_id": "crea-d2-02",
+      "category": "creative-design",
+      "dimension": "creative",
+      "competency": "Form design",
+      "difficulty": 2,
+      "qtype": "scenario",
+      "prompt": "Your signup form has 12 fields and 70% of visitors leave. Which change should you try first?",
+      "options": [
+        "Use a brighter button colour",
+        "Remove non-essential fields and ask for them later",
+        "Add a progress bar",
+        "Add more instructions"
+      ],
+      "correct_index": 1,
+      "explanation": "Reduce the upfront cost. Percentage-based drop-off almost always points to friction, not decoration.",
+      "scenario": "You can only ship one change this week."
+    },
+    {
+      "external_id": "crea-d2-03",
+      "category": "creative-design",
+      "dimension": "creative",
+      "competency": "Design justification",
+      "difficulty": 2,
+      "qtype": "short_answer",
+      "prompt": "Name a design choice you made in any project and justify it in terms of the user, not your preference.",
+      "options": [],
+      "correct_index": null,
+      "explanation": "A justification names the user's need, the alternative you rejected and what made the trade-off worthwhile.",
+      "expected_keywords": [
+        "because",
+        "user",
+        "simpler",
+        "alternative",
+        "test",
+        "clear",
+        "first",
+        "choose"
+      ],
+      "min_keywords": 3
+    },
+    {
+      "external_id": "crea-d3-01",
+      "category": "creative-design",
+      "dimension": "creative",
+      "competency": "Constraints",
+      "difficulty": 3,
+      "qtype": "scenario",
+      "prompt": "You must reduce food waste in the hostel mess but have no budget at all. Which idea is most feasible this month?",
+      "options": [
+        "Buy smart bins that track waste",
+        "Post a daily leftover notice with a fixed collection window run by student volunteers",
+        "Build an app that needs a paid server",
+        "Ask the mess contractor to lower prices"
+      ],
+      "correct_index": 1,
+      "explanation": "With no budget, the workable move is coordination using people and existing channels, not hardware.",
+      "scenario": "The mess serves about 300 students."
+    },
+    {
+      "external_id": "crea-d3-02",
+      "category": "creative-design",
+      "dimension": "creative",
+      "competency": "Solution proposal",
+      "difficulty": 3,
+      "qtype": "short_answer",
+      "prompt": "Propose one improvement to how your college communicates exam schedules. Explain the change, who benefits and how you would know it worked.",
+      "options": [],
+      "correct_index": null,
+      "explanation": "Advanced answers include a measure: what data before and after would show the change worked.",
+      "expected_keywords": [
+        "change",
+        "benefit",
+        "students",
+        "measure",
+        "notice",
+        "before",
+        "after",
+        "feedback"
+      ],
+      "min_keywords": 3
+    },
+    {
+      "external_id": "res-d1-01",
+      "category": "research-analysis",
+      "dimension": "research",
+      "competency": "Source types",
+      "difficulty": 1,
+      "qtype": "multiple_choice",
+      "prompt": "Which of these is a primary source?",
+      "options": [
+        "A news article summarising a study",
+        "The original research paper with its data",
+        "A Wikipedia paragraph",
+        "A YouTube explainer that cites the paper"
+      ],
+      "correct_index": 1,
+      "explanation": "A primary source reports the work first-hand; the others are interpretations of it."
+    },
+    {
+      "external_id": "res-d1-02",
+      "category": "research-analysis",
+      "dimension": "research",
+      "competency": "Verification",
+      "difficulty": 1,
+      "qtype": "scenario",
+      "prompt": "Two websites give different figures for the same statistic. What should you do next?",
+      "options": [
+        "Average the two numbers",
+        "Check each site's original source and publication date",
+        "Use the one that supports your argument",
+        "Use the bigger number"
+      ],
+      "correct_index": 1,
+      "explanation": "Trace both back to the original data and compare dates; a secondary summary can be outdated or mistyped.",
+      "scenario": "You need the figure for a report due tomorrow."
+    },
+    {
+      "external_id": "res-d1-03",
+      "category": "research-analysis",
+      "dimension": "research",
+      "competency": "Source evaluation",
+      "difficulty": 1,
+      "qtype": "short_answer",
+      "prompt": "How do you decide whether an online source is reliable enough to cite?",
+      "options": [],
+      "correct_index": null,
+      "explanation": "Reliability comes from authorship, date, whether claims cite data, and agreement with independent sources.",
+      "expected_keywords": [
+        "author",
+        "date",
+        "source",
+        "evidence",
+        "cross-check",
+        "bias",
+        "published",
+        "original"
+      ],
+      "min_keywords": 3
+    },
+    {
+      "external_id": "res-d2-01",
+      "category": "research-analysis",
+      "dimension": "research",
+      "competency": "Descriptive statistics",
+      "difficulty": 2,
+      "qtype": "multiple_choice",
+      "prompt": "Salaries are Rs 20k, 22k, 25k, 27k and 500k. Which average best describes a typical salary?",
+      "options": [
+        "Mean",
+        "Median",
+        "Mode",
+        "Maximum"
+      ],
+      "correct_index": 1,
+      "explanation": "One extreme value drags the mean upward; the median resists outliers."
+    },
+    {
+      "external_id": "res-d2-02",
+      "category": "research-analysis",
+      "dimension": "research",
+      "competency": "Sampling",
+      "difficulty": 2,
+      "qtype": "scenario",
+      "prompt": "You survey your classmates to learn what all 2,000 students want. What is the main weakness?",
+      "options": [
+        "The survey is too short",
+        "Your sample only covers people like you, so it cannot speak for everyone",
+        "Surveys are never useful",
+        "You need better graphs"
+      ],
+      "correct_index": 1,
+      "explanation": "Convenience samples from one group carry selection bias; the missing groups may answer very differently.",
+      "scenario": "You get 40 responses from your own class."
+    },
+    {
+      "external_id": "res-d2-03",
+      "category": "research-analysis",
+      "dimension": "research",
+      "competency": "Interpreting data",
+      "difficulty": 2,
+      "qtype": "short_answer",
+      "prompt": "In a survey of 40 students, 24 said they prefer recorded lectures. What can you conclude, and what can you NOT conclude?",
+      "options": [],
+      "correct_index": null,
+      "explanation": "You can say a majority of this sample preferred recordings; you cannot generalise to the whole college or infer the cause.",
+      "expected_keywords": [
+        "majority",
+        "sample",
+        "cannot",
+        "generalise",
+        "bias",
+        "this group",
+        "prefer"
+      ],
+      "min_keywords": 3
+    },
+    {
+      "external_id": "res-d3-01",
+      "category": "research-analysis",
+      "dimension": "research",
+      "competency": "Causation",
+      "difficulty": 3,
+      "qtype": "multiple_choice",
+      "prompt": "Students who use the library more get higher marks. Which claim is justified?",
+      "options": [
+        "The library causes higher marks",
+        "There is an association; a third factor such as study habits may explain both",
+        "Marks cause library visits",
+        "The data proves nothing at all"
+      ],
+      "correct_index": 1,
+      "explanation": "Correlation plus a plausible confounder means you cannot claim causation from this observation alone."
+    },
+    {
+      "external_id": "res-d3-02",
+      "category": "research-analysis",
+      "dimension": "research",
+      "competency": "Study design",
+      "difficulty": 3,
+      "qtype": "short_answer",
+      "prompt": "How would you test whether a new revision app actually improves marks?",
+      "options": [],
+      "correct_index": null,
+      "explanation": "A defensible design compares a group using the app with a comparable group that does not, measuring marks before and after.",
+      "expected_keywords": [
+        "control",
+        "group",
+        "before",
+        "after",
+        "sample",
+        "measure",
+        "same",
+        "compare",
+        "bias"
+      ],
+      "min_keywords": 3
+    },
+    {
+      "external_id": "elec-d1-01",
+      "category": "electronics",
+      "dimension": "technical",
+      "competency": "Components",
+      "difficulty": 1,
+      "qtype": "multiple_choice",
+      "prompt": "Which component is used to limit the current flowing through an LED?",
+      "options": [
+        "Capacitor",
+        "Resistor",
+        "Diode",
+        "Inductor"
+      ],
+      "correct_index": 1,
+      "explanation": "A resistor sets the current; without it an LED can draw too much current and fail."
+    },
+    {
+      "external_id": "elec-d1-02",
+      "category": "electronics",
+      "dimension": "technical",
+      "competency": "Circuit debugging",
+      "difficulty": 1,
+      "qtype": "scenario",
+      "prompt": "A simple LED circuit stays dark. What is the most sensible first check?",
+      "options": [
+        "Replace the LED straight away",
+        "Check the breadboard connections and battery polarity",
+        "Rewrite the code",
+        "Buy a new battery charger"
+      ],
+      "correct_index": 1,
+      "explanation": "Connections and polarity are the most common and cheapest causes; replacing parts first wastes time and money.",
+      "scenario": "Battery, resistor, LED and wires on a breadboard."
+    },
+    {
+      "external_id": "elec-d1-03",
+      "category": "electronics",
+      "dimension": "technical",
+      "competency": "Circuit reading",
+      "difficulty": 1,
+      "qtype": "short_answer",
+      "prompt": "Explain what a series circuit is and what happens when one component is removed.",
+      "options": [],
+      "correct_index": null,
+      "explanation": "In series there is a single path, so the same current flows through every part and removing one part breaks the path.",
+      "expected_keywords": [
+        "one path",
+        "current",
+        "same",
+        "break",
+        "stop",
+        "series",
+        "single"
+      ],
+      "min_keywords": 2
+    },
+    {
+      "external_id": "elec-d2-01",
+      "category": "electronics",
+      "dimension": "technical",
+      "competency": "Series and parallel",
+      "difficulty": 2,
+      "qtype": "multiple_choice",
+      "prompt": "Two identical resistors are connected in parallel across a battery compared with in series. What happens to the total resistance?",
+      "options": [
+        "It is the same",
+        "Parallel is lower than series",
+        "Parallel is higher than series",
+        "Both become zero"
+      ],
+      "correct_index": 1,
+      "explanation": "Parallel paths add more routes for current, so total resistance falls; in series resistances add up."
+    },
+    {
+      "external_id": "elec-d2-02",
+      "category": "electronics",
+      "dimension": "technical",
+      "competency": "Troubleshooting",
+      "difficulty": 2,
+      "qtype": "scenario",
+      "prompt": "An Arduino reports random garbage from a sensor. Which cause is most likely?",
+      "options": [
+        "The sketch file name is too long",
+        "A missing or loose ground connection and power noise",
+        "The USB cable colour",
+        "The monitor resolution"
+      ],
+      "correct_index": 1,
+      "explanation": "Shared ground and stable power are the usual culprits for unstable sensor readings; loose wires create noise.",
+      "scenario": "Readings jump between 0 and 1023."
+    },
+    {
+      "external_id": "elec-d2-03",
+      "category": "electronics",
+      "dimension": "technical",
+      "competency": "Troubleshooting method",
+      "difficulty": 2,
+      "qtype": "short_answer",
+      "prompt": "Describe how you would debug a circuit that resets randomly when a motor switches on.",
+      "options": [],
+      "correct_index": null,
+      "explanation": "Good answers separate the load from the logic supply, measure the voltage dip, and isolate with a separate supply or capacitor.",
+      "expected_keywords": [
+        "power",
+        "ground",
+        "measure",
+        "multimeter",
+        "isolate",
+        "capacitor",
+        "battery",
+        "separate"
+      ],
+      "min_keywords": 3
+    },
+    {
+      "external_id": "elec-d3-01",
+      "category": "electronics",
+      "dimension": "technical",
+      "competency": "Pull-up resistors",
+      "difficulty": 3,
+      "qtype": "multiple_choice",
+      "prompt": "Why is a pull-up resistor used on a microcontroller input pin?",
+      "options": [
+        "To increase the clock speed",
+        "To keep the pin at a defined logic level when the button is not pressed",
+        "To store data",
+        "To reduce the pin count"
+      ],
+      "correct_index": 1,
+      "explanation": "A floating input picks up noise; the pull-up holds a known HIGH until the switch pulls it LOW."
+    },
+    {
+      "external_id": "elec-d3-02",
+      "category": "electronics",
+      "dimension": "technical",
+      "competency": "Design reasoning",
+      "difficulty": 3,
+      "qtype": "short_answer",
+      "prompt": "You are choosing a power source for a portable sensor that must run for a week. Explain the trade-offs you would compare.",
+      "options": [],
+      "correct_index": null,
+      "explanation": "Advanced answers compare energy capacity against weight and cost, and account for regulator losses and battery drain.",
+      "expected_keywords": [
+        "voltage",
+        "current",
+        "capacity",
+        "weight",
+        "cost",
+        "runtime",
+        "regulator",
+        "efficiency"
+      ],
+      "min_keywords": 3
+    },
+    {
+      "external_id": "writ-d1-01",
+      "category": "writing",
+      "dimension": "communication",
+      "competency": "Abstract writing",
+      "difficulty": 1,
+      "qtype": "multiple_choice",
+      "prompt": "Which sentence is the best opening line for a project abstract?",
+      "options": [
+        "\"This report is about our project which we did.\"",
+        "\"Campus bus timings are hard to predict, so we built a tracker that shows live arrival times.\"",
+        "\"In this document the methodology is described below in detail.\"",
+        "\"Technology is very important nowadays.\""
+      ],
+      "correct_index": 1,
+      "explanation": "A strong abstract opens with the problem and the result, not with filler."
+    },
+    {
+      "external_id": "writ-d1-02",
+      "category": "writing",
+      "dimension": "communication",
+      "competency": "Concision",
+      "difficulty": 1,
+      "qtype": "short_answer",
+      "prompt": "In two sentences, summarise a project you built: what it does and what changed because of it.",
+      "options": [],
+      "correct_index": null,
+      "explanation": "Useful summaries name the user, the action and the outcome.",
+      "expected_keywords": [
+        "built",
+        "purpose",
+        "result",
+        "users",
+        "problem",
+        "help",
+        "used"
+      ],
+      "min_keywords": 2
+    },
+    {
+      "external_id": "writ-d2-01",
+      "category": "writing",
+      "dimension": "communication",
+      "competency": "Editing",
+      "difficulty": 2,
+      "qtype": "multiple_choice",
+      "prompt": "Which revision is clearer?\n\nOriginal: \"Due to the fact that the system was unable to function, an investigation was conducted by the team.\"",
+      "options": [
+        "\"Due to the fact that the system failed, the team investigated.\"",
+        "\"The system failed, so the team investigated.\"",
+        "\"In the event of system non-functionality, an investigation occurred.\"",
+        "\"The system was not functioning and the team did the investigation of it.\""
+      ],
+      "correct_index": 1,
+      "explanation": "Cut empty phrases and use an active verb. 'The system failed, so the team investigated' says the same thing in half the words."
+    },
+    {
+      "external_id": "writ-d2-02",
+      "category": "writing",
+      "dimension": "communication",
+      "competency": "Structuring written work",
+      "difficulty": 2,
+      "qtype": "short_answer",
+      "prompt": "Outline the sections you would use for a 500-word write-up of a technical project.",
+      "options": [],
+      "correct_index": null,
+      "explanation": "A workable outline: problem and context, approach and method, what was built, results and testing, limitations and next steps.",
+      "expected_keywords": [
+        "title",
+        "problem",
+        "method",
+        "result",
+        "conclusion",
+        "audience",
+        "design",
+        "test"
+      ],
+      "min_keywords": 3
+    },
+    {
+      "external_id": "writ-d3-01",
+      "category": "writing",
+      "dimension": "communication",
+      "competency": "Citation purpose",
+      "difficulty": 3,
+      "qtype": "multiple_choice",
+      "prompt": "What is the main purpose of citing a source in a technical report?",
+      "options": [
+        "To make the document longer",
+        "To let a reader verify a claim and to credit the original work",
+        "To show you read many papers",
+        "To avoid writing your own analysis"
+      ],
+      "correct_index": 1,
+      "explanation": "Citations are a verification trail and an acknowledgement of others' work, not decoration."
+    },
+    {
+      "external_id": "writ-d3-02",
+      "category": "writing",
+      "dimension": "communication",
+      "competency": "Editing under constraint",
+      "difficulty": 3,
+      "qtype": "short_answer",
+      "prompt": "You must cut a three-page report to one page without losing meaning. Explain your editing strategy.",
+      "options": [],
+      "correct_index": null,
+      "explanation": "Start from the single message the reader must leave with, delete repetition and background, keep evidence that supports that message.",
+      "expected_keywords": [
+        "audience",
+        "key",
+        "delete",
+        "structure",
+        "summary",
+        "cut",
+        "evidence",
+        "message"
+      ],
+      "min_keywords": 3
+    }
+  ]
+}

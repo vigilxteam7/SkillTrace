@@ -1,0 +1,16 @@
+{# Shared error panel. Rendered from both the public and the app layout, because
+   anonymous visitors and signed-in users reach base.html through different
+   branches — the page content has to exist in both. #}
+<div class="error-page">
+  <h1 class="h1">{{ heading }}</h1>
+  <p class="lede">{{ message }}</p>
+  <div class="row" style="margin-top:18px">
+    <a class="btn" href="{{ url_for('dashboard.home') if current_user.is_authenticated else url_for('dashboard.landing') }}">
+      {{ 'Back to my dashboard' if current_user.is_authenticated else 'Back to the home page' }}
+    </a>
+    {% if not current_user.is_authenticated %}
+      <a class="btn btn-ghost" href="{{ url_for('auth.login') }}">Sign in</a>
+    {% endif %}
+  </div>
+  <p class="tiny muted" style="margin-top:16px">HTTP {{ code }}</p>
+</div>

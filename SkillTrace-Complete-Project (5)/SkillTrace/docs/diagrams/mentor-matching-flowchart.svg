@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" width="1100" height="720" role="img" aria-label="Mentor matching and request workflow">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#46586F"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#12B489"/>
+    </marker>
+    <style>
+      .t { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; fill: #0E1A2A; }
+      .h { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; font-weight: 700; fill: #0E1A2A; }
+      .m { font-family: 'SFMono-Regular', Consolas, monospace; fill: #46586F; font-size: 12px; }
+      .s { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; fill: #46586F; font-size: 12px; }
+      .lbl { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; fill: #46586F; font-size: 11px; font-weight: 600; }
+    </style>
+  </defs>
+  <rect width="1100" height="720" fill="#F7F4EC"/>
+  <text class="h" x="32" y="42" font-size="21">Mentor matching and consent workflow</text>
+  <text class="s" x="32" y="64" font-size="13">backend/services/matching_service.py + backend/controllers/mentor_controller.py</text>
+  <rect x="40" y="92" width="240" height="120" rx="10" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.2"/>
+  <rect x="40" y="92" width="4" height="120" rx="2" fill="#12B489"/>
+  <text class="h" x="54" y="114" font-size="13">Student profile</text>
+  <text class="s" x="54" y="132">Evidence signals per dimension</text>
+  <text class="s" x="54" y="147">(assessment, challenge, verified evidence)</text>
+  <text class="s" x="54" y="162">→ level: not_assessed /</text>
+  <text class="s" x="54" y="177">insufficient / developing /</text>
+  <text class="s" x="54" y="192">demonstrated + score</text>
+  <path d="M280 152 L330 152" fill="none" stroke="#12B489" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+  <rect x="330" y="92" width="250" height="120" rx="10" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.2"/>
+  <rect x="330" y="92" width="4" height="120" rx="2" fill="#D99023"/>
+  <text class="h" x="344" y="114" font-size="13">Growth areas</text>
+  <text class="s" x="344" y="132">profile_gaps(): dimensions still</text>
+  <text class="s" x="344" y="147">developing or thin on evidence;</text>
+  <text class="s" x="344" y="162">dimensions scoring ≥ 70 are</text>
+  <text class="s" x="344" y="177">excluded (fix is evidence,</text>
+  <text class="s" x="344" y="192">not a mentor)</text>
+  <rect x="630" y="92" width="200" height="120" rx="10" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.2"/>
+  <rect x="630" y="92" width="4" height="120" rx="2" fill="#7D6BD6"/>
+  <text class="h" x="644" y="114" font-size="13">Mentor profiles</text>
+  <text class="s" x="644" y="132">Declared expertise,</text>
+  <text class="s" x="644" y="147">competencies they can coach,</text>
+  <text class="s" x="644" y="162">availability, capacity</text>
+  <path d="M455 212 L455 262" fill="none" stroke="#12B489" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+  <path d="M730 212 L730 262" fill="none" stroke="#46586F" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="430" y="262" width="420" height="110" rx="10" fill="#E9F7F1" stroke="#A9DCC8" stroke-width="1.2"/>
+  <text class="h" x="444" y="284" font-size="13">Score each mentor</text>
+  <text class="s" x="444" y="302">+100 × weight for each growth dimension they cover</text>
+  <text class="s" x="444" y="317">+45 × weight for a specific competency they coach</text>
+  <text class="s" x="444" y="332">+12 for a shared interest · normalised to 0–97%</text>
+  <path d="M430 317 L330 317" fill="none" stroke="#46586F" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="60" y="262" width="270" height="110" rx="10" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.2"/>
+  <rect x="60" y="262" width="4" height="110" rx="2" fill="#38C3D4"/>
+  <text class="h" x="74" y="284" font-size="13">Rank and explain</text>
+  <text class="s" x="74" y="302">Sorted by growth areas covered,</text>
+  <text class="s" x="74" y="317">then score, then experience.</text>
+  <text class="s" x="74" y="332">Mentors already contacted are</text>
+  <text class="s" x="74" y="347">never re-suggested</text>
+  <path d="M195 372 L195 430" fill="none" stroke="#46586F" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="60" y="430" width="270" height="96" rx="10" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.2"/>
+  <rect x="60" y="430" width="4" height="96" rx="2" fill="#12B489"/>
+  <text class="h" x="74" y="452" font-size="13">Student sees only matches</text>
+  <text class="s" x="74" y="470">Each card states why it appeared</text>
+  <text class="s" x="74" y="485">and how many growth areas</text>
+  <text class="s" x="74" y="500">the mentor covers</text>
+  <path d="M330 478 L400 478" fill="none" stroke="#12B489" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+  <rect x="400" y="430" width="300" height="96" rx="10" fill="#FFFFFF" stroke="#C9D2DC" stroke-width="1.2"/>
+  <text class="h" x="414" y="452" font-size="13">Student sends a request</text>
+  <text class="s" x="414" y="470">Focus area + message (15+ words).</text>
+  <text class="s" x="414" y="485">Profile is NOT shared automatically.</text>
+  <path d="M700 478 L770 478" fill="none" stroke="#12B489" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+  <rect x="770" y="430" width="290" height="96" rx="10" fill="#FBF3E4" stroke="#E9C892" stroke-width="1.2"/>
+  <text class="h" x="784" y="452" font-size="13">Mentor decides</text>
+  <text class="s" x="784" y="470">Accept (within stated capacity)</text>
+  <text class="s" x="784" y="485">or decline — both are visible, neither</text>
+  <text class="s" x="784" y="500">is a failure for the student</text>
+  <path d="M915 526 L915 584" fill="none" stroke="#46586F" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="660" y="584" width="400" height="100" rx="10" fill="#E9F7F1" stroke="#A9DCC8" stroke-width="1.2"/>
+  <text class="h" x="674" y="606" font-size="13">If accepted: mentee list + read-only profile</text>
+  <text class="s" x="674" y="624">Dimensions, verified evidence and roadmap</text>
+  <text class="s" x="674" y="639">become visible to that mentor only.</text>
+  <text class="s" x="674" y="654">Activity is logged for both sides.</text>
+  <text class="s" x="40" y="600">Consent rules: no request → no access. Capacity is enforced server-side.</text>
+  <text class="s" x="40" y="622">Declining is recorded neutrally; the student sees “Not accepted this time”.</text>
+  <text class="s" x="40" y="644">Demo mentors are flagged in the UI as demonstration accounts.</text>
+</svg>

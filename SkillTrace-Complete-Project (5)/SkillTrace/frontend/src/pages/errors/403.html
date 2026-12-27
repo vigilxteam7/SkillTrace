@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Error 403{% endblock %}
+{% block description %}SkillTrace could not complete this request.{% endblock %}
+{% block page_title %}Error 403{% endblock %}
+{% block page_context %}Something needs attention{% endblock %}
+
+{% block public %}
+<div class="page">
+  {% with code = "403", heading = "You do not have access to this page", message = "This area belongs to a different role or account. Return to your own dashboard to continue." %}
+    {% include "components/error-panel.html" %}
+  {% endwith %}
+</div>
+{% endblock %}
+
+{% block content %}
+{% with code = "403", heading = "You do not have access to this page", message = "This area belongs to a different role or account. Return to your own dashboard to continue." %}
+  {% include "components/error-panel.html" %}
+{% endwith %}
+{% endblock %}

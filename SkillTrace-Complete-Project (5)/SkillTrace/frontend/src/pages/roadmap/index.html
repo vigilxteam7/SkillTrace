@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import icon, meter %}
+{% block title %}Growth roadmap{% endblock %}
+{% block page_title %}Growth roadmap{% endblock %}
+{% block page_context %}{{ progress.done }} of {{ progress.total }} steps completed{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="h1">Your next moves, with reasons</h1>
+    <p class="lede">Each step exists because of something specific in your profile. Mark steps complete
+      as you finish them.</p>
+  </div>
+  <div class="page-head-actions">
+    <a class="btn btn-ghost" href="{{ url_for('profile.index') }}">View profile</a>
+    <a class="btn" href="{{ url_for('challenges.index') }}"> Browse challenges</a>
+  </div>
+</div>
+
+<section class="card tight" style="margin-bottom:18px">
+  <div class="row" style="gap:16px">
+    <div style="flex:1">
+      <div class="row-between small" style="margin-bottom:6px">
+        <span class="strong">Roadmap progress</span>
+        <span class="muted">{{ progress.percent }}%</span>
+      </div>
+      {{ meter(progress.percent, None, 9) }}
+    </div>
+    <div class="row" style="gap:8px">
+      <span class="badge badge-info">{{ progress.active }} in progress</span>
+      <span class="badge badge-teal">{{ progress.done }} completed</span>
+    </div>
+  </div>
+</section>
+
+{% if items %}
+  <div class="grid grid-2">
+    {% for item in items %}
+      <article class="roadmap-item {{ 'done' if item.is_done }}">
+        <div class="roadmap-index">{{ '%02d'|format(loop.index) }}</div>
+        <div style="flex:1;min-width:0">
+          <div class="row-between">
+            <div class="roadmap-title">{{ item.title }}</div>
+            <span class="badge badge-{{ 'teal' if item.is_done else ('amber' if item.status == 'in_progress' else 'muted') }}">
+              {{ item.status|replace('_',' ') }}
+            </span>
+          </div>
+          <p class="roadmap-reason">{{ item.reason }}</p>
+          <div class="row" style="margin-top:10px;gap:8px">
+            <span class="tag">{{ item.kind }}</span>
+            {% if item.dimension %}<span class="tag">{{ item.dimension|replace('_',' ') }}</span>{% endif %}
+            <span class="tag">priority {{ item.priority }}</span>
+          </div>
+          <div class="row" style="margin-top:12px;gap:10px">
+            {% if item.link_url %}
+              <a class="btn btn-ghost btn-sm" href="{{ item.link_url }}">{{ item.link_label or 'Open' }}</a>
+            {% endif %}
+            <form method="post" action="{{ url_for('roadmap.set_status', item_id=item.id) }}"
+                  class="row" style="gap:8px">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              {% if item.status == 'completed' %}
+                <input type="hidden" name="status" value="not_started">
+                <button class="btn-quiet" type="submit">Reopen step</button>
+              {% elif item.status == 'in_progress' %}
+                <input type="hidden" name="status" value="completed">
+                <button class="btn btn-sm" type="submit"> Mark complete</button>
+              {% else %}
+                <input type="hidden" name="status" value="in_progress">
+                <button class="btn-quiet" type="submit">Start this step</button>
+                <button class="btn btn-ghost btn-sm" type="submit" name="status" value="completed">
+                  Already done
+                </button>
+              {% endif %}
+            </form>
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="card">
+    <p class="small muted">No roadmap steps yet. Take one assessment or complete one challenge and the
+      roadmap will generate itself from your evidence.</p>
+    <a class="btn btn-sm" style="margin-top:12px" href="{{ url_for('assess.index') }}">Take an assessment</a>
+  </div>
+{% endif %}
+
+<div class="callout callout-quiet" style="margin-top:18px">
+  <div>The roadmap is regenerated whenever your evidence changes. Completed steps stay completed, and
+    new steps appear only when a genuinely different gap opens up.</div>
+</div>
+{% endblock %}

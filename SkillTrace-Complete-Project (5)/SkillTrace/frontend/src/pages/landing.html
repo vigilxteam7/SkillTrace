@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}The skill nobody sees, made visible{% endblock %}
+{% block description %}SkillTrace turns practical work into a verifiable skill profile: adaptive assessment, mentor-checked evidence, a roadmap with reasons, and matches to mentors and opportunities.{% endblock %}
+
+{% block public %}
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="hero-eyebrow">KG HackForge · Problem statement 9</span>
+      <h1>The skill nobody sees, made visible.</h1>
+      <p class="lede">
+        Marks and résumés leave out most of what a student can actually do. SkillTrace records it
+        instead: an adaptive assessment, practical challenges and mentor-checked evidence, turned
+        into six skill dimensions you can show to a mentor or an employer.
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href="{{ url_for('auth.register') }}">Create an account</a>
+        <a class="btn btn-ghost" href="{{ url_for('auth.login') }}">Sign in</a>
+      </div>
+      <p class="hero-note">
+        Demo accounts with sample data are listed on the <a href="{{ url_for('auth.login') }}" style="color:#cfe3ef">sign-in page</a>.
+      </p>
+    </div>
+    <div class="hero-panel">
+      <div class="hero-panel-title">What a profile records</div>
+      {% for row in [["Technical", 72], ["Problem solving", 64], ["Communication", 38], ["Creative", 29], ["Research", 46], ["Execution", 68]] %}
+        <div class="hero-dim">
+          <span>{{ row[0] }}</span>
+          <div class="meter dark"><span style="width: {{ row[1] }}%;background:#6fb9a3"></span></div>
+        </div>
+      {% endfor %}
+      <p class="hero-note">
+        Six dimensions, each with a confidence level, the evidence behind it and a date.
+        An illustration — not a real student.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how-it-works">
+  <div class="section-inner">
+    <div class="section-head">
+      <h2>How it works</h2>
+      <p>Four steps, one profile. Every step adds evidence rather than replacing it.</p>
+    </div>
+    <div class="journey">
+      <div class="journey-step">
+        <h3>Start where you are</h3>
+        <p>Take a short adaptive assessment, browse a practical challenge, upload work you already
+           have, or explore interests first. Interest informs suggestions; it never counts as skill.</p>
+      </div>
+      <div class="journey-step">
+        <h3>Demonstrate</h3>
+        <p>Questions move up a level after two correct answers and ease off after mistakes. Challenges
+           are scored against a published rubric on the dimension they test.</p>
+      </div>
+      <div class="journey-step">
+        <h3>Verify</h3>
+        <p>A file on its own is not proof: you describe your contribution, answer follow-up questions,
+           and a mentor marks the evidence verified, partial or insufficient.</p>
+      </div>
+      <div class="journey-step">
+        <h3>Connect</h3>
+        <p>The profile feeds a roadmap that explains each next step, plus mentor and opportunity
+           suggestions with the reason for the match. Nothing is granted without consent.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--ivory-deep)">
+  <div class="section-inner">
+    <div class="section-head">
+      <h2>What you get</h2>
+    </div>
+    <div class="grid grid-3">
+      <div class="feature-card">
+        <h3>A skill profile, not a score</h3>
+        <p>Technical, problem solving, communication, creative thinking, research and execution —
+           each with the evidence behind it, its confidence level and when it was last updated.</p>
+      </div>
+      <div class="feature-card">
+        <h3>A roadmap with reasons</h3>
+        <p>Gaps become ordered next steps. Each step says which dimension it develops and what
+           evidence it will add, and you can mark progress as you go.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Mentors and opportunities, explained</h3>
+        <p>Mentor suggestions show the competencies they can guide and how they overlap with yours.
+           Requests need acceptance from both sides.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner prose">
+    <h2>What this prototype does not claim</h2>
+    <p>
+      The assessment uses fixed rules for question selection and a keyword rubric for written
+      answers. It is not machine learning, and it is not a statistically validated adaptive test.
+    </p>
+    <p>
+      Mentors, students and opportunities in the sample catalogue are demonstration data, labelled as
+      such in the interface. Results describe the evidence collected so far, not a fixed judgement
+      about a person.
+    </p>
+    <p>
+      <a href="{{ url_for('auth.register') }}">Create an account</a> to see the full profile, or
+      <a href="{{ url_for('auth.login') }}">sign in with a demo account</a>.
+    </p>
+  </div>
+</section>
+{% endblock %}

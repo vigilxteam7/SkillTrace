@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import icon %}
+{% block title %}Add evidence{% endblock %}
+{% block page_title %}Add evidence{% endblock %}
+{% block page_context %}Step 1 of 2 · describe the work and your contribution{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="h1">Submit a piece of work</h1>
+    <p class="lede">Be specific about what <em>you</em> did — that is the part an assessor or mentor cannot
+      guess from a file name. Step 2 asks three follow-up questions.</p>
+  </div>
+</div>
+
+<div class="grid grid-side">
+  <form method="post" action="{{ url_for('evidence.new') }}" enctype="multipart/form-data" class="card">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="field">
+      <label for="title">Title</label>
+      <input class="input" id="title" name="title" required
+             placeholder="Line-following robot for the college fest">
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="item_type">Type of evidence</label>
+        <select class="select" id="item_type" name="item_type">
+          {% for value, label in item_types %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="dimension">Which dimension does it show?</label>
+        <select class="select" id="dimension" name="dimension" required>
+          {% for dimension in dimensions %}<option value="{{ dimension.code }}">{{ dimension.label }}</option>{% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="competency">Specific skill it demonstrates (optional)</label>
+      <input class="input" id="competency" name="competency" placeholder="Circuit debugging">
+    </div>
+
+    <div class="field">
+      <label for="description">What is it?</label>
+      <textarea class="textarea" id="description" name="description" style="min-height:90px" required
+                data-counter="desc-count"
+        placeholder="A two-sensor line follower built on an Arduino Nano, driven by a PID loop."></textarea>
+      <span class="hint"><span id="desc-count">0 words</span></span>
+    </div>
+
+    <div class="field">
+      <label for="contribution">What did <em>you</em> personally do?</label>
+      <textarea class="textarea" id="contribution" name="contribution" style="min-height:110px"
+                data-counter="contrib-count"
+        placeholder="I designed the sensor mount, wrote the control loop, and debugged the motor driver over three evenings. A teammate cut the chassis."></textarea>
+      <span class="hint"><span id="contrib-count">0 words</span> · 30+ words helps verification</span>
+    </div>
+
+    <div class="field">
+      <label for="tools_used">Tools, languages or methods used</label>
+      <input class="input" id="tools_used" name="tools_used" placeholder="Arduino Nano, IR sensors, C++">
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="file">Attach a file</label>
+        <input class="input" id="file" name="file" type="file">
+        <span class="hint">Up to 5 MB · allowed: pdf, images, txt, md, csv, json, zip, py, js, html, ipynb</span>
+      </div>
+      <div class="field">
+        <label for="url">…or a project link</label>
+        <input class="input" id="url" name="url" type="url" placeholder="https://github.com/you/project">
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn" type="submit"> Save and verify</button>
+      <a class="btn-quiet" href="{{ url_for('evidence.index') }}">Cancel</a>
+    </div>
+  </form>
+
+  <div class="stack">
+    <div class="callout callout-amber">
+      <div><strong>Why the follow-up questions?</strong> Anyone can upload a file. Explaining your own
+        contribution and answering questions about the hard parts is what makes the claim checkable.</div>
+    </div>
+    <section class="card">
+      <div class="card-head"><h2>What happens after you submit</h2></div>
+      <ol class="small soft" style="padding-left:18px;display:flex;flex-direction:column;gap:8px">
+        <li>Three follow-up questions, scored by a published rubric.</li>
+        <li><strong>Verified</strong> (score ≥ 0.75), <strong>partially verified</strong>, or
+            <strong>awaiting verification</strong>.</li>
+        <li>Verified evidence raises the dimension's confidence; partial evidence raises it only slightly.</li>
+        <li>You can edit your answers later — the profile updates accordingly.</li>
+      </ol>
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>Privacy</h2></div>
+      <p class="small soft">Files are stored outside the public folder and can only be downloaded by the
+        account that uploaded them. Do not upload confidential material — this is a prototype.</p>
+    </section>
+  </div>
+</div>
+{% endblock %}

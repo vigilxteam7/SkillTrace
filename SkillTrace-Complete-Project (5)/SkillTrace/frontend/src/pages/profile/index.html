@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import meter, level_badge, radar_chart, evidence_badge %}
+{% block title %}My skill profile{% endblock %}
+{% block page_title %}My profile{% endblock %}
+{% block page_context %}{{ profile.assessed_count }}/6 dimensions carry evidence{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="h1">{{ current_user.name }}</h1>
+    <p class="lede">
+      Six dimensions, each judged only on what has been demonstrated here.
+      {% if profile.interests %}Stated interests: {{ profile.interests|join(', ') }} — recorded, never counted as proof.{% endif %}
+    </p>
+  </div>
+  <div class="page-head-actions">
+    <a class="btn btn-ghost btn-sm" href="{{ url_for('settings.index') }}">Edit details</a>
+    <a class="btn btn-sm" href="{{ url_for('challenges.index') }}">Add evidence</a>
+  </div>
+</div>
+
+<div class="grid grid-side">
+  <section class="card">
+    <div class="card-head">
+      <h2>Dimensions</h2>
+      <span class="tiny muted">Updated {{ profile.last_activity|ago if profile.last_activity else 'never' }}</span>
+    </div>
+    <div class="stack-sm">
+      {% for dim in profile.dimensions %}
+        <div class="dim-card">
+          <div class="dim-head">
+            <div>
+              <div class="dim-name">{{ dim.label }}</div>
+              <div class="tiny muted" style="margin-top:2px">{{ dim.level_description }}</div>
+            </div>
+            <div style="text-align:right">
+              <div class="dim-score tabular">{{ dim.score if dim.is_evidence_based else '–' }}</div>
+              <div class="tiny muted">{{ dim.evidence_strength }} evidence</div>
+            </div>
+          </div>
+          <div style="margin-top:8px">{{ meter(dim.score, dim.colour, 6) }}</div>
+          <div class="row-between" style="margin-top:6px">
+            {{ level_badge(dim.level) }}
+            <span class="tiny muted">
+              {{ dim.evidence_count }} signal{{ '' if dim.evidence_count == 1 else 's' }}
+              {% if dim.sources %}· {{ dim.sources|join(', ') }}{% endif %}
+            </span>
+          </div>
+
+          {% if dim.competencies %}
+            <details class="disclosure">
+              <summary>Competencies under this dimension ({{ dim.competencies|length }})</summary>
+              <div style="padding:4px 0 8px">
+                {% for competency in dim.competencies[:6] %}
+                  <div class="competency-row">
+                    <span class="name">{{ competency.name }}</span>
+                    {{ meter(competency.strength, dim.colour, 4) }}
+                    <span class="tabular tiny" style="width:28px;text-align:right">{{ competency.strength }}</span>
+                  </div>
+                  <div class="tiny muted" style="margin:-2px 0 8px 0">
+                    {{ competency.sources|join(' · ') }} · {{ competency.date|datefmt }}
+                  </div>
+                {% endfor %}
+              </div>
+            </details>
+          {% endif %}
+
+          {% if dim.development_areas %}
+            <div class="row" style="margin-top:6px;gap:6px">
+              <span class="tiny muted">Practice next:</span>
+              {% for area in dim.development_areas[:3] %}<span class="tag">{{ area }}</span>{% endfor %}
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+    <p class="tiny muted" style="margin-top:12px">
+      Score is the difficulty-weighted average of the evidence for that dimension. Confidence grows with
+      the number of independent signals; a dimension needs repeated evidence before it is called
+      demonstrated, and every new submission recalculates it.
+    </p>
+  </section>
+
+  <div class="stack">
+    <section class="card">
+      <div class="card-head"><h2>Profile shape</h2></div>
+      {{ radar_chart(profile) }}
+      <p class="tiny muted" style="margin-top:6px">
+        A short spoke means “not yet assessed”, not “no ability”.
+      </p>
+      <div class="grid grid-2" style="gap:10px;margin-top:14px">
+        <div class="stat"><span class="stat-value tabular">{{ profile.demonstrated_count }}</span><span class="stat-label">Demonstrated</span></div>
+        <div class="stat"><span class="stat-value tabular">{{ profile.developing_count }}</span><span class="stat-label">Developing</span></div>
+        <div class="stat"><span class="stat-value tabular">{{ profile.verified_evidence|length }}</span><span class="stat-label">Verified evidence</span></div>
+        <div class="stat"><span class="stat-value tabular">{{ profile.roadmap_done|length }}/{{ profile.roadmap_total }}</span><span class="stat-label">Roadmap steps</span></div>
+      </div>
+    </section>
+
+    {% if profile.growth_areas %}
+    <section class="card">
+      <div class="card-head">
+        <h2>Where to put effort next</h2>
+      </div>
+      <div class="stack-sm">
+        {% for dim in profile.growth_areas[:3] %}
+          <div class="row-between small">
+            <span>{{ dim.label }}</span>
+            {{ level_badge(dim.level) }}
+          </div>
+        {% endfor %}
+      </div>
+      <a class="btn btn-ghost btn-sm btn-full" style="margin-top:12px" href="{{ url_for('roadmap.index') }}">Open the roadmap</a>
+    </section>
+    {% endif %}
+  </div>
+</div>
+
+<div class="grid grid-side" style="margin-top:16px">
+  <section class="card">
+    <div class="card-head">
+      <h2>Evidence behind the profile</h2>
+      <a class="btn-quiet" href="{{ url_for('evidence.index') }}">All evidence</a>
+    </div>
+    {% if evidence %}
+      <div class="list">
+        {% for item in evidence[:3] %}
+          <div class="list-row">
+            <div class="list-body">
+              <div class="list-title">{{ item.title }}</div>
+              <div class="list-meta">{{ item.dimension|replace('_',' ') }} · {{ item.created_at|datefmt }}</div>
+            </div>
+            {{ evidence_badge(item) }}
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="small muted">No uploaded evidence yet. Challenges and assessments still count — but a
+        mentor-verified project is the strongest signal you can give.</p>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>Assessments</h2>
+      <a class="btn-quiet" href="{{ url_for('assess.index') }}">New assessment</a>
+    </div>
+    {% if sessions %}
+      <div class="timeline">
+        {% for session in sessions[:3] %}
+          <div class="timeline-item">
+            <div class="timeline-title">
+              {{ session.category|replace('-',' ') }} · {{ session.result.accuracy if session.result else 0 }}% correct
+            </div>
+            <div class="timeline-meta">
+              {{ session.completed_at|datefmt }} ·
+              <a href="{{ url_for('assess.result', session_id=session.id) }}">breakdown</a>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="small muted">No completed assessments yet.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
