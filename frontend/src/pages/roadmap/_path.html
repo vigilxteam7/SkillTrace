@@ -1,0 +1,82 @@
+{# Interactive learning path, inspired by path-based progression in learning apps.
+   Each node is a <details> element so it works with keyboard and without JavaScript. #}
+{% from "components/ui.html" import icon %}
+
+{% macro roadmap_path(nodes, next_url=None) %}
+<ol class="path" aria-label="Learning path">
+  {% for node in nodes %}
+    {% set item = node.item %}
+    {% set tone = "teal" if node.state == "completed"
+                  else ("info" if node.state == "current"
+                  else ("amber" if node.state == "available" else "muted")) %}
+    <li class="path-stop state-{{ node.state }}" data-state="{{ node.state }}">
+      <details class="path-node"{{ ' open' if node.state == 'current' }}>
+        <summary class="path-summary">
+          <span class="path-bullet" aria-hidden="true">
+            {% if node.state == "completed" %}{{ icon("check") }}
+            {% elif node.state == "locked" %}{{ icon("lock") }}
+            {% elif node.state == "available" %}{{ icon("spark") }}
+            {% else %}{{ icon("flag") }}{% endif %}
+          </span>
+          <span class="path-heading">
+            <span class="path-kicker">{{ node.kind_label }} · Step {{ node.number }}{% if node.is_optional %} · Optional{% endif %}</span>
+            <span class="path-title">{{ item.title }}</span>
+          </span>
+          <span class="badge badge-{{ tone }}">{{ node.state_label }}</span>
+        </summary>
+
+        <div class="path-detail">
+          <p class="small soft">{{ node.summary }}</p>
+          <p class="path-reason"><span class="strong">Why this step:</span> {{ item.reason }}</p>
+
+          <div class="row" style="gap:6px;margin-top:10px">
+            <span class="tag">{{ node.kind_label }}</span>
+            {% if node.dimension_label %}<span class="tag">{{ node.dimension_label }}</span>{% endif %}
+            {% if node.estimated_minutes %}<span class="tag">about {{ node.estimated_minutes }} min</span>{% endif %}
+            {% if node.is_optional %}<span class="tag">Optional</span>{% endif %}
+            {% if item.status == "in_progress" %}<span class="tag">In progress</span>{% endif %}
+          </div>
+
+          {% if node.state == "locked" %}
+            <p class="path-locked-note tiny muted">
+              {{ icon("lock") }} Finish the step marked “Up next” first to unlock this milestone.
+            </p>
+          {% else %}
+            <div class="path-actions">
+              {% if item.link_url %}
+                <a class="btn btn-sm" href="{{ item.link_url }}">
+                  {{ ("Revisit" if node.state == "completed" else (item.link_label or "Open")) }}
+                </a>
+              {% endif %}
+
+              <form method="post" action="{{ url_for('roadmap.set_status', item_id=item.id) }}" class="path-status-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}">{% endif %}
+                {% if node.state == "completed" %}
+                  <input type="hidden" name="status" value="not_started">
+                  <button class="btn-quiet" type="submit">Reopen milestone</button>
+                {% else %}
+                  <input type="hidden" name="status" value="completed">
+                  <button class="btn btn-ghost btn-sm" type="submit">Mark complete</button>
+                {% endif %}
+              </form>
+
+              {% if node.state != "completed" and item.status == "not_started" %}
+                <form method="post" action="{{ url_for('roadmap.set_status', item_id=item.id) }}">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}">{% endif %}
+                  <input type="hidden" name="status" value="in_progress">
+                  <button class="btn-quiet" type="submit">Start this milestone</button>
+                </form>
+              {% endif %}
+            </div>
+            {% if node.state == "completed" %}
+              <p class="tiny muted" style="margin-top:6px">Completed — you can revisit this activity at any time.</p>
+            {% endif %}
+          {% endif %}
+        </div>
+      </details>
+    </li>
+  {% endfor %}
+</ol>
+{% endmacro %}

@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import level_badge, meter, evidence_badge %}
+{% block title %}Your skill discovery results{% endblock %}
+{% block page_title %}Skill discovery results{% endblock %}
+{% block page_context %}Optional step · what we know so far{% endblock %}
+
+{% block content %}
+{% set onboarding_current = "results" %}
+{% include "components/onboarding_steps.html" %}
+
+<div class="page-head">
+  <div>
+    <h1 class="h1">What we have found so far</h1>
+    <p class="lede">
+      {% if has_assessment %}
+        Based on your latest assessment and any evidence already on your profile.
+      {% else %}
+        You skipped the assessment, so there are no assessed skills yet. Your interests are saved
+        and your roadmap is ready.
+      {% endif %}
+    </p>
+  </div>
+</div>
+
+{% if not has_assessment %}
+<div class="callout callout-amber" style="margin-bottom:16px">
+  <div><strong>No assessment yet.</strong> Interests are not proof of ability. Taking one short
+    assessment is the fastest way to turn “areas for development” into a real starting point.
+    <a href="{{ url_for('onboarding.assessment') }}">Take the assessment</a> or continue to your roadmap.</div>
+</div>
+{% endif %}
+
+<div class="grid grid-side">
+  <div class="stack">
+    <section class="card">
+      <div class="card-head">
+        <h2>Dimensions with evidence</h2>
+        <span class="tiny muted">{{ profile.assessed_count }} of 6 dimensions</span>
+      </div>
+      {% if profile.assessed_count %}
+        <div class="stack-sm">
+          {% for dim in profile.dimensions if dim.is_evidence_based %}
+            <div class="result-dim">
+              <div class="row-between">
+                <span class="strong">{{ dim.label }}</span>
+                {{ level_badge(dim.level) }}
+              </div>
+              <div style="margin-top:6px">{{ meter(dim.score, dim.colour, 6) }}</div>
+              <div class="row-between tiny muted" style="margin-top:4px">
+                <span>{{ dim.evidence_strength }} evidence · {{ dim.evidence_count }} signal{{ '' if dim.evidence_count == 1 else 's' }}</span>
+                <span>{{ dim.sources|join(', ') }}</span>
+              </div>
+              {% if dim.competencies %}
+                <div class="row" style="margin-top:6px;gap:6px">
+                  {% for competency in dim.competencies[:3] %}
+                    <span class="tag">{{ competency.name }}</span>
+                  {% endfor %}
+                </div>
+              {% endif %}
+              <p class="tiny muted" style="margin-top:6px">{{ dim.advice }}</p>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="small muted">No assessed skills yet. Assessment results will appear here with their
+          confidence level and the limits of the method.</p>
+      {% endif %}
+      <p class="tiny muted" style="margin-top:12px">
+        These scores come from assessment answers and activities. They show assessed knowledge and
+        early signals — not verified practical ability.
+      </p>
+    </section>
+
+    {% if latest_session %}
+    <section class="card">
+      <div class="card-head">
+        <h2>Your latest assessment</h2>
+        <span class="badge badge-teal">{{ latest_session.result.accuracy }}% correct</span>
+      </div>
+      <p class="small soft">
+        {{ category_label(latest_session.category) }} · {{ latest_session.result.question_count }} questions ·
+        finished at {{ latest_session.result.final_difficulty_label }} level.
+      </p>
+      {% if latest_session.result.strengths %}
+        <div class="row" style="margin-top:8px;gap:6px">
+          <span class="tiny muted">You handled well:</span>
+          {% for item in latest_session.result.strengths %}<span class="tag">{{ item }}</span>{% endfor %}
+        </div>
+      {% endif %}
+      {% if latest_session.result.practice %}
+        <div class="row" style="margin-top:8px;gap:6px">
+          <span class="tiny muted">Worth practising:</span>
+          {% for item in latest_session.result.practice %}<span class="tag">{{ item }}</span>{% endfor %}
+        </div>
+      {% endif %}
+      <a class="btn btn-ghost btn-sm" style="margin-top:12px"
+         href="{{ url_for('assess.result', session_id=latest_session.id) }}">See the full breakdown</a>
+    </section>
+    {% endif %}
+  </div>
+
+  <div class="stack">
+    <section class="card">
+      <div class="card-head"><h2>Verified practical evidence</h2></div>
+      {% if profile.verified_evidence %}
+        <div class="list">
+          {% for item in profile.verified_evidence[:3] %}
+            <div class="list-row">
+              <div class="list-body">
+                <div class="list-title">{{ item.title }}</div>
+                <div class="list-meta">{{ item.dimension|replace('_',' ') }}</div>
+              </div>
+              {{ evidence_badge(item) }}
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="small muted">Nothing is verified yet. Assessed knowledge comes from answers;
+          verified ability comes from work you submit and explain yourself.</p>
+        <a class="btn btn-ghost btn-sm" style="margin-top:10px" href="{{ url_for('evidence.new') }}">Submit evidence</a>
+      {% endif %}
+    </section>
+
+    {% if profile.growth_areas %}
+    <section class="card">
+      <div class="card-head"><h2>Areas for development</h2></div>
+      <div class="stack-sm">
+        {% for dim in profile.growth_areas[:4] %}
+          <div class="row-between small">
+            <span>{{ dim.label }}</span>
+            {{ level_badge(dim.level) }}
+          </div>
+        {% endfor %}
+      </div>
+      <p class="tiny muted" style="margin-top:10px">Your roadmap will start with these areas.</p>
+    </section>
+    {% endif %}
+
+    {% if profile.interests %}
+    <section class="card">
+      <div class="card-head"><h2>Interests you chose</h2></div>
+      <div class="row" style="gap:6px">
+        {% for interest in profile.interests %}<span class="tag">{{ interest }}</span>{% endfor %}
+      </div>
+      <p class="tiny muted" style="margin-top:8px">Recorded as interests only — never counted as skill.</p>
+    </section>
+    {% endif %}
+  </div>
+</div>
+
+<section class="card onboarding-actions-card" style="margin-top:18px">
+  <div class="row-between">
+    <div>
+      <h2 class="h3">Next: your personalised roadmap</h2>
+      <p class="small soft" style="margin-top:4px">See the milestones built from your interests,
+        results and goals. You can also skip straight to the dashboard.</p>
+    </div>
+    <div class="row" style="gap:8px">
+      <form method="post" action="{{ url_for('onboarding.finish') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-ghost" type="submit">Skip to dashboard</button>
+      </form>
+      <form method="post" action="{{ url_for('onboarding.results_continue') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn" type="submit">Build my roadmap</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

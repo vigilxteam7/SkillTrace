@@ -4,8 +4,8 @@ This document records the audit behind the interface refresh: what was inspected
 what changed, and what was actually verified (with the commands used). It is written so a reviewer can
 re-run the checks rather than take the claims on trust.
 
-Scope: the deployed application at `https://skilltrace-dp79.onrender.com/`, its repository
-(`https://github.com/ShanthanaP/SkillTracee`), and the matching source in this project.
+Scope: the deployed application at `https://skilltrace-aecq.onrender.com/`, its repository
+(`https://github.com/vigilxteam7/SkillTrace`), and the matching source in this project.
 
 ---
 
@@ -181,8 +181,8 @@ element extending past the viewport (measured in-browser, not by eye).
 ## 8. Verification actually performed
 
 ```bash
-# test suite (87 tests)
-python3 -m pytest -q                        # 87 passed in 15.92s
+# test suite (110 tests)
+python3 -m pytest -q                        # 110 passed
 
 # objective UI audit: 130 page/width combinations
 python3 audit/audit.py http://127.0.0.1:5050 audit/final --label final

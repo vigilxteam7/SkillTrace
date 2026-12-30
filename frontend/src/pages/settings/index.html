@@ -43,14 +43,27 @@
         {% set student = current_user.student_profile %}
         <div class="field-row">
           <div class="field">
-            <label for="education_stage">Education stage</label>
+            <label for="education_stage">Education level</label>
             <input class="input" id="education_stage" name="education_stage"
-                   value="{{ student.education_stage or '' if student else '' }}">
+                   value="{{ student.education_stage or '' if student else '' }}"
+                   placeholder="Undergraduate, year 2">
           </div>
           <div class="field">
-            <label for="institution">Institution</label>
-            <input class="input" id="institution" name="institution"
+            <label for="institution">College / institution</label>
+            <input class="input" id="institution" name="institution" placeholder="Your college or school"
                    value="{{ student.institution or '' if student else '' }}">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="course">Course</label>
+            <input class="input" id="course" name="course" placeholder="B.Tech Computer Science"
+                   value="{{ student.course or '' if student else '' }}">
+          </div>
+          <div class="field">
+            <label for="academic_year">Academic year</label>
+            <input class="input" id="academic_year" name="academic_year" placeholder="Year 2"
+                   value="{{ student.academic_year or '' if student else '' }}">
           </div>
         </div>
         <div class="field">
@@ -59,6 +72,7 @@
         </div>
         <div class="field">
           <span class="label">Interests</span>
+          <input type="hidden" name="interests_submitted" value="1">
           <div class="chip-grid">
             {% for interest in interest_options %}
               <label class="chip">
@@ -68,6 +82,7 @@
               </label>
             {% endfor %}
           </div>
+          <span class="hint">Interests shape suggestions only — they never count as proof of a skill.</span>
         </div>
       {% else %}
         {% set profile = current_user.mentor_profile %}

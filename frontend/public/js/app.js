@@ -132,6 +132,19 @@
     });
   }
 
+  /* ---------- Onboarding welcome: auto-advance after the short intro ---------- */
+  function initWelcomeStage() {
+    var stage = document.querySelector("[data-welcome-stage]");
+    if (!stage || !stage.classList.contains("is-animated")) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return; // static text stays until the student chooses to continue
+    var target = stage.getAttribute("data-next-url");
+    if (!target) return;
+    window.setTimeout(function () {
+      window.location.assign(target);
+    }, 1900);
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initNav();
     initPublicNav();
@@ -141,5 +154,6 @@
     initRoleSwitch();
     initDemoFill();
     initSingleChoice();
+    initWelcomeStage();
   });
 })();

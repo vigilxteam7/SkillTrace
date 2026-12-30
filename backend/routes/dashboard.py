@@ -67,5 +67,12 @@ def start():
 def home():
     if current_user.role == "mentor":
         return redirect(url_for("mentor_portal.home"))
+    from backend.controllers import onboarding_controller
+
+    # First-time students finish the guided setup before they land on the
+    # dashboard. Optional steps can be skipped from inside onboarding, and the
+    # step is saved, so this redirect can never loop with /onboarding.
+    if not onboarding_controller.is_complete(current_user):
+        return redirect(url_for("onboarding.start"))
     context = dashboard_controller.student_dashboard(current_user)
     return render_template("pages/dashboard.html", **context)

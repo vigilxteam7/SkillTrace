@@ -13,6 +13,7 @@ def register_blueprints(app: Flask) -> None:
         evidence,
         mentor_portal,
         mentors,
+        onboarding,
         opportunities,
         profile,
         roadmap,
@@ -23,6 +24,6 @@ def register_blueprints(app: Flask) -> None:
     for module in (
         auth, dashboard, discover, assess, challenges, evidence,
         profile, roadmap, mentors, mentor_portal, opportunities,
-        collaborators, settings, seo,
+        collaborators, settings, seo, onboarding,
     ):
         app.register_blueprint(module.bp)

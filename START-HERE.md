@@ -1,7 +1,7 @@
 # START HERE
 
-You have just been handed a hackathon project. This page tells you, in order, exactly what to open,
-what to run, and what is still left for the team to fill in. Five minutes, no jargon.
+You have just been handed a hackathon project. This page tells you, in order, exactly what to open
+and what to run. Five minutes, no jargon.
 
 Project: **SkillTrace** — *Discover. Develop. Connect.*
 Problem Statement 9: **The Skill Nobody Sees — Discovering Hidden Student Potential** (KG HackForge).
@@ -15,7 +15,7 @@ attempt practical challenges, upload evidence of their own work, get a six-dimen
 that is honest about what it does not know, a growth roadmap that explains *why*, mentors matched
 with reasons, and an opportunity list that shows their gaps instead of hiding them.
 
-It is not a design mockup. If you run it, it works. There are 87 automated tests and they pass.
+It is not a design mockup. If you run it, it works. There are 110 automated tests and they pass.
 
 ## 2. Run it on Windows in VS Code (15 minutes, once)
 
@@ -105,7 +105,7 @@ To start it again later: open the folder in VS Code, run `.venv\Scripts\Activate
 py -m pytest -q
 ```
 
-You should see a line ending in **87 passed**. If you do, everything is installed correctly.
+You should see a line ending in **110 passed**. If you do, everything is installed correctly.
 
 **If something breaks**, jump to §8 — the common errors are all listed there with fixes.
 
@@ -135,7 +135,7 @@ Suggested click path for a demo or a judge:
 | Deliverable | Where | Done? |
 |---|---|---|
 | Working prototype | this folder, `python3 run.py` | ✅ |
-| Automated tests (87) | `tests/` — run `py -m pytest -q` | ✅ 87 passed |
+| Automated tests (110) | `tests/` — run `py -m pytest -q` | ✅ 110 passed |
 | README (25 sections) | `README.md` | ✅ |
 | Documentation (12 documents) | `docs/project-documentation/` | ✅ |
 | Diagrams (4, SVG + PNG) | `docs/diagrams/` | ✅ |
@@ -145,12 +145,13 @@ Suggested click path for a demo or a judge:
 | Sample data | `database/sample-data/*.json` | ✅ |
 | Git beginner guide | `docs/git-beginner-guide.md` | ✅ |
 | Deployment guide | `docs/deployment-guide.md` | ✅ |
-| Team contributions template | `docs/team-contributions.md` | ⬜ **fill in names** |
-| AI usage declaration | `docs/ai-usage-declaration.md` | ⬜ **fill in tools** |
-| GitHub repository URL | `README.md` top table | ⬜ **do §5** |
-| Live deployment URL | `README.md` top table | ⬜ **do §6** |
+| Team contributions | `docs/team-contributions.md` | ✅ editable record |
+| AI usage declaration | `docs/ai-usage-declaration.md` | ✅ editable declaration |
+| GitHub repository URL | https://github.com/vigilxteam7/SkillTrace | ✅ published |
+| Live deployment URL | https://skilltrace-aecq.onrender.com | ✅ published |
 
-The ⬜ rows are the only work left, and they are all *publishing* steps, not coding.
+The two editable documents (team contributions and AI usage) are the only records the team keeps
+up to date; all coding and publishing steps are done.
 
 ## 5. Put it on GitHub (10 minutes, exact commands)
 
@@ -205,7 +206,7 @@ Then open the URL, log in, and walk §3 again. Paste the live URL into `README.m
 > profile is allowed to say *"not enough evidence yet"* instead of guessing. From the profile we
 > derive a roadmap that explains *why* each step exists, mentors who cover those exact gaps with
 > consent on both sides, and an opportunity list that shows the student their missing skills instead
-> of rejecting them silently. It is Flask, SQLite and 87 passing tests — and the assessment is
+> of rejecting them silently. It is Flask, SQLite and 110 passing tests — and the assessment is
 > rule-based, not a black box: the rules are published in the docs.
 
 Then show §3 in the order given. Do not demo the admin of anything — there is none.

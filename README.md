@@ -187,12 +187,25 @@ outcome, artefact present) and promotes the record from `self_declared` to `veri
 met — showing the reason. Files live outside `static/` and are served only to their owner through
 `/evidence/<id>/file` (403 for anyone else, tested).
 
-## 8. Growth roadmap
+## 8. Guided onboarding and growth roadmap
 
-Roadmap items are **derived from live profile state**, not a static checklist. Each item carries a
-kind (close a gap / deepen a strength / gather evidence), a plain-language **why**, a link to the
-action that closes it, and a status the student can move (`todo → in_progress → done`). A dimension
-scoring ≥ 70 and `developing` is *not* treated as a gap — the fix there is more evidence, not a mentor.
+**Guided onboarding** (`/onboarding`) is the first-time student experience: a short welcome intro
+(under 2 seconds, skippable, respects reduced motion), a profile step (name, college, course,
+education level, academic year, goal), an interest step (broad domain cards such as Web development,
+Cybersecurity, AI, Data science, Design, Business, Communication) and then three **optional** steps:
+a short adaptive assessment, a skill-discovery results screen and a personalised roadmap. Progress
+is saved after every step, so leaving midway resumes where the student stopped. Returning students
+and mentors never enter student onboarding. Interests chosen here are stored as non-evidence
+signals and never create a skill level.
+
+**Growth roadmap** (`/roadmap`) is an interactive learning path of connected milestones. Roadmap
+items are **derived from live profile state**, not a static checklist. Each milestone carries a
+kind, a plain-language **reason**, estimated effort, the skill dimension, and a state: *completed*,
+*up next*, *available* (optional activities open at any time) or *locked* (prerequisites first).
+A step only completes from real activity on the account — a submitted challenge, a completed
+assessment in that dimension, or verified evidence — and completed milestones can always be
+revisited. A dimension scoring ≥ 70 and `developing` is *not* treated as a gap — the fix there is
+more evidence, not a mentor.
 
 ## 9. Mentor system
 
@@ -229,7 +242,7 @@ never a ranked leaderboard, and **mutual acceptance** before any contact.
 | Auth | Flask-Login, Werkzeug PBKDF2 hashing, CSRF tokens |
 | Frontend | Jinja2 server-rendered templates, 1436-line hand-written CSS design system, 145 lines of vanilla JS |
 | Charts | Server-generated inline SVG radar (no chart library) |
-| Tests | pytest — 87 tests (includes deployment, secret-guard, health-check and UI/accessibility tests) |
+| Tests | pytest — 110 tests (includes deployment, secret-guard, health-check, UI/accessibility, onboarding, roadmap and migration tests) |
 | Production | gunicorn, Render / Railway / PythonAnywhere |
 
 No Node, no Docker, no CDN, no external API, no paid service.
@@ -278,7 +291,7 @@ SkillTrace/
 ├── database/
 │   ├── schema.sql             # readable DDL generated from the models
 │   └── sample-data/*.json     # 59 questions, 16 challenges, 12 opportunities, demo users
-├── tests/                     # 87 pytest tests
+├── tests/                     # 110 pytest tests
 ├── docs/
 │   ├── project-documentation/ # 12 documents
 │   ├── diagrams/              # 4 diagrams (SVG + PNG)
@@ -388,11 +401,11 @@ can be reviewed and edited without touching Python.
 
 ```bash
 pip install -r requirements-dev.txt
-python3 -m pytest -q                  # → 87 passed
+python3 -m pytest -q                  # → 110 passed
 PYTHONPATH=. python3 -m pytest -v     # per-test names
 ```
 
-Current result in this workspace: **87 passed, 0 failed, ~16 s.** Coverage map and the six real bugs
+Current result in this workspace: **110 passed, 0 failed.** Coverage map and the six real bugs
 the suite caught are in `docs/project-documentation/10-testing-report.md`.
 
 ## 21. Deployment
@@ -445,7 +458,9 @@ log, never to the browser). PostgreSQL is supported out of the box:
 - **No email notifications**, no password-reset email, no SSO, no admin console, no cohort analytics.
 - **Not audited for accessibility or security** as a production system; it implements the standard
   controls and tests them.
-- **SQLite + `db.create_all()`** for a one-command install; migrations (Alembic) are future work.
+- **SQLite + `db.create_all()`** for a one-command install; additive schema upgrades are applied
+  in place on start-up (`backend/services/schema_service.py`, SQL in `database/migrations/`), while
+  full Alembic migrations remain future work.
 - **Free hosting does not keep data.** On any Render/Railway free plan the filesystem is
   ephemeral: the SQLite database and every uploaded evidence file are deleted on redeploy,
   restart or spin-down, and free web services have no shell or persistent disk. A persistent
@@ -492,14 +507,14 @@ LLM "assessor". See `docs/project-documentation/12-future-scope.md`.
 
 ## 25. Team, contributions and AI usage
 
-**Team:** `[Member 1]`, `[Member 2]`, `[Member 3]`, `[Member 4]`, `[Member 5]` — fill in names,
-roles, GitHub handles and the contribution split in `docs/team-contributions.md`.
+**Team:** the five-member contribution split is recorded in `docs/team-contributions.md`.
 
 **AI tools:** declared in `docs/ai-usage-declaration.md`, including which tools were used for what and
 how the output was reviewed. No AI service runs inside the application.
 
-**Repository and deployment URLs:** `[fill in after publishing]` — see
-`FINAL-SUBMISSION-CHECKLIST.md` for the exact steps.
+**Repository:** https://github.com/vigilxteam7/SkillTrace
+
+**Live application:** https://skilltrace-aecq.onrender.com
 
 ---
 

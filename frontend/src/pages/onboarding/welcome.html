@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import icon %}
+{% block title %}Welcome to SkillTrace{% endblock %}
+{% block page_title %}Welcome{% endblock %}
+{% block page_context %}Getting started · about one minute{% endblock %}
+
+{% block content %}
+{% set onboarding_current = "welcome" %}
+{% include "components/onboarding_steps.html" %}
+
+<div class="welcome-stage {{ 'is-animated' if animate else 'is-static' }}"
+     data-welcome-stage data-next-url="{{ next_url }}">
+  <div class="welcome-top">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M4 18c2.4-.8 2.8-5.6 5.2-7.2s4 2.4 5.6.8S16.6 7.6 18.2 6.8" fill="none" stroke="#04231b" stroke-width="2.2" stroke-linecap="round"/><circle cx="4" cy="18" r="1.9" fill="#04231b"/><circle cx="19" cy="6.5" r="1.5" fill="#04231b"/></svg>
+    </span>
+    <span class="welcome-skip">{% if animate %}<a class="btn btn-ghost btn-sm" href="{{ next_url }}">Skip intro</a>{% endif %}</span>
+  </div>
+
+  <h1 class="h1 welcome-title">Welcome to SkillTrace, {{ current_user.first_name }}</h1>
+
+  <div class="welcome-lines">
+    <p class="welcome-line wl-1">Your skills are more than just marks.</p>
+    <p class="welcome-line wl-2">Discover what you can do.</p>
+    <p class="welcome-line wl-3">Build your path with SkillTrace.</p>
+  </div>
+
+  <p class="welcome-note small soft">
+    Next we will set up your profile, ask what you want to explore, and then show you a
+    roadmap built from your goals. The assessment and roadmap steps are optional.
+  </p>
+
+  <form method="post" action="{{ url_for('onboarding.welcome') }}" class="welcome-actions">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn" type="submit">Continue</button>
+  </form>
+</div>
+{% endblock %}

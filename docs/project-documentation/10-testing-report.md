@@ -11,7 +11,7 @@ pip install -r requirements.txt -r requirements-dev.txt
 python3 -m pytest -q          # Windows: py -m pytest -q
 ```
 
-Latest run (Python 3.13.18, pytest 9.0.3, SQLAlchemy 2.1.10):
+Baseline run before the onboarding upgrade (Python 3.13.18, pytest 9.0.3, SQLAlchemy 2.1.10):
 
 ```
 $ python3 -m pytest -q
@@ -119,8 +119,15 @@ tests/test_ui.py::test_reason_text_is_cut_on_a_sentence_boundary PASSED
 ============================= 87 passed in 17.19s ==============================
 ```
 
-## 10.2 What each file covers
-## 10.2 What each file covers
+After the guided onboarding and interactive roadmap upgrade (Python 3.12.3, 30 Dec 2026):
+
+```
+$ .venv/bin/python -m pytest -q
+........................................................................ [ 65%]
+......................................                                   [100%]
+110 passed in 26.53s
+```
+
 ## 10.2 What each file covers
 
 | File | Tests | Coverage |
@@ -134,8 +141,9 @@ tests/test_ui.py::test_reason_text_is_cut_on_a_sentence_boundary PASSED
 | `test_deployment.py` | 28 | managed database URLs are normalised to the `psycopg2` driver (`postgres://`, `postgresql://`, URL with `?sslmode=require`, URL that already names a driver, SQLite left alone); PostgreSQL gets `pool_pre_ping`/`pool_recycle`, SQLite does not; **12 placeholder-secret cases** — the development placeholder, the exact `.env.example` value (read from the file, so the test fails if the example is ever changed to something that slips through), `CHANGE_ME…`, `your-secret-key-here`, `not-a-secret…`, short values — are all rejected, while three genuine random keys are accepted; production refuses the development secret and the `.env.example` placeholder and boots with a real one (secure cookies on, debug off); `/healthz` reports a working database, and on failure returns **503 with a generic body** while the full exception is logged server-side (asserted with `caplog`); catalogue seeding is idempotent on a second run; demo accounts are never seeded by the test config |
 
 | `test_ui.py` | 20 | every page has exactly one `<h1>`, a unique non-empty `<title>`, a meta description, `<html lang>` and a skip link; heading levels never skip; every form control has an accessible label; every image has `alt`; error pages render for anonymous visitors and contain no `javascript:` links; `robots.txt` and `sitemap.xml` exist, are well-formed, and list public pages only; the stylesheet uses the self-hosted typeface (no Inter), contains no gradients / glow shadows / `backdrop-filter` / the old violet accent, no longer forces uppercase micro-labels, caps the mobile drawer at `min(84vw, 300px)`, and switches tables to labelled rows; retired template patterns (eyebrow labels, scroll-reveal wrappers, decorative icon boxes, nested `<main>`) are absent; landing-page wording stays honest; the `sentence` filter cuts reasons on a sentence boundary |
+| `test_onboarding.py` | 23 | new students are sent from `/dashboard` into onboarding; the welcome animation plays once per session and has a skip link; profile step saves college, course, education level and academic year without duplicating users; interest selection is saved as non-evidence signals and never creates a skill level; progress is saved and resumes at the saved step; the assessment and roadmap steps can be skipped; assessment start uses the existing engine; results separate assessed knowledge from verified evidence; the roadmap generates reasoned milestones with current/available/locked/completed states; real challenge submissions auto-complete linked milestones; completed milestones can be reopened; returning students go straight to the dashboard; mentors are never sent into student onboarding; anonymous users are sent to login; the additive schema migration adds new columns, preserves existing rows and marks legacy students as onboarded; the registration role-card CSS fix is present; roadmap HTML/CSS is responsive and respects reduced motion; onboarding pages have one `<h1>`, a title and a viewport meta tag |
 
-Totals: **87 tests, 87 passing, 0 failing, 0 skipped, ~16 s.**
+Totals: **110 tests, 110 passing, 0 failing, 0 skipped.**
 
 ## 10.3 Bugs the tests actually caught during development
 

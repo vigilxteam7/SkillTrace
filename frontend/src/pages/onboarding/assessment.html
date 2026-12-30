@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Optional assessment{% endblock %}
+{% block page_title %}Assessment{% endblock %}
+{% block page_context %}Optional step · adaptive assessment{% endblock %}
+
+{% block content %}
+{% set onboarding_current = "assessment" %}
+{% include "components/onboarding_steps.html" %}
+
+<div class="page-head">
+  <div>
+    <h1 class="h1">Find your starting point</h1>
+    <p class="lede">A short adaptive assessment shows what you already know. It is optional — you can
+      skip it now and take it any time from the dashboard.</p>
+  </div>
+</div>
+
+<div class="callout callout-teal" style="margin-bottom:16px">
+  <div><strong>Why take it?</strong> 5–9 questions take about 10 minutes. You get a competency
+    breakdown, a first skill signal on your profile, and the roadmap starts from your real level
+    instead of guessing. It is a rule-based adaptive assessment, not machine learning.</div>
+</div>
+
+{% if in_progress %}
+<section class="card" style="margin-bottom:16px">
+  <div class="card-head"><h2>You have an assessment in progress</h2></div>
+  <p class="small soft">Continue where you left off. Your answers so far are saved.</p>
+  <a class="btn btn-sm" style="margin-top:10px"
+     href="{{ url_for('assess.session_view', session_id=in_progress.id) }}">Continue assessment</a>
+</section>
+{% endif %}
+
+<h2 class="h2" style="margin-bottom:10px">Recommended for your interests</h2>
+<div class="grid grid-3">
+  {% for category in recommended %}
+    <article class="card">
+      <span class="badge badge-muted">{{ category.dimension|replace('_',' ') }}</span>
+      <h3 class="h3" style="margin-top:10px">{{ category.label }}</h3>
+      <p class="small soft" style="margin-top:6px">{{ category.blurb }}</p>
+      <form method="post" action="{{ url_for('onboarding.assessment_start') }}" style="margin-top:14px">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="category" value="{{ category.code }}">
+        <div class="field" style="margin-bottom:10px">
+          <label class="tiny" for="rating-{{ category.code }}">How familiar are you with this area?</label>
+          <select class="select" id="rating-{{ category.code }}" name="self_rating">
+            <option value="exploring">Just exploring — start gently</option>
+            <option value="comfortable" selected>I have used it a few times</option>
+            <option value="confident">I use it regularly</option>
+          </select>
+        </div>
+        <button class="btn btn-sm btn-full" type="submit">Start assessment</button>
+      </form>
+    </article>
+  {% endfor %}
+</div>
+
+<section class="card" style="margin-top:18px">
+  <div class="row-between">
+    <div>
+      <h2 class="h3">Not sure yet?</h2>
+      <p class="small soft" style="margin-top:4px">You can skip this step and see your results and
+        roadmap now. The assessment stays available from “Assess skills” in the sidebar.</p>
+    </div>
+    <div class="row" style="gap:8px">
+      <form method="post" action="{{ url_for('onboarding.assessment_skip') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-ghost btn-sm" type="submit">Skip for now</button>
+      </form>
+      {% if sessions %}
+        <a class="btn btn-ghost btn-sm" href="{{ url_for('onboarding.results') }}">View my results</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

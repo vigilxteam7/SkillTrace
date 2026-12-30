@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Set up your profile{% endblock %}
+{% block page_title %}Your profile{% endblock %}
+{% block page_context %}Step 2 of 3 · required{% endblock %}
+
+{% block content %}
+{% set onboarding_current = "profile" %}
+{% include "components/onboarding_steps.html" %}
+
+<div class="page-head">
+  <div>
+    <h1 class="h1">Tell us a little about your studies</h1>
+    <p class="lede">This helps match you to mentors, opportunities and a roadmap that fits your level.
+      You can change everything later in Settings.</p>
+  </div>
+</div>
+
+<form method="post" action="{{ url_for('onboarding.profile') }}" class="card onboarding-card" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="field-row">
+    <div class="field">
+      <label for="name">Full name</label>
+      <input class="input" id="name" name="name" value="{{ current_user.name }}" required>
+    </div>
+    <div class="field">
+      <label for="headline">Headline (optional)</label>
+      <input class="input" id="headline" name="headline" value="{{ current_user.headline or '' }}"
+             placeholder="Second-year CS student · builds small web apps">
+    </div>
+  </div>
+
+  <div class="field-row">
+    <div class="field">
+      <label for="institution">College / institution</label>
+      <input class="input" id="institution" name="institution" placeholder="Your college or school"
+             value="{{ profile.institution or '' if profile else '' }}">
+    </div>
+    <div class="field">
+      <label for="course">Course</label>
+      <input class="input" id="course" name="course" placeholder="B.Tech Computer Science"
+             value="{{ profile.course or '' if profile else '' }}">
+    </div>
+  </div>
+
+  <div class="field-row">
+    <div class="field">
+      <label for="education_stage">Education level</label>
+      <select class="select" id="education_stage" name="education_stage">
+        {% set stages = ["School (class 9-12)", "Undergraduate, year 1", "Undergraduate, year 2",
+                         "Undergraduate, year 3", "Undergraduate, year 4", "Postgraduate",
+                         "Self-taught / not in formal study"] %}
+        {% set current_stage = profile.education_stage if profile and profile.education_stage else "Undergraduate, year 1" %}
+        {% for stage in stages %}
+          <option value="{{ stage }}" {{ 'selected' if stage == current_stage }}>{{ stage }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="academic_year">Academic year</label>
+      <input class="input" id="academic_year" name="academic_year" placeholder="Year 2"
+             value="{{ profile.academic_year or '' if profile else '' }}">
+    </div>
+  </div>
+
+  <div class="field-row">
+    <div class="field">
+      <label for="location">Location (optional)</label>
+      <input class="input" id="location" name="location" placeholder="City or region"
+             value="{{ current_user.location or '' }}">
+    </div>
+    <div class="field">
+      <label for="goal_summary">What are you working towards? (optional)</label>
+      <input class="input" id="goal_summary" name="goal_summary"
+             placeholder="An internship, a first project, a stronger portfolio"
+             value="{{ profile.goal_summary or '' if profile else '' }}">
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <button class="btn" type="submit">Save and continue</button>
+    <span class="tiny muted">Next: choose the areas you want to explore.</span>
+  </div>
+</form>
+{% endblock %}

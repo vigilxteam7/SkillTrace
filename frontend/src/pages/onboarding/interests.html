@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Choose your interests{% endblock %}
+{% block page_title %}Interests{% endblock %}
+{% block page_context %}Step 3 of 3 · required{% endblock %}
+
+{% block content %}
+{% set onboarding_current = "interests" %}
+{% include "components/onboarding_steps.html" %}
+
+<div class="page-head">
+  <div>
+    <h1 class="h1">What do you want to explore?</h1>
+    <p class="lede">Pick as many areas as you like. These shape your suggestions and your roadmap —
+      they are stored as interests, never as proof of a skill.</p>
+  </div>
+</div>
+
+<form method="post" action="{{ url_for('onboarding.interests') }}" class="stack">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <fieldset class="card onboarding-card domain-fieldset">
+    <legend class="sr-only">Choose your interest areas</legend>
+    <div class="domain-grid">
+      {% for domain in domains %}
+        <label class="domain-card">
+          <input type="checkbox" name="domains" value="{{ domain.code }}"
+                 {{ 'checked' if domain.code in selected }}>
+          <span class="domain-body">
+            <span class="domain-title">{{ domain.label }}</span>
+            <span class="domain-desc">{{ domain.blurb }}</span>
+          </span>
+        </label>
+      {% endfor %}
+    </div>
+  </fieldset>
+
+  <section class="card onboarding-card">
+    <div class="field" style="margin-bottom:8px">
+      <label for="goal_summary">What is your goal right now? (optional)</label>
+      <textarea class="textarea" id="goal_summary" name="goal_summary" style="min-height:84px"
+                placeholder="For example: build my first portfolio project, prepare for an internship, or find out which area fits me.">{{ profile.goal_summary or '' if profile else '' }}</textarea>
+      <span class="hint">Your goal is used to explain why roadmap steps are recommended.</span>
+    </div>
+    <div class="form-actions">
+      <button class="btn" type="submit">Save interests and continue</button>
+      <span class="tiny muted">Next step: a short optional assessment to find your starting point.</span>
+    </div>
+  </section>
+</form>
+
+<div class="callout callout-quiet" style="margin-top:16px">
+  <div><strong>An interest is not a skill.</strong> Choosing “Design” will not add design evidence to
+    your profile. Your skill profile only grows from assessments, challenges and verified evidence.</div>
+</div>
+{% endblock %}

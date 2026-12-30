@@ -17,7 +17,7 @@
 | Database (prod) | PostgreSQL via `DATABASE_URL` | 15+ | Managed by the host or an external provider; the models need no changes |
 | PostgreSQL driver | psycopg2 | 2.9 | Installed via `psycopg2-binary`; `config.py` rewrites `postgres://`/`postgresql://` URLs to `postgresql+psycopg2://` so the driver is explicit rather than version-dependent |
 | WSGI server | gunicorn | 23.x | Standard for Flask on PaaS; one worker + four threads fits a free 512 MB instance |
-| Tests | pytest | 9.x | 87 tests, no browser needed, ~16 seconds |
+| Tests | pytest | 9.x | 110 tests, no browser needed |
 | Browser tests (assets) | Playwright | 1.x | Used to capture the 18 real screenshots, not part of the shipped app |
 | Docs | Markdown + SVG diagrams | – | Diffs cleanly in git; diagrams render in GitHub |
 | Presentation | python-pptx + PDF export | – | Editable PPTX required by the guidelines, PDF for submission |

@@ -133,6 +133,97 @@ def category_dimension(code: str) -> str:
     return CATEGORY_BY_CODE.get(code, {}).get("dimension", "technical")
 
 
+# --- Onboarding interest domains ------------------------------------------
+# Broad domains shown as cards during onboarding. Each one only maps to an
+# interest label and a suggested assessment category: choosing a domain is
+# NEVER treated as evidence of a skill.
+ONBOARDING_DOMAINS = [
+    {
+        "code": "web-development",
+        "label": "Web development",
+        "blurb": "Build websites and web apps, from layout to server logic.",
+        "dimension": "technical",
+        "category": "programming",
+        "interests": ["coding", "building apps"],
+    },
+    {
+        "code": "cybersecurity",
+        "label": "Cybersecurity",
+        "blurb": "Understand how systems break and how to protect them.",
+        "dimension": "technical",
+        "category": "programming",
+        "interests": ["coding", "puzzles"],
+    },
+    {
+        "code": "ai",
+        "label": "Artificial intelligence",
+        "blurb": "Explore how computers reason, learn patterns and answer questions.",
+        "dimension": "technical",
+        "category": "programming",
+        "interests": ["coding", "maths"],
+    },
+    {
+        "code": "data-science",
+        "label": "Data science",
+        "blurb": "Read data, find patterns and explain what the numbers mean.",
+        "dimension": "research",
+        "category": "research-analysis",
+        "interests": ["data", "maths"],
+    },
+    {
+        "code": "design",
+        "label": "Design",
+        "blurb": "Shape interfaces, visuals and experiences people can use.",
+        "dimension": "creative",
+        "category": "creative-design",
+        "interests": ["graphic design", "drawing"],
+    },
+    {
+        "code": "electronics",
+        "label": "Electronics & hardware",
+        "blurb": "Circuits, sensors, robots and hands-on builds.",
+        "dimension": "technical",
+        "category": "electronics",
+        "interests": ["electronics", "robotics"],
+    },
+    {
+        "code": "business",
+        "label": "Business",
+        "blurb": "Plan projects, understand users and make practical decisions.",
+        "dimension": "communication",
+        "category": "communication",
+        "interests": ["management", "public speaking"],
+    },
+    {
+        "code": "communication",
+        "label": "Communication",
+        "blurb": "Explain ideas clearly, present and work with people.",
+        "dimension": "communication",
+        "category": "communication",
+        "interests": ["debating", "public speaking"],
+    },
+    {
+        "code": "research",
+        "label": "Research & analysis",
+        "blurb": "Find sources, compare information and draw conclusions.",
+        "dimension": "research",
+        "category": "research-analysis",
+        "interests": ["reading", "science experiments"],
+    },
+    {
+        "code": "writing",
+        "label": "Writing & content",
+        "blurb": "Write clear articles, stories, reports and documentation.",
+        "dimension": "communication",
+        "category": "writing",
+        "interests": ["writing", "blogging"],
+    },
+]
+
+DOMAIN_BY_CODE = {d["code"]: d for d in ONBOARDING_DOMAINS}
+DOMAIN_BY_LABEL = {d["label"]: d for d in ONBOARDING_DOMAINS}
+
+
 # --- Exploration-first interest chips ------------------------------------
 # An interest only NUDGES suggestions; it is never treated as proof of skill.
 INTEREST_OPTIONS = [

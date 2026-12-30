@@ -13,9 +13,13 @@ def overview(user) -> dict:
     grouped = {"in_progress": [], "not_started": [], "completed": []}
     for item in items:
         grouped.setdefault(item.status, []).append(item)
+    nodes = roadmap_service.path_nodes(user)
+    current = next((n for n in nodes if n["state"] == "current"), None)
     return {
         "items": items,
         "grouped": grouped,
+        "nodes": nodes,
+        "current_node": current,
         "progress": roadmap_service.roadmap_progress(user),
     }
 

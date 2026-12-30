@@ -21,4 +21,7 @@ def set_status(item_id: int):
         current_user, item_id, request.form.get("status") or ""
     )
     flash(message, "success" if ok else "error")
+    next_url = request.form.get("next") or ""
+    if next_url.startswith("/") and not next_url.startswith("//"):
+        return redirect(next_url)
     return redirect(url_for("roadmap.index"))

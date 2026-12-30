@@ -110,7 +110,7 @@ README, and in the presentation deck.
 | Deliverable | Location |
 |---|---|
 | Working prototype | this repository, `python3 run.py` |
-| Automated tests (87, all passing) | `tests/` |
+| Automated tests (110, all passing) | `tests/` |
 | Documentation (12 documents) | `docs/project-documentation/` |
 | Diagrams (SVG + PNG) | `docs/diagrams/` |
 | Screenshots (18, real Playwright captures) | `docs/screenshots/` |

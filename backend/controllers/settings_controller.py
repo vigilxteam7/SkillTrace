@@ -18,9 +18,15 @@ def update_profile(user, form) -> tuple[bool, str]:
         profile = user.student_profile or StudentProfile(user_id=user.id)
         profile.education_stage = (form.get("education_stage") or "").strip() or None
         profile.institution = (form.get("institution") or "").strip() or None
+        profile.course = (form.get("course") or "").strip()[:140] or None
+        profile.academic_year = (form.get("academic_year") or "").strip()[:40] or None
         profile.goal_summary = (form.get("goal_summary") or "").strip() or None
-        interests = form.getlist("interests") if hasattr(form, "getlist") else form.get("interests", [])
-        profile.interests = [i for i in interests if i][:12]
+        # Interests are only replaced when the sending form included the
+        # interest section (the settings page does; the onboarding profile
+        # step does not, so it must not wipe interests chosen at registration).
+        if hasattr(form, "getlist") and form.get("interests_submitted"):
+            interests = form.getlist("interests")
+            profile.interests = [i for i in interests if i][:12]
         if profile.id is None:
             db.session.add(profile)
     else:

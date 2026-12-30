@@ -33,8 +33,10 @@ def register():
             user = auth_controller.create_account(request.form)
             login_user(user)
             session.permanent = True
-            flash(f"Welcome to SkillTrace, {user.first_name}. Start by choosing how you want to begin.", "success")
-            return redirect(url_for("dashboard.start"))
+            flash(f"Welcome to SkillTrace, {user.first_name}. Let’s set up your profile.", "success")
+            if user.role == "student":
+                return redirect(url_for("onboarding.start"))
+            return redirect(url_for("mentor_portal.home"))
         flash("Please fix the highlighted fields.", "error")
 
     return render_template(
@@ -61,7 +63,14 @@ def login():
             login_user(user, remember=bool(request.form.get("remember")))
             session.permanent = True
             activity_service.log(user.id, "account", "Signed in")
-            target = url_for("mentor_portal.home") if user.role == "mentor" else url_for("dashboard.home")
+            from backend.controllers import onboarding_controller
+
+            if user.role == "mentor":
+                target = url_for("mentor_portal.home")
+            elif onboarding_controller.is_complete(user):
+                target = url_for("dashboard.home")
+            else:
+                target = url_for("onboarding.start")
             next_url = request.args.get("next")
             return redirect(next_url if next_url and next_url.startswith("/") else target)
 

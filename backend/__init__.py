@@ -23,10 +23,21 @@ from backend.services.competency_map import (
     DIMENSIONS,
     INTEREST_OPTIONS,
     LEVELS,
+    category_label,
+    dimension_label,
 )
 from config import get_config, is_placeholder_secret
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+
+def _onboarding_complete(user) -> bool:
+    """True for mentors and for students who finished or skipped onboarding."""
+    if not getattr(user, "is_authenticated", False):
+        return False
+    from backend.controllers import onboarding_controller
+
+    return onboarding_controller.is_complete(user)
 
 
 def _check_production_settings(app: Flask, is_production: bool) -> None:
@@ -70,6 +81,11 @@ def _initialise_database(app: Flask) -> None:
         try:
             with app.app_context():
                 db.create_all()
+                from backend.services.schema_service import ensure_schema
+
+                schema_summary = ensure_schema()
+                if schema_summary["added"] or schema_summary["legacy_marked"]:
+                    app.logger.info("Schema upgrade applied: %s", schema_summary)
                 if not app.config.get("TESTING"):
                     from backend.services.seed_service import seed_all
 
@@ -138,6 +154,9 @@ def _register_jinja(app: Flask) -> None:
         LEVELS=LEVELS,
         CATEGORIES=CATEGORIES,
         INTEREST_OPTIONS=INTEREST_OPTIONS,
+        category_label=category_label,
+        dimension_label=dimension_label,
+        onboarding_complete=lambda: _onboarding_complete(current_user),
         nav_items=lambda: nav_for(current_user),
         pending_badge=lambda: pending_request_count(current_user),
         demo_data_enabled=app.config.get("SEED_DEMO_DATA", True),

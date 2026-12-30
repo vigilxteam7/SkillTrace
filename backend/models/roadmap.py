@@ -16,6 +16,8 @@ class RoadmapItem(db.Model):
     reason = db.Column(db.Text, nullable=False)      # the "why" shown in the UI
     dimension = db.Column(db.String(40))
     priority = db.Column(db.Integer, default=3)      # 1 = highest
+    is_optional = db.Column(db.Boolean, default=False, nullable=False)
+    estimated_minutes = db.Column(db.Integer)
     status = db.Column(db.String(20), default="not_started", nullable=False)
     link_url = db.Column(db.String(400))
     link_label = db.Column(db.String(80), default="Open")

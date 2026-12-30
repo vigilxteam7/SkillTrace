@@ -24,7 +24,7 @@
 | Evaluation rubrics, evidence verification, profile aggregation | [Member 2] | | `evaluation_service.py`, `profile_service.py`, level/evidence-threshold rules |
 | UI design system, templates, responsive layout, accessibility pass, interface audit | [Member 3] | [20%] | `frontend/public/css/main.css` (1436 lines), all 38 templates, radar SVG, 18 recaptured screenshots, `docs/ui-audit.md`, `tests/test_ui.py` |
 | Matching, roadmap, mentor and collaborator workflows | [Member 4] | [20%] | `matching_service.py`, `roadmap_service.py`, mentor request/accept protocol, opportunity connector |
-| Tests, deployment, documentation, presentation | [Member 5] | [20%] | `tests/` (87 tests), `docs/*`, PPTX + PDF, Render/Railway/PythonAnywhere guide, README |
+| Tests, deployment, documentation, presentation | [Member 5] | [20%] | `tests/` (110 tests), `docs/*`, PPTX + PDF, Render/Railway/PythonAnywhere guide, README |
 | Demo data, QA passes, final submission checks | [All] | | 10 demo accounts, 16 challenges, 12 opportunities, manual flow verification, `FINAL-SUBMISSION-CHECKLIST.md` |
 
 ## Git history map (fill after publishing)

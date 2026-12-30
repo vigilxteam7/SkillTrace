@@ -93,5 +93,5 @@ Plagiarism detection and reviewer sign-off are not implemented.
   abstraction.
 - Screenshots and demo accounts are of a seeded local database; a fresh `python -m backend.seed
   --reset` reproduces them.
-- Deployment URLs and the GitHub repository URL are placeholders until the team publishes the repo —
-  see `README.md` section 25 and `FINAL-SUBMISSION-CHECKLIST.md`.
+- Repository: https://github.com/vigilxteam7/SkillTrace · Live application:
+  https://skilltrace-aecq.onrender.com (see `README.md` section 25).

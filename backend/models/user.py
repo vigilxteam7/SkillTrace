@@ -103,12 +103,18 @@ class StudentProfile(db.Model):
 
     id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(db.Integer, db.ForeignKey("users.id"), unique=True, nullable=False)
-    education_stage = db.Column(db.String(80))
-    institution = db.Column(db.String(140))
+    education_stage = db.Column(db.String(80))            # education level
+    institution = db.Column(db.String(140))               # college / school
+    course = db.Column(db.String(140))                    # e.g. "B.Tech Computer Science"
+    academic_year = db.Column(db.String(40))              # e.g. "Year 2"
     interests = db.Column(db.JSON, default=list)          # free-text interest labels
     goal_summary = db.Column(db.Text)
     preferred_contact = db.Column(db.String(40), default="in-app")
     onboarded = db.Column(db.Boolean, default=False, nullable=False)
+    # Guided onboarding progress: welcome -> profile -> interests -> assessment
+    # -> results -> roadmap -> done. Optional steps can be skipped.
+    onboarding_step = db.Column(db.String(24))
+    onboarding_completed_at = db.Column(db.DateTime)
     created_at = db.Column(db.DateTime, default=utcnow, nullable=False)
     updated_at = db.Column(db.DateTime, default=utcnow, onupdate=utcnow)
 

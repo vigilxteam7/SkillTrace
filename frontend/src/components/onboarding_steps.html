@@ -1,0 +1,23 @@
+{# Progress strip for the guided setup. Set onboarding_current before including. #}
+{% set steps = [
+  ("welcome", "Welcome", True),
+  ("profile", "Profile", True),
+  ("interests", "Interests", True),
+  ("assessment", "Assessment", False),
+  ("results", "Results", False),
+  ("roadmap", "Roadmap", False),
+] %}
+{% set order = ["welcome", "profile", "interests", "assessment", "results", "roadmap"] %}
+{% set current_index = order.index(onboarding_current) if onboarding_current in order else 0 %}
+<nav class="onboarding-steps" aria-label="Setup progress">
+  <ol>
+    {% for key, label, required in steps %}
+      {% set index = loop.index0 %}
+      <li class="onboarding-step {{ 'is-done' if index < current_index else ('is-current' if index == current_index else '') }}">
+        <span class="os-dot" aria-hidden="true">{{ index + 1 }}</span>
+        <span class="os-label">{{ label }}{% if not required %}<span class="os-optional"> Optional</span>{% endif %}</span>
+        {% if index == current_index %}<span class="sr-only">(current step)</span>{% endif %}
+      </li>
+    {% endfor %}
+  </ol>
+</nav>

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import meter %}
+{% from "pages/roadmap/_path.html" import roadmap_path %}
+{% block title %}Your starting roadmap{% endblock %}
+{% block page_title %}Your roadmap{% endblock %}
+{% block page_context %}{{ progress.done }} of {{ progress.total }} milestones done{% endblock %}
+
+{% block content %}
+{% set onboarding_current = "roadmap" %}
+{% include "components/onboarding_steps.html" %}
+
+<div class="page-head">
+  <div>
+    <h1 class="h1">Your learning path</h1>
+    <p class="lede">A journey built from your interests, assessment results, existing skills and
+      goals. Click a milestone to see what it involves and why it is there.</p>
+  </div>
+  <div class="page-head-actions">
+    <form method="post" action="{{ url_for('onboarding.finish') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn btn-ghost" type="submit">Skip for now</button>
+    </form>
+    <form method="post" action="{{ url_for('onboarding.finish') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn" type="submit">Go to my dashboard</button>
+    </form>
+  </div>
+</div>
+
+<section class="card tight" style="margin-bottom:18px">
+  <div class="row" style="gap:16px">
+    <div style="flex:1;min-width:180px">
+      <div class="row-between small" style="margin-bottom:6px">
+        <span class="strong">Path progress</span>
+        <span class="muted">{{ progress.percent }}%</span>
+      </div>
+      {{ meter(progress.percent, None, 9) }}
+    </div>
+    <div class="row" style="gap:8px">
+      <span class="badge badge-teal">{{ progress.done }} completed</span>
+      <span class="badge badge-muted">{{ progress.total }} milestones</span>
+    </div>
+  </div>
+</section>
+
+{% if nodes %}
+  {{ roadmap_path(nodes, next_url=url_for('onboarding.roadmap')) }}
+{% else %}
+  <div class="card">
+    <p class="small muted">No milestones yet. Once you add an interest, assessment or piece of
+      evidence, your path will fill in.</p>
+  </div>
+{% endif %}
+
+<div class="callout callout-quiet" style="margin-top:18px">
+  <div><strong>Steps only complete with real activity.</strong> A challenge finishes when you submit
+    it, an assessment when you complete it, and evidence when it is verified. Optional activities
+    are always open; required steps unlock in order.</div>
+</div>
+{% endblock %}

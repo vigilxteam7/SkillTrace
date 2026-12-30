@@ -75,6 +75,8 @@ def create_account(form: dict) -> User:
                 education_stage=(form.get("education_stage") or "").strip() or None,
                 institution=(form.get("institution") or "").strip() or None,
                 interests=[i for i in interests if i][:10],
+                onboarded=False,
+                onboarding_step="welcome",
             )
         )
     else:

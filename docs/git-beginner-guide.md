@@ -41,13 +41,14 @@ a secret may have been staged.
 2. Repository name: `skilltrace`. Description: `Discover. Develop. Connect. — hidden student potential`.
 3. **Private** while you work, **Public** before submission (the guidelines require a public repo).
 4. Do **not** tick "Add a README", ".gitignore" or a licence — you already have those files.
-5. Click **Create repository**. GitHub then shows a page with commands and a URL of the form
-   `https://github.com/<your-username>/skilltrace.git` — that is *your* URL; copy it.
+5. Click **Create repository**. GitHub then shows a page with commands and the repository URL —
+   for this project it is `https://github.com/vigilxteam7/SkillTrace.git`. Copy the URL shown for
+   your own repository.
 
 ## 4. Connect the local repo to GitHub and push
 
 ```bash
-git remote add origin https://github.com/<your-username>/skilltrace.git
+git remote add origin https://github.com/vigilxteam7/SkillTrace.git
 git branch -M main
 git push -u origin main
 ```

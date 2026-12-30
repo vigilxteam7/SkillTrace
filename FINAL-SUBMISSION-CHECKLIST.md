@@ -7,7 +7,7 @@ Work top to bottom. Each box is something a judge or an evaluator can actually c
 ## A. Before you touch anything
 
 - [ ] Every team member can run `python3 run.py` on their own machine and see the login page.
-- [ ] `py -m pytest -q` (or `python3 -m pytest -q`) shows **87 passed** on the machine you will demo from.
+- [ ] `py -m pytest -q` (or `python3 -m pytest -q`) shows **110 passed** on the machine you will demo from.
 - [ ] You have read `START-HERE.md` §9 (the three rules: no fake AI, no validated-CAT claim, no invented partners).
 
 ## B. Repository and code
@@ -63,7 +63,7 @@ Work top to bottom. Each box is something a judge or an evaluator can actually c
       section: title + team · problem · existing system · limitations of existing system · proposed
       system · unique features · tech stack · architecture · demo screenshots · applications / future
       scope · conclusion · GitHub + deployment links · individual contributions · AI tools used.
-- [ ] Both URLs are filled on the closing slide, not left as placeholders.
+- [ ] Both URLs (repository and live demo) are shown correctly on the closing slide.
 
 ## G. Deployment reality (read before you claim anything about hosting)
 
@@ -110,22 +110,20 @@ Work top to bottom. Each box is something a judge or an evaluator can actually c
 
 ---
 
-## Fill in before submitting
+## Submission details
 
 | Item | Value |
 |---|---|
-| Team name | |
-| GitHub repository URL | |
-| Live deployment URL | |
+| GitHub repository URL | https://github.com/vigilxteam7/SkillTrace |
+| Live deployment URL | https://skilltrace-aecq.onrender.com |
 | Presentation PDF path | `presentation/SkillTrace-Pitch.pdf` |
-| Members (5) | |
-| Date submitted | |
+| Team and contribution split | `docs/team-contributions.md` |
 
 ---
 
 ## Interface and accessibility (this revision)
 
-- [ ] `python3 -m pytest -q` → **87 passed** (includes 20 interface / accessibility / SEO tests)
+- [ ] `python3 -m pytest -q` → **110 passed** (includes 20 interface / accessibility / SEO tests and 23 onboarding / roadmap / migration tests)
 - [ ] `docs/ui-audit.md` read: issues found, what changed, what was verified, what was not
 - [ ] 18 screenshots in `docs/screenshots/` reflect the current interface (recaptured)
 - [ ] `/robots.txt` and `/sitemap.xml` answer on the deployed URL after the next deploy

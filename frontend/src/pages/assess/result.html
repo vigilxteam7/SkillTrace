@@ -20,6 +20,16 @@
   </div>
 </div>
 
+{% if current_user.student_profile and not current_user.student_profile.onboarded %}
+<div class="callout callout-teal" style="margin-bottom:16px">
+  <div class="row-between" style="width:100%">
+    <div><strong>Assessment saved.</strong> Your answers were added to your profile as assessment signals.
+      Continue the guided setup to see what they mean for your roadmap.</div>
+    <a class="btn btn-sm" href="{{ url_for('onboarding.results') }}">Continue setup</a>
+  </div>
+</div>
+{% endif %}
+
 <section class="card tight" style="margin-bottom:16px">
   <div class="row" style="gap:26px">
     <div class="stat"><span class="stat-value tabular">{{ result.accuracy }}%</span><span class="stat-label">Correct</span></div>

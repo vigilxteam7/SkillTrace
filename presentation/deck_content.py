@@ -4,9 +4,9 @@ Used by build_deck.py (PPTX) and build_pdf.py (PDF), so the two exports can neve
 drift apart. Edit the text here, then re-run both scripts.
 """
 
-TEAM_PLACEHOLDER = "[Member 1] · [Member 2] · [Member 3] · [Member 4] · [Member 5]"
-REPO_PLACEHOLDER = "[github.com/<your-username>/skilltrace — fill in]"
-LIVE_PLACEHOLDER = "[<your-app>.onrender.com — fill in]"
+TEAM_LINE = "SkillTrace team (5 members · split in docs/team-contributions.md)"
+REPO_URL = "github.com/vigilxteam7/SkillTrace"
+LIVE_URL = "skilltrace-aecq.onrender.com"
 
 SLIDES = [
     {
@@ -18,7 +18,7 @@ SLIDES = [
             "An evidence-backed skill profile for the abilities that never reach a marksheet —",
             "and a route from that profile to a mentor and an opportunity.",
         ],
-        "meta": ["Team: " + TEAM_PLACEHOLDER, "Working prototype · Flask + 67 passing tests"],
+        "meta": ["Team: " + TEAM_LINE, "Working prototype · Flask + 110 passing tests"],
         "note": "The Skill Nobody Sees: Discovering Hidden Student Potential",
     },
     {
@@ -190,15 +190,15 @@ SLIDES = [
         "title": "SkillTrace",
         "tagline": "Discover. Develop. Connect.",
         "links": [
-            ("Repository", REPO_PLACEHOLDER),
-            ("Live demo", LIVE_PLACEHOLDER),
+            ("Repository", REPO_URL),
+            ("Live demo", LIVE_URL),
             ("Presentation", "presentation/SkillTrace-Pitch.pdf"),
         ],
         "team_title": "Team & contributions",
-        "team": TEAM_PLACEHOLDER + " — split in docs/team-contributions.md",
+        "team": TEAM_LINE,
         "ai_title": "AI tools used",
         "ai": "Declared in docs/ai-usage-declaration.md. No AI service runs inside the application: the "
               "assessment is rule-based and scoring is a keyword rubric.",
-        "note": "docs/ (12 documents) · docs/diagrams/ (4 diagrams) · tests/ (67 passing) · START-HERE.md",
+        "note": "docs/ (12 documents) · docs/diagrams/ (4 diagrams) · tests/ (110 passing) · START-HERE.md",
     },
 ]
